@@ -1,16 +1,29 @@
 {
-  "name": "なっとく数Ⅱ",
-  "short_name": "なっとく数Ⅱ",
-  "description": "指数・対数・三角関数・微分積分を、動かしてなっとくする自学アプリ",
+  "name": "なっとく数Ⅰ",
+  "short_name": "なっとく数Ⅰ",
+  "description": "数学Ⅰを、動かしてなっとくする自学アプリ（制作：至學舎）",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f5f1",
-  "theme_color": "#1767a3",
+  "theme_color": "#0f6e78",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
