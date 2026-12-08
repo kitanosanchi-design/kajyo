@@ -2,41 +2,43 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>なっとく数Ⅱ</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6e78'/%3E%3Cpath d='M14 12 Q32 76 50 12' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='6' fill='%23f96400' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231767a3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3E%E2%85%A1%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#0f6e78">
+<meta name="theme-color" content="#1767a3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="なっとく数Ⅱ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap">
 <style>
 /* Layout: one narrow column (max 560px). Lesson = stack of sections; each item is a card with its own feedback line. */
-/* なっとく 数Ⅰ 2次関数。色は「基礎講座_色の見え方_確認」（2026-11-11）の新しい配色。
-   図の色の役わり（動画と同じ）：頂点＝橙 --vx、軸＝青 --axc（破線＋「軸」）、最大・最小・値域＝緑 --mm、
-   x² の係数 a＝紫 --ca、定義域・端＝黄土 --dm、x 軸との共有点・解・D＝桃 --sol、グラフ＝黒、移動前＝灰色の破線 --old。
-   色だけで区別しない：図にはラベルの文字、正解・不正解は ○× と文字。 */
 :root{
   --bg:#f4f5f1; --surface:#ffffff; --ink:#1b2422; --muted:#5f6d69; --line:#d8dfdb;
   --teal:#0f6e78; --teal-soft:#e2f1f2; --orange:#c0571b; --orange-soft:#fbeee6;
-  --ok:#1f7a45; --ok-soft:#e3f3e9; --ng:#b91c1c; --ng-soft:#fdecec; --grid:#e1e6e3; --axis:#7d8a86;
-  --vx:#f96400; --axc:#2563eb; --mm:#20a66f; --ca:#5b188b; --dm:#835d08; --sol:#a50555; --old:#9aa5a1;
-  --vxt:#b84a00; --mmt:#137a50; --solt:#a50555; --cat:#5b188b; --dmt:#835d08; --axt:#2563eb;
-  --z0:#01818b; --z1:#b84a00; --z2:#157f52; --z3:#a50555;
-  --z0t:#01818b; --z1t:#b84a00; --z2t:#157f52; --z3t:#a50555;
-  --tg0:#01818b; --tg1:#2563eb; --tg2:#b84a00; --tg3:#dc2626; --tg4:#5b188b; --tg5:#5d6668;
-  --word:#20a66f; --wordt:#137a50; --word-soft:#e6f5ee;
+  --ok:#1f7a45; --ok-soft:#e3f3e9; --grid:#e1e6e3; --axis:#7d8a86;
+  --z1:#c2581c; --z2:#6b4da0; --z3:#1767a3; --z4:#25804b;
+  --z1s:#fbeee6; --z2s:#efe9f7; --z3s:#e4eff8; --z4s:#e3f2e8;
+  --c1:#1767a3; --c2:#c2581c; --c3:#25804b; --c4:#9a3a8e;
+  --t1:#0f6e78; --t2:#2f8a55; --t3:#c0571b; --t4:#6a4c9c; --t5:#5d6668;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;
   --f-math:"STIX Two Text","Times New Roman","DejaVu Serif",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111715; --surface:#19211f; --ink:#e6eeeb; --muted:#9aaba6; --line:#2c3935;
   --teal:#4fb7c2; --teal-soft:#16353a; --orange:#f08a4b; --orange-soft:#3a2418;
-  --ok:#5fcf8a; --ok-soft:#173326; --ng:#f87171; --ng-soft:#3a1c1c; --grid:#26312e; --axis:#7f908b;
-  --vx:#e95d1a; --axc:#94bcfa; --mm:#2e9c6f; --ca:#a96ff4; --dm:#e3c872; --sol:#e18bad; --old:#6f7a7c;
-  --vxt:#ef8a4f; --mmt:#5fcf8a; --solt:#e18bad; --cat:#b98af6; --dmt:#e3c872; --axt:#94bcfa;
-  --z0t:#4fb7c2; --z1t:#ef8a4f; --z2t:#5fc48a; --z3t:#e18bad;
-  --word:#2e9c6f; --wordt:#5fcf8a; --word-soft:#173326; color-scheme:dark}}
+  --ok:#5fcf8a; --ok-soft:#173326; --grid:#26312e; --axis:#7f908b;
+  --z1:#ec8a4f; --z2:#a589dc; --z3:#5aa7e0; --z4:#5fc48a;
+  --z1s:#3a2418; --z2s:#2a2238; --z3s:#16293a; --z4s:#173326;
+  --c1:#5aa7e0; --c2:#ec8a4f; --c3:#5fc48a; --c4:#d77fcc;
+  --t1:#2f9aa5; --t2:#3f9c66; --t3:#d06a2d; --t4:#8466b8; --t5:#6f7a7c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#19211f; --ink:#e6eeeb; --muted:#9aaba6; --line:#2c3935;
+  --teal:#4fb7c2; --teal-soft:#16353a; --orange:#f08a4b; --orange-soft:#3a2418;
+  --ok:#5fcf8a; --ok-soft:#173326; --grid:#26312e; --axis:#7f908b;
+  --z1:#ec8a4f; --z2:#a589dc; --z3:#5aa7e0; --z4:#5fc48a;
+  --z1s:#3a2418; --z2s:#2a2238; --z3s:#16293a; --z4s:#173326;
+  --c1:#5aa7e0; --c2:#ec8a4f; --c3:#5fc48a; --c4:#d77fcc;
+  --t1:#2f9aa5; --t2:#3f9c66; --t3:#d06a2d; --t4:#8466b8; --t5:#6f7a7c; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;margin:0}
 .wrap{max-width:560px;margin:0 auto;padding:12px 16px 120px}
@@ -106,8 +108,8 @@ b{font-weight:700}
 .note{font-size:13px;color:var(--muted);margin-top:22px}
 
 /* ---- lesson ---- */
-.goal{border:1.5px solid var(--zc);background:color-mix(in srgb,var(--zc) 8%,var(--surface));border-radius:12px;padding:10px 12px;font-size:15px}
-.goal b{color:var(--zct)}
+.goal{border:1.5px solid var(--zc);background:var(--zs);border-radius:12px;padding:10px 12px;font-size:15px}
+.goal b{color:var(--zc)}
 .sec{margin-top:26px}
 .sh{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--zc,var(--teal));padding-bottom:4px;margin-bottom:10px}
 .tag{color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:1px 10px;white-space:nowrap}
@@ -117,25 +119,23 @@ b{font-weight:700}
 .card.info .k{font-weight:700;color:var(--teal);font-size:13px;display:block}
 .card.nazo{border:2px dashed var(--orange);background:var(--orange-soft)}
 .card.nazo .k{color:var(--orange)}
-.card.boss{border:2px solid var(--tg4);background:color-mix(in srgb,var(--tg4) 7%,var(--surface))}
-.card.boss .k{color:var(--cat)}
-.card.word{border-color:var(--word);border-width:2px;background:var(--word-soft)}
-.card.word .k{color:var(--wordt)}
+.card.boss{border:2px solid var(--t4);background:color-mix(in srgb,var(--t4) 8%,var(--surface))}
+.card.boss .k{color:var(--t4)}
+.card.word{border-color:var(--zc);border-width:1.5px}
+.card.word .k{color:var(--zc)}
 .q{font-weight:700;margin-bottom:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{min-height:44px;min-width:56px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
 .opt.sel{border-color:var(--teal);background:var(--teal-soft)}
 .opt.right{border-color:var(--ok);background:var(--ok-soft)}
-.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
-.opt.wrong::after{content:" ×";font-weight:900;color:var(--ng)}
-.opt.right::after{content:" ○";font-weight:900;color:var(--ok)}
+.opt.wrong{border-color:var(--orange);background:var(--orange-soft)}
 .opt:disabled{cursor:default}
 .go{margin-top:10px;min-height:44px;padding:8px 20px;border:none;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
 .go.sub{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
 .go:disabled{opacity:.4;cursor:default}
 .fb{min-height:1.2em;margin-top:8px;font-size:15px}
 .fb.ok{color:var(--ok);font-weight:700}
-.fb.ng{color:var(--ng);font-weight:700}
+.fb.ng{color:var(--orange);font-weight:700}
 .fb .hint{display:block;font-weight:400;color:var(--muted)}
 .why{margin-top:8px;font-size:14px;color:var(--ink);background:var(--ok-soft);border-radius:10px;padding:8px 10px}
 .why::before{content:"なるほど　";font-weight:700;color:var(--ok)}
@@ -173,7 +173,7 @@ textarea{width:100%;min-height:76px;font:inherit;padding:10px;border:1px solid v
 .fig{text-align:center;margin:6px 0}
 .fig svg{max-width:100%;height:auto}
 .wg{background:var(--surface);border:1.5px solid var(--zc,var(--teal));border-radius:14px;padding:10px 12px;margin:10px 0}
-.wg .wt{font-size:13px;font-weight:700;color:var(--zct,var(--teal));margin-bottom:4px}
+.wg .wt{font-size:13px;font-weight:700;color:var(--zc,var(--teal));margin-bottom:4px}
 .wg svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ro{font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.6}
 .ro .big{font-size:20px;font-weight:900}
@@ -189,7 +189,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--teal);margin:0}
 .wbtns button.on{background:var(--teal);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .chip{min-width:3.4em;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-variant-numeric:tabular-nums;font-size:15px}
-.chip.on{border-color:var(--teal);background:var(--teal-soft);font-weight:700}
+.chip.on{border-color:var(--c2);background:var(--orange-soft);font-weight:700}
 .chip small{display:block;font-size:11px;color:var(--muted)}
 
 /* ---- reflection & send ---- */
@@ -229,19 +229,19 @@ input[type=range]{width:100%;height:32px;accent-color:var(--teal);margin:0}
 .memo canvas{display:block;touch-action:none;cursor:crosshair}
 
 /* ---- なんで？ ---- */
-.askcard{border:2px solid var(--tg4)}
-.askcard>.q{color:var(--cat)}
+.askcard{border:2px solid var(--t4)}
+.askcard>.q{color:var(--t4)}
 .asknote{display:block;color:var(--muted);font-size:12px;margin:-4px 0 8px}
 .qtypes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink);text-align:left}
-.qtypes .chip{border-color:var(--tg4);color:var(--cat);background:var(--surface)}
+.qtypes .chip{border-color:var(--t4);color:var(--t4);background:var(--surface)}
 .qalist{display:grid;gap:12px;margin-top:12px}
 .qa{display:grid;gap:6px}
 .qq{justify-self:end;max-width:92%;background:var(--teal-soft);border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px}
 .qq span{margin-right:4px}
 .qr{max-width:96%;background:var(--bg);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:15px}
 .qr p{margin:0;white-space:pre-wrap}
-.qk{font-weight:700;color:var(--cat);font-size:13px;margin-bottom:2px}
+.qk{font-weight:700;color:var(--t4);font-size:13px;margin-bottom:2px}
 .qc{margin-top:6px;padding:6px 10px;border-radius:10px;background:var(--orange-soft);font-size:14px}
 .qc b{color:var(--orange);margin-right:4px}
 .qt{max-width:96%;background:var(--ok-soft);border-radius:14px;padding:8px 12px;font-size:15px;white-space:pre-wrap}
@@ -260,7 +260,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--teal);margin:0}
 .qf b{color:var(--teal)}
 
 /* ---- よくある「なんで？」 ---- */
-.whycard{border:1.5px dashed var(--tg4)}
+.whycard{border:1.5px dashed var(--t4)}
 .whycard .wq{font-weight:700;color:var(--ink)}
 .whycard .go{margin-top:8px}
 .whycard .wa p{margin:8px 0 0}
@@ -278,119 +278,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--teal);margin:0}
 .mvrow input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:9em;letter-spacing:.15em;text-transform:uppercase}
 .mvcode{font-family:var(--f-math);font-size:26px;font-weight:700;letter-spacing:.2em;color:var(--teal)}
 
-
-/* ===== なっとく 2次関数で足したもの ===== */
-.zh .zn{color:var(--zt)}
-.howto{background:var(--surface);border:1.5px solid var(--teal);border-radius:14px;padding:10px 14px;margin:12px 0}
-.howto .ht{font-weight:900;color:var(--teal)}
-.howto ul{margin:4px 0 0;padding-left:1.2em;font-size:14px}
-.howto li{margin:3px 0}
-.ptag{display:inline-block;color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:0 6px;margin:0 2px}
-.ptag.g{background:#137a50}.ptag.o{background:#b84a00}
-.entry{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
-.entry button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.35;min-height:58px}
-.entry button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
-.links a.off{border-style:dashed;color:var(--muted);border-color:var(--line)}
-.vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}
-.vrow .vl{color:var(--muted);font-weight:700;font-size:13px}
-.vbtn{border:1.5px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;cursor:pointer;text-align:left}
-.helprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.helprow .vbtn{font-size:13px}
-.vbtn.back{border-color:var(--tg0);color:var(--z0t)}
-.vbtn.kiku{border-color:var(--tg4);color:var(--cat)}
-.vbtn.done{border-style:dashed;cursor:default}
-.kmemo{margin-top:6px}
-.kmemo textarea{min-height:48px}
-.vmodal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-.vmodal .vbox{background:var(--surface);border-radius:16px;width:min(560px,100%);padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.vmodal .vh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.vmodal .vh b{flex:1;font-size:15px}
-.vmodal .vh button{border:none;background:var(--teal);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
-.vmodal .vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
-.vmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vmodal .vprep{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:16px;font-size:15px;line-height:1.7}
-.vmodal .vnote{font-size:12px;color:var(--muted);margin-top:6px}
-.vlist{display:grid;gap:8px;margin-top:8px}
-.vlist button{display:grid;grid-template-columns:4.2em 1fr;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:15px}
-.vlist button b{color:var(--teal)}
-.vlist .vu{font-size:12px;color:var(--muted);grid-column:2}
-.kiku-banner{background:var(--orange-soft);border:1.5px solid var(--orange);border-radius:12px;padding:8px 12px;margin:10px 0;font-weight:700;font-size:14px}
-.kcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
-.kcard .kq{font-size:17px;font-weight:700;line-height:1.6}
-.kcard .km{font-size:13px;color:var(--muted)}
-.kcard.done{opacity:.55}
-.kcard .krow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.kcard .krow button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px;cursor:pointer;font-size:14px}
-.kdate{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
-.kdate input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.fbox{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-family:var(--f-math);font-size:19px}
-.fbox .abox{min-width:3.6em;font-size:19px;min-height:42px;padding:4px 8px}
-.abox.ngbox{border-color:var(--ng);background:var(--ng-soft)}
-.credit{text-align:center;font-size:13px;color:var(--muted);margin:30px 0 0}
-.lscope{font-size:12px;color:var(--muted)}
-.sh .tag{background:var(--tg)}
-/* 図の中のラベル */
-.wg svg text{font-family:var(--f-body)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:4px}
-.legend span{display:inline-flex;align-items:center;gap:4px}
-.legend i{display:inline-block;width:18px;height:0;border-top:3px solid currentColor}
-.legend i.d{border-top-style:dashed}
-.legend i.dot{width:10px;height:10px;border-radius:50%;border:none;background:currentColor}
-
-.vmodal a.vopen{display:block;text-align:center;background:#c4302b;color:#fff;font-weight:900;font-size:18px;border-radius:12px;padding:18px 12px;text-decoration:none;margin:4px 0}
-.modori-note{margin-top:8px;background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-
-/* ===== なっとく数Ⅰ で足したもの ===== */
-:root{--fc:#2563eb;--fct:#1d4ed8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fc:#94bcfa;--fct:#94bcfa}}
-.fcards{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
-@media (min-width:560px){.fcards{grid-template-columns:1fr 1fr}}
-.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:2px solid var(--fc);background:var(--surface);color:var(--ink);border-radius:16px;padding:10px 14px 12px;cursor:pointer;font:inherit;text-decoration:none}
-.fcard .ftag{background:var(--fc);color:var(--surface);font-weight:700;font-size:12px;border-radius:6px;padding:1px 8px}
-.fcard .fn{font-size:21px;font-weight:900;line-height:1.3}
-.fcard .fs{font-size:13px;color:var(--muted)}
-.fcard .fp{font-size:13px;font-weight:700}
-.fcard .track{display:block;width:100%;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
-.fcard .track span{display:block;height:100%;background:var(--fc)}
-.fcard .fnote{font-size:12px;color:var(--z0t)}
-.fcard .fgo{color:var(--fct);font-weight:700;font-size:14px;margin-top:2px}
-.fcard.off{border-style:dashed;border-color:var(--line)}
-.fcard.off .ftag{background:var(--muted)}
-.fcard.off .fp{color:var(--muted)}
-.hero.sm h1{font-size:26px}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--f-math);font-size:22px;padding:8px 0}
-.chips .chip{display:inline-grid;place-items:center;min-width:38px;height:40px;border-radius:10px;border:2px solid var(--line);padding:0 6px}
-.chips .chip.on{border-color:var(--ca);background:color-mix(in srgb,var(--ca) 14%,var(--surface));color:var(--cat);font-weight:700}
-.chips .chip.num{color:var(--muted);background:var(--bg)}
-.chips .mul{color:var(--muted);font-size:16px}
-table.tsk{border-collapse:collapse;font-family:var(--f-math);font-size:19px;margin:6px 0}
-table.tsk td{padding:4px 8px;text-align:center}
-table.tsk td.xx{color:var(--vx);font-size:26px}
-table.tsk td.ar{color:var(--muted)}
-table.tsk tr.sum td{border-top:1.5px solid var(--line);font-size:16px}
-.sqgrid{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
-.sqb{display:grid;grid-template-columns:repeat(var(--k),14px);gap:2px;padding:3px;border:2px solid var(--vx);border-radius:6px}
-.sqb i{width:14px;height:14px;background:var(--orange-soft);border:1px solid var(--vx);border-radius:2px}
-.rngfig svg{width:100%;height:auto;display:block}
-.rngtxt{font-family:var(--f-math);font-size:19px;margin:2px 0 6px}
-.rngctl .wbtns button{line-height:1.25}
-.rngctl .wbtns button small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
-.rngend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.rngend .rl{font-weight:700;font-size:13px;color:var(--muted);min-width:3.6em}
-.rngend .st{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;width:40px;height:38px;font-size:15px;cursor:pointer}
-.rngend .rv{min-width:2.6em;text-align:center;font-family:var(--f-math);font-size:20px;font-weight:700}
-.rngend .ic{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}
-.rngend .ic.on{border-color:var(--sol);color:var(--solt);background:color-mix(in srgb,var(--sol) 12%,var(--surface))}
-.wbtns button.on small{color:#fff;opacity:.9}
-.ttl .fld{font-size:11px;color:var(--muted);font-weight:700;margin-right:2px}
-/* ===== なっとく数Ⅱ ===== */
-:root{--fc:#c0662b;--fct:#9a4a14;
-  --c1:#2563eb; --c2:#b84a00; --c3:#157f52; --c4:#a50555;
-  --gx:#2563eb; --gy:#157f52; --gl:#d35400; --gr:#5b188b; --gp:#a50555}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fc:#f0a46a;--fct:#f0a46a;
-  --c1:#7fb0ff; --c2:#ef8a4f; --c3:#5fc48a; --c4:#e18bad;
-  --gx:#7fb0ff; --gy:#5fc48a; --gl:#f29a5a; --gr:#c39be8; --gp:#e18bad}}
-:root[data-theme="dark"]{--fc:#f0a46a;--fct:#f0a46a;--c1:#7fb0ff; --c2:#ef8a4f; --c3:#5fc48a; --c4:#e18bad;--gx:#7fb0ff; --gy:#5fc48a; --gl:#f29a5a; --gr:#c39be8; --gp:#e18bad}
 </style>
 </head><body>
 <div class="wrap" id="app"></div>
@@ -495,7 +382,6 @@ const TEX = (() => {
 })();
 
 
-
 /* ===== 生徒の入力（式）を読んで値を出す =====
    使える文字：数字 . + − × ÷ / ^ ( ) √ π x C ² ³
    √ は直後の数・かっこ・π・x にかかる（√2/2 = (√2)/2、√(3)x = √3·x）。
@@ -589,11 +475,9 @@ const EXPR = (() => {
 })();
 
 
-
-
 /* ===== 動く図（ウィジェット） =====
    W.name(box) で box の中に図・スライダー・読み取り欄をつくる。
-   座標は数学の向き（y が上）。色は CSS 変数（--vx 頂点, --axc 軸, --mm 最大・最小, --ca a, --dm 定義域, --sol 共有点）。 */
+   座標は数学の向き（y が上）。色は CSS 変数（--c1 青, --c2 橙, --c3 緑, --c4 紫）。 */
 const W = (() => {
   const R = s => TEX.render(s);
   const fx = (v, d=3) => { if(!Number.isFinite(v)) return "—"; const r=Math.round(v*10**d)/10**d; return (Object.is(r,-0)?0:r).toLocaleString("ja-JP",{maximumFractionDigits:d}).replace("-","−"); };
@@ -655,291 +539,6 @@ const W = (() => {
   }
   function buttons(defs){ const d=el("div","wbtns"); defs.forEach(([t,f])=>{ const b=el("button",null,t); b.type="button"; b.addEventListener("click",()=>{ f(b); if(typeof touch==="function") touch(); }); d.appendChild(b); }); return d; }
 
-  /* ---------- 2次関数の図で使う部品 ---------- */
-  const num = v => fx(v,2);                       // 表示用の数（−、小数2けたまで）
-  const tnum = v => { const s=fx(Math.abs(v),2); return s; };
-  /* 日本語のラベル（図の中） */
-  function jt(p,x,y,s,color,size=12,anchor="start",dx=0,dy=0){
-    p.raw(`<text x="${p.sx(x)+dx}" y="${p.sy(y)+dy}" text-anchor="${anchor}" style="fill:${color};font-size:${size}px;font-family:var(--f-body);font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px">${s}</text>`);
-  }
-  /* 軸：青の破線＋「軸」の文字 */
-  function axisLine(p,x0,y0,y1,lab=true){ p.seg(x0,y0,x0,y1,"var(--axc)",2,"7 5"); if(lab) jt(p,x0,y1,"軸","var(--axt)",12,"start",5,12); }
-  /* 頂点：橙の点＋「頂点」の文字 */
-  function vertexDot(p,x,y,lab="頂点",below){ p.dot(x,y,"var(--vx)",6.5); if(lab) jt(p,x,y,lab,"var(--vxt)",12,"start",9,below?16:-8); }
-  /* 式の表示 y=a(x−p)^2+q（TeX 文字列） */
-  function coef(a){ return a===1?"":a===-1?"-":(Number.isInteger(a)?String(a):(a===0.5?"@frac12":a===-0.5?"-@frac12":num(a))); }
-  function vform(a,p,q){
-    const pa = p===0 ? "x" : p>0 ? `(x-${tnum(p)})` : `(x+${tnum(p)})`;
-    const sq = p===0 ? "x^2" : pa+"^2";
-    const qs = q===0 ? "" : q>0 ? `+${tnum(q)}` : `-${tnum(q)}`;
-    return `y=${coef(a)}${sq}${qs}`;
-  }
-  function sform(b,c){   // y=x^2+bx+c
-    const bs = b===0?"": (b>0?"+":"-")+(Math.abs(b)===1?"":tnum(b))+"x";
-    const cs = c===0?"": (c>0?"+":"-")+tnum(c);
-    return `y=x^2${bs}${cs}`;
-  }
-  function stdGrid(p,xs,ys){ p.grid(1,1).axes(); p.xt(xs.map(v=>[v,String(v).replace("-","−")])); p.yt(ys.map(v=>[v,String(v).replace("-","−")])); return p; }
-  const range=(a,b)=>{ const r=[]; for(let i=a;i<=b;i++) if(i!==0) r.push(i); return r; };
-
-  const lib = {};
-
-  /* 第0回 1次関数 y=ax+b（傾き・切片） */
-  lib.linear = box => {
-    const F=frame(box,"y = ax + b（a と b を動かそう）"); let a=2, b=3;
-    function draw(){
-      const p=Plot({w:340,h:260,x0:-5.5,x1:5.5,y0:-6.5,y1:9.5});
-      stdGrid(p,range(-5,5).filter(v=>v%2===0||Math.abs(v)===1),[-6,-4,-2,2,4,6,8]);
-      p.curve(x=>a*x+b,"var(--ink)",3);
-      // 傾きの三角形：右へ1（灰色の破線）、上へ a（紫）
-      p.seg(0,b,1,b,"var(--old)",2,"4 3"); p.seg(1,b,1,b+a,"var(--ca)",4);
-      jt(p,0.5,b,"右へ1","var(--muted)",11,"middle",0,a>=0?14:-6);
-      jt(p,1,b+a/2,a>=0?`上へ${num(a)}`:`下へ${num(-a)}`,"var(--cat)",12,"start",6,4);
-      p.dot(0,b,"var(--vx)",6.5); jt(p,0,b,"切片","var(--vxt)",12,"end",-8,-6);
-      F.fig.innerHTML=p.svg();
-      const bs=b===0?"":b>0?"+"+b:"−"+(-b);
-      F.ro.innerHTML=`${R(`$y=${a===1?"":a===-1?"-":num(a)}x$`)}${bs}　<b style="color:var(--cat)">傾き ${num(a)}</b>：x が 1 ふえると、y は ${a>=0?num(a)+" ふえる":num(-a)+" へる"}<br><b style="color:var(--vxt)">切片 ${num(b)}</b>：グラフは点 (0, ${num(b)}) で y 軸と交わる`;
-    }
-    F.ctl.append(slider("傾き a",-3,3,0.5,a,v=>num(v),v=>{a=v; draw();}), slider("切片 b",-4,6,1,b,v=>num(v),v=>{b=v; draw();}));
-    draw();
-  };
-
-  /* 第1回 y=ax²（a で形が決まる） */
-  lib.parab = box => {
-    const F=frame(box,"y = ax² のグラフ（a を動かそう）");
-    const AV=[-3,-2,-1,-0.5,0,0.5,1,2,3], AL=AV.map(v=>v===0.5?"1/2":v===-0.5?"−1/2":num(v)); let ai=6;
-    function draw(){
-      const a=AV[ai];
-      const p=Plot({w:340,h:270,x0:-3.4,x1:3.4,y0:-9.5,y1:9.5});
-      stdGrid(p,[-3,-2,-1,1,2,3],[-8,-4,4,8]);
-      p.curve(x=>x*x,"var(--old)",1.6,{dash:"5 4"});
-      axisLine(p,0,-9.3,9.3);
-      p.curve(x=>a*x*x,"var(--ink)",3);
-      [-2,-1,1,2].forEach(x=>p.dot(x,a*x*x,"var(--ink)",4));
-      vertexDot(p,0,0,"頂点",a<0);
-      if(a!==1) jt(p,-2.75,7.56,"灰色の破線：y=x²","var(--muted)",10,"start",4,-2);
-      F.fig.innerHTML=p.svg();
-      const t=[-2,-1,0,1,2].map(x=>`<td>${num(a*x*x)}</td>`).join("");
-      F.ro.innerHTML=`<table><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th>${t}</tr></table>`+
-        (a===0?`a=0 だと y=0（x 軸そのもの）。2次関数ではない。`:`a=<b style="color:var(--cat)">${AL[ai]}</b>　→　<b>${a>0?"下に凸（谷の形）":"上に凸（山の形）"}</b>　${Math.abs(a)>1?"y=x² より細い":Math.abs(a)<1?"y=x² より太い（開いている）":"y=x² と同じ開き方"}`);
-    }
-    F.ctl.appendChild(listSlider("a =",AV,AL,ai,(v,i)=>{ai=i; draw();}));
-    draw();
-  };
-
-  /* 第2回 平行移動 y=a(x−p)²+q */
-  lib.shift = box => {
-    const F=frame(box,"y = a(x − p)² + q（p と q を動かそう）"); let a=1, p0=0, q0=0;
-    function draw(){
-      const p=Plot({w:340,h:280,x0:-6.4,x1:6.4,y0:-6.5,y1:8.5});
-      stdGrid(p,[-4,-2,2,4],[-6,-4,-2,2,4,6,8]);
-      p.curve(x=>a*x*x,"var(--old)",2,{dash:"6 4"});
-      jt(p,-1.6,a*2.56,"もとの","var(--muted)",11,"end",-4,0);
-      axisLine(p,p0,-6.3,8.3);
-      if(p0!==0||q0!==0){ p.seg(0,0,p0,q0,"var(--muted)",1.5,"2 3"); }
-      p.curve(x=>a*(x-p0)**2+q0,"var(--ink)",3);
-      vertexDot(p,p0,q0,`頂点 (${num(p0)}, ${num(q0)})`,a<0);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`${R("$"+vform(a,p0,q0)+"$")}<br>頂点 <b style="color:var(--vxt)">(${num(p0)}, ${num(q0)})</b>　軸 <b style="color:var(--axt)">直線 x = ${num(p0)}</b><br><small>もとの ${R("$y="+coef(a)+"x^2$")}（灰色の破線）を、右へ ${num(p0)}、上へ ${num(q0)} 動かした形${p0<0?"（右へ −"+num(-p0)+" ＝ 左へ "+num(-p0)+"）":""}${q0<0?"（上へ −"+num(-q0)+" ＝ 下へ "+num(-q0)+"）":""}</small>`;
-    }
-    const bs=buttons([["a = 1",b=>{a=1; mark(b); draw();}],["a = −1",b=>{a=-1; mark(b); draw();}],["a = 2",b=>{a=2; mark(b); draw();}]]);
-    function mark(b){ bs.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }
-    bs.querySelector("button").classList.add("on");
-    F.ctl.append(bs, slider("p（左右）",-4,4,1,p0,v=>num(v),v=>{p0=v; draw();}), slider("q（上下）",-4,4,1,q0,v=>num(v),v=>{q0=v; draw();}));
-    draw();
-  };
-
-  /* 第3回 平方完成のタイル */
-  lib.tile = box => {
-    const F=frame(box,"x² + bx を正方形にする（b を動かそう）");
-    const BV=[2,4,6,8,10]; let bi=2;
-    function draw(){
-      const b=BV[bi], h=b/2, X=6;                 // x は 6 目もりの長さで描く
-      const u=230/(X+5), ox=40, oy=14;            // 1目もりの大きさ
-      const R0=(x,y,w,hh,fill,stroke,dash,lab,lc)=>`<rect x="${ox+x*u}" y="${oy+y*u}" width="${w*u}" height="${hh*u}" style="fill:${fill};stroke:${stroke}" stroke-width="2" ${dash?`stroke-dasharray="6 4"`:""}/>`+(lab?`<text x="${ox+(x+w/2)*u}" y="${oy+(y+hh/2)*u+5}" text-anchor="middle" style="fill:${lc||"var(--ink)"};font-size:15px;font-family:var(--f-math);font-weight:700">${lab}</text>`:"");
-      let s=`<svg viewBox="0 0 340 ${oy*2+(X+5)*u}" role="img">`;
-      s+=R0(0,0,X,X,"var(--grid)","var(--ink)",false,"x²");
-      s+=R0(X,0,h,X,"var(--teal-soft)","var(--teal)",false,`${h}x`,"var(--teal)");
-      s+=R0(0,X,X,h,"var(--teal-soft)","var(--teal)",false,`${h}x`,"var(--teal)");
-      s+=R0(X,X,h,h,"none","var(--ink)",true,`${h*h}`);
-      s+=`<text x="${ox+(X+h/2)*u}" y="${oy+(X+h)*u+16}" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-family:var(--f-body);font-weight:700">足りない角</text>`;
-      s+=`<text x="${ox-6}" y="${oy+X*u/2}" text-anchor="end" style="fill:var(--muted);font-size:14px;font-family:var(--f-math);font-style:italic">x</text>`;
-      s+=`<text x="${ox-6}" y="${oy+(X+h/2)*u+5}" text-anchor="end" style="fill:var(--teal);font-size:14px;font-family:var(--f-math)">${h}</text>`;
-      s+=`<text x="${ox+X*u/2}" y="${oy-2}" text-anchor="middle" style="fill:var(--muted);font-size:14px;font-family:var(--f-math);font-style:italic">x</text>`;
-      s+=`<text x="${ox+(X+h/2)*u}" y="${oy-2}" text-anchor="middle" style="fill:var(--teal);font-size:14px;font-family:var(--f-math)">${h}</text>`;
-      s+="</svg>";
-      F.fig.innerHTML=s;
-      F.ro.innerHTML=`${R(`$x^2+${b}x$`)} は、たて・よこ ${R(`$x+${h}$`)} の正方形から、角の ${R(`$${h}^2=${h*h}$`)} が足りない形。<br><span class="big">${R(`$x^2+${b}x=(x+${h})^2-${h*h}$`)}</span><br><small>${b} の<b>半分</b>が ${h}、その<b>2乗</b>が ${h*h}</small>`;
-    }
-    F.ctl.appendChild(listSlider("b =",BV,BV.map(String),bi,(v,i)=>{bi=i; draw();}));
-    draw();
-  };
-
-  /* 第3回 ボス：4手でかく */
-  lib.draw4 = (box, arg) => {
-    const a=arg.a, b=arg.b, c=arg.c, P=-b/(2*a), Q=c-b*b/(4*a);
-    const F=frame(box,"4手でかく（ボタンで1手ずつ）"); let step=0;
-    const xs0=Math.min(-1,P-3), xs1=Math.max(5,P+3);
-    function draw(){
-      const Y0=Math.min(-1,Q-1.5), Y1=Math.max(c,Q)+3;
-      const p=Plot({w:340,h:270,x0:xs0-0.4,x1:xs1+0.4,y0:Y0,y1:Y1});
-      stdGrid(p,range(Math.ceil(xs0),Math.floor(xs1)),range(Math.ceil(Y0),Math.floor(Y1)).filter(v=>v%2===0));
-      if(step>=3) axisLine(p,P,Y0+0.1,Y1-0.1);
-      if(step>=4){ p.curve(x=>a*x*x+b*x+c,"var(--ink)",3); p.dot(0,c,"var(--ink)",5.5); p.ring(2*P,c,"var(--ink)",5.5); jt(p,0,c,`(0, ${num(c)})`,"var(--ink)",11,"end",-7,-6); jt(p,2*P,c,"折り返した点","var(--muted)",11,"start",8,-6); }
-      if(step>=2) vertexDot(p,P,Q,`頂点 (${num(P)}, ${num(Q)})`,a<0);
-      F.fig.innerHTML=p.svg();
-      const L=[`① 平方完成：${R("$"+vform(a,P,Q)+"$")}`,`② 頂点 <b style="color:var(--vxt)">(${num(P)}, ${num(Q)})</b> をとる`,`③ 軸 <b style="color:var(--axt)">直線 x = ${num(P)}</b> をひく`,`④ x=0 を代入して y 軸との交点 (0, ${num(c)})。軸で折り返した点 (${num(2*P)}, ${num(c)}) もとって、なめらかにつなぐ`];
-      F.ro.innerHTML = step===0 ? `${R("$y="+(a===1?"":a===-1?"-":a)+"x^2"+(b<0?"-"+(-b===1?"":-b):"+"+(b===1?"":b))+"x"+(c<0?"-"+(-c):"+"+c)+"$")}　を、4手でかこう。` : L.slice(0,step).join("<br>");
-    }
-    F.ctl.appendChild(buttons([["つぎの1手 ▶",()=>{ if(step<4){step++; draw();} }],["はじめから",()=>{step=0; draw();}]]));
-    draw();
-  };
-
-  /* 第4回 定義域の窓（最大・最小） */
-  lib.window = box => {
-    const f=x=>(x-1)**2+2;
-    const F=frame(box,"y = (x − 1)² + 2　x の範囲（定義域）を動かそう"); let on=true, L=0, Rr=3;
-    function draw(){
-      const p=Plot({w:340,h:290,x0:-2.6,x1:5.6,y0:-1.5,y1:14.5});
-      stdGrid(p,[-2,-1,1,2,3,4,5],[2,4,6,8,10,12,14]);
-      const ok = !on || L<Rr;
-      if(on && ok){
-        p.curve(f,"var(--old)",1.6);
-        p.curve(f,"var(--ink)",3.5,{a:L,b:Rr});
-        // 定義域（黄土）
-        p.seg(L,0,Rr,0,"var(--dm)",6); p.dot(L,0,"var(--dm)",5.5); p.dot(Rr,0,"var(--dm)",5.5);
-        jt(p,L,0,"左端","var(--dmt)",11,"middle",0,20); jt(p,Rr,0,"右端","var(--dmt)",11,"middle",0,20);
-      } else p.curve(f,"var(--ink)",3);
-      vertexDot(p,1,2,"頂点",false);
-      // 最大・最小
-      let mn, mx, xmn, xmx;
-      if(on && ok){
-        const cand=[[L,f(L)],[Rr,f(Rr)]]; if(L<=1&&1<=Rr) cand.push([1,2]);
-        const lo=cand.reduce((u,v)=>v[1]<u[1]?v:u), hi=cand.reduce((u,v)=>v[1]>u[1]?v:u);
-        mn=lo[1]; xmn=lo[0]; mx=hi[1]; xmx=hi[0];
-        p.seg(0,mn,0,mx,"var(--mm)",6);
-        p.seg(0,mx,xmx,mx,"var(--mm)",1.5,"4 3"); p.seg(0,mn,xmn,mn,"var(--mm)",1.5,"4 3");
-        p.dot(xmx,mx,"var(--mm)",6); p.dot(xmn,mn,"var(--mm)",6);
-        jt(p,xmx,mx,"最大","var(--mmt)",12,"start",9,4); jt(p,xmn,mn,"最小","var(--mmt)",12,"start",9,xmn===1?18:4);
-        jt(p,0,(mn+mx)/2,"値域","var(--mmt)",11,"end",-8,4);
-      }
-      F.fig.innerHTML=p.svg();
-      if(!on) F.ro.innerHTML=`定義域：<b>すべての実数</b>（範囲なし）<br>最小値 <b style="color:var(--mmt)">2</b>（x=1、頂点）　最大値 <b>なし</b>（両側でどこまでも大きくなる）`;
-      else if(!ok) F.ro.innerHTML=`左端を右端より小さくしよう。`;
-      else F.ro.innerHTML=`定義域 <b style="color:var(--dmt)">${num(L)} ≦ x ≦ ${num(Rr)}</b>　頂点（x=1）は ${L<=1&&1<=Rr?"<b>範囲の中</b>":"<b>範囲の外</b>"}<br>最大値 <b style="color:var(--mmt)">${num(mx)}</b>（x=${num(xmx)}）　最小値 <b style="color:var(--mmt)">${num(mn)}</b>（x=${num(xmn)}）`;
-    }
-    const bs=buttons([["範囲あり",b=>{on=true; mk(b); draw();}],["範囲なし",b=>{on=false; mk(b); draw();}]]);
-    function mk(b){ bs.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }
-    bs.querySelector("button").classList.add("on");
-    F.ctl.append(bs, slider("左端",-2,4,0.5,L,v=>num(v),v=>{L=v; draw();}), slider("右端",-1,5,0.5,Rr,v=>num(v),v=>{Rr=v; draw();}));
-    draw();
-  };
-
-  /* 第4回 柵の囲い（壁を1辺に使う、柵 20 m） */
-  lib.fence = box => {
-    const F=frame(box,"柵 20 m で囲う（壁に垂直な辺 x を動かそう）"); let X=2;
-    function draw(){
-      const W=20-2*X, S=X*W, u=13, ox=170-W*u/2, oy=22;
-      let s=`<svg viewBox="0 0 340 160" role="img">`;
-      s+=`<line x1="20" y1="${oy}" x2="320" y2="${oy}" style="stroke:var(--muted)" stroke-width="6"/>`;
-      s+=`<text x="24" y="${oy-8}" style="fill:var(--muted);font-size:12px;font-family:var(--f-body);font-weight:700">壁</text>`;
-      s+=`<rect x="${ox}" y="${oy}" width="${W*u}" height="${X*u}" style="fill:var(--teal-soft);stroke:none"/>`;
-      s+=`<polyline points="${ox},${oy} ${ox},${oy+X*u} ${ox+W*u},${oy+X*u} ${ox+W*u},${oy}" fill="none" style="stroke:var(--ink)" stroke-width="3.5"/>`;
-      s+=`<text x="${ox-6}" y="${oy+X*u/2+5}" text-anchor="end" style="fill:var(--ink);font-size:14px;font-family:var(--f-math)">x</text>`;
-      s+=`<text x="${ox+W*u/2}" y="${oy+X*u+18}" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-family:var(--f-math)">20 − 2x = ${num(W)}</text>`;
-      s+=`<text x="${ox+W*u/2}" y="${oy+X*u/2+5}" text-anchor="middle" style="fill:var(--teal);font-size:14px;font-family:var(--f-body);font-weight:700">${num(S)} m²</text>`;
-      s+=`</svg>`;
-      const p=Plot({w:340,h:190,x0:-0.8,x1:10.6,y0:-8,y1:60,pad:20});
-      p.grid(1,10).axes("x","S"); p.xt([[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"]]); p.yt([[20,"20"],[40,"40"]]);
-      p.curve(x=>x*(20-2*x),"var(--ink)",2.5,{a:0,b:10});
-      p.dot(X,S,"var(--teal)",6);
-      F.fig.innerHTML=s+p.svg();
-      F.ro.innerHTML=`x = <b>${num(X)}</b> m のとき　壁に平行な辺 ${num(W)} m　面積 <span class="big">${num(S)}</span> m²`;
-    }
-    F.ctl.appendChild(slider("x =",0.5,9.5,0.5,X,v=>num(v)+" m",v=>{X=v; draw();}));
-    draw();
-  };
-
-  /* 第5回 何点あれば決まる？（2点 (0,1)・(2,1) を通る放物線） */
-  lib.through = box => {
-    const F=frame(box,"2点 (0, 1)、(2, 1) を通る放物線"); const AV=[-2,-1.5,-1,-0.5,0.5,1,1.5,2]; let ai=4, third=false;
-    function draw(){
-      const a=AV[ai], g=x=>a*x*(x-2)+1;
-      const p=Plot({w:340,h:270,x0:-1.6,x1:4.4,y0:-4.5,y1:8.5});
-      stdGrid(p,[-1,1,2,3,4],[-4,-2,2,4,6,8]);
-      [-1,1,2].filter(v=>v!==a).forEach(v=>p.curve(x=>v*x*(x-2)+1,"var(--old)",1.4,{dash:"5 4"}));
-      p.curve(g,"var(--ink)",3);
-      p.dot(0,1,"var(--ink)",6); p.dot(2,1,"var(--ink)",6);
-      jt(p,0,1,"(0, 1)","var(--ink)",11,"end",-7,-7); jt(p,2,1,"(2, 1)","var(--ink)",11,"start",8,-7);
-      if(third){ const hit=Math.abs(g(3)-4)<1e-9; p.ring(3,4,"var(--ink)",7); jt(p,3,4,hit?"(3, 4) を通る！":"(3, 4)","var(--ink)",12,"start",10,4); }
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`a = <b style="color:var(--cat)">${num(a)}</b>　${R(`$y=${coef(a)}x(x-2)+1$`)}<br>a をかえても、2点 (0, 1)、(2, 1) は通ったまま（灰色の破線も、この2点を通る）。`+(third?`<br>x=3 のとき y = ${num(g(3))}　→　${Math.abs(g(3)-4)<1e-9?"<b>(3, 4) を通る</b>":"(3, 4) は通らない"}`:"");
-    }
-    F.ctl.append(listSlider("a =",AV,AV.map(v=>num(v)),ai,(v,i)=>{ai=i; draw();}), buttons([["3つめの点 (3, 4) を出す",b=>{third=!third; b.classList.toggle("on",third); draw();}]]));
-    draw();
-  };
-
-  /* 第6回・第7回 y = x² − 2x + c と x 軸 */
-  function rootsCommon(box, title, mode){
-    const F=frame(box,title); let c=mode==="disc"?-3:0;
-    function draw(){
-      const g=x=>x*x-2*x+c, D=4-4*c;
-      const p=Plot({w:340,h:270,x0:-2.6,x1:4.6,y0:-6.5,y1:8.5});
-      stdGrid(p,[-2,-1,1,2,3,4],[-6,-4,-2,2,4,6,8]);
-      p.curve(g,"var(--ink)",3);
-      vertexDot(p,1,c-1,"頂点",false);
-      let pts=[];
-      if(D>1e-9){ const r=Math.sqrt(D)/2; pts=[1-r,1+r]; } else if(Math.abs(D)<1e-9) pts=[1];
-      pts.forEach(x=>{ p.dot(x,0,"var(--sol)",7); p.raw(`<circle cx="${p.sx(x)}" cy="${p.sy(0)}" r="3" style="fill:var(--surface)"/>`); });
-      const xl=x=>Math.abs(x-Math.round(x))<1e-9?`x=${num(Math.round(x))}`:`x≒${num(x)}`;
-      pts.forEach((x,i)=>jt(p,x,0,xl(x),"var(--solt)",11,pts.length===2?(i?"start":"end"):"middle",pts.length===2?(i?6:-6):0,pts.length===1?20:18));
-      F.fig.innerHTML=p.svg();
-      const cs=c===0?"":c>0?"+"+num(c):"−"+num(-c);
-      if(mode==="roots") F.ro.innerHTML=`${R("$"+sform(-2,c)+"$")}<br>x 軸との共有点：<b style="color:var(--solt)">${pts.length} 個</b>${pts.length?"　x = "+pts.map(v=>Number.isInteger(Math.round(v*1e6)/1e6)?num(v):"約 "+num(v)).join("、"):""}<br>方程式 ${R("$x^2-2x$")}${cs}${R("$=0$")} の実数解と同じ`;
-      else F.ro.innerHTML=`${R("$"+sform(-2,c)+"$")}<br><b style="color:var(--solt)">判別式 D</b> = (−2)² − 4×1×(${num(c)}) = <b style="color:var(--solt)">${num(D)}</b>　${D>0?"＞ 0":D<0?"＜ 0":"＝ 0"}<br><b style="color:var(--vxt)">頂点の y 座標</b> = ${num(c-1)}　${c-1<0?"（x 軸より下）":c-1>0?"（x 軸より上）":"（x 軸の上にのっている）"}<br>x 軸との共有点 <span class="big">${pts.length}</span> 個${pts.length===1?"（接する）":""}`;
-    }
-    F.ctl.appendChild(slider("c =",mode==="disc"?-4:-4,mode==="disc"?4:3,mode==="disc"?1:0.5,c,v=>num(v),v=>{c=v; draw();}));
-    draw();
-  }
-  lib.roots = box => rootsCommon(box,"y = x² − 2x + c と x 軸（c を動かそう）","roots");
-  lib.disc  = box => rootsCommon(box,"上下に動かすと、x 軸と何回出会う？（c を動かそう）","disc");
-
-  /* 第8回 2次不等式：グラフが x 軸より上・下 */
-  lib.ineq = box => {
-    const F=frame(box,"グラフと x 軸から不等式の解を読む");
-    const SH=[["2点で交わる",x=>(x-1)*(x-3),[1,3],"x^2-4x+3"],["接する",x=>(x-2)**2,[2],"x^2-4x+4"],["はなれる",x=>(x-2)**2+1,[],"x^2-4x+5"]];
-    const SG=[["＞0",">"],["＜0","<"],["≧0","≧"],["≦0","≦"]];
-    let si=0, gi=0;
-    function sat(v,s){ return s===">"?v>1e-12: s==="<"?v<-1e-12: s==="≧"?v>-1e-12: v<1e-12; }
-    function draw(){
-      const [nm,f,rt,ex]=SH[si], s=SG[gi][1];
-      const p=Plot({w:340,h:250,x0:-0.8,x1:4.8,y0:-2.2,y1:5.5});
-      stdGrid(p,[1,2,3,4],[-2,-1,1,2,3,4,5]);
-      // 条件をみたす x を数直線（x 軸）に桃で
-      const N=560, segs=[]; let st=null;
-      for(let k=0;k<=N;k++){ const x=-0.8+5.6*k/N; const ok=sat(f(x),s); if(ok&&st===null) st=x; if((!ok||k===N)&&st!==null){ segs.push([st,ok?x:-0.8+5.6*(k-1)/N]); st=null; } }
-      p.curve(f,"var(--old)",1.6);
-      segs.forEach(([u,v])=>{ p.curve(f,"var(--ink)",3.5,{a:u,b:v}); p.seg(u,0,v,0,"var(--sol)",7); });
-      // 端の点：等号つきなら ●、なしなら ○
-      const eq = s==="≧"||s==="≦";
-      const marks = si===0 ? rt.map(r=>[r,eq]) : si===1 ? (s===">"?[[2,false]]: s==="≦"?[[2,true]]: s==="≧"?[[2,true]]:[]) : [];
-      marks.forEach(([r,fill])=>{ if(fill) p.dot(r,0,"var(--sol)",6.5); else p.ring(r,0,"var(--sol)",6.5); });
-      rt.forEach(r=>jt(p,r,0,num(r),"var(--solt)",12,"middle",0,22));
-      F.fig.innerHTML=p.svg();
-      let ans;
-      if(si===0) ans = s===">"?"x＜1, 3＜x": s==="<"?"1＜x＜3": s==="≧"?"x≦1, 3≦x":"1≦x≦3";
-      else if(si===1) ans = s===">"?"x=2 以外のすべての実数": s==="<"?"解なし": s==="≧"?"すべての実数":"x=2";
-      else ans = (s===">"||s==="≧")?"すべての実数":"解なし";
-      F.ro.innerHTML=`${R("$"+ex+"$")} ${s}0　（${nm}）<br>解：<b style="color:var(--solt)">${ans}</b><br><small>濃い線：条件をみたす部分のグラフ。x 軸の上の太い線：そのときの x の範囲（●はふくむ、○はふくまない）</small>`;
-    }
-    const b1=buttons(SH.map(([n],i)=>[n,b=>{si=i; on(b1,b); draw();}])), b2=buttons(SG.map(([n],i)=>[n,b=>{gi=i; on(b2,b); draw();}]));
-    function on(g,b){ g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }
-    b1.querySelector("button").classList.add("on"); b2.querySelector("button").classList.add("on");
-    F.ctl.append(b1,b2);
-    draw();
-  };
-
-  /* ===== なっとく数Ⅱ（kajyo 版）の動く図（tools/extract_kajyo.py で取り出した） ===== */
   /* 角度の表示 */
   const PIF={0:"0",15:"@frac{@pi}{12}",30:"@frac{@pi}{6}",45:"@frac{@pi}{4}",60:"@frac{@pi}{3}",75:"@frac{5@pi}{12}",90:"@frac{@pi}{2}",105:"@frac{7@pi}{12}",120:"@frac{2@pi}{3}",135:"@frac{3@pi}{4}",150:"@frac{5@pi}{6}",165:"@frac{11@pi}{12}",180:"@pi",
     195:"@frac{13@pi}{12}",210:"@frac{7@pi}{6}",225:"@frac{5@pi}{4}",240:"@frac{4@pi}{3}",255:"@frac{17@pi}{12}",270:"@frac{3@pi}{2}",285:"@frac{19@pi}{12}",300:"@frac{5@pi}{3}",315:"@frac{7@pi}{4}",330:"@frac{11@pi}{6}",345:"@frac{23@pi}{12}",360:"2@pi"};
@@ -951,6 +550,7 @@ const W = (() => {
   const piTicks=(n)=>{ const L=[[Math.PI/2,"π/2"],[Math.PI,"π"],[3*Math.PI/2,"3π/2"],[2*Math.PI,"2π"],[5*Math.PI/2,"5π/2"],[3*Math.PI,"3π"],[7*Math.PI/2,"7π/2"],[4*Math.PI,"4π"]]; return L.slice(0,n); };
   const rad=d=>d*Math.PI/180;
 
+  const lib = {};
 
   /* 1 紙を折る */
   lib.fold = box => {
@@ -1355,277 +955,13 @@ const W = (() => {
     draw();
   };
 
-  /* ===== 図形と方程式の動く図 =====
-     色（基礎講座 図形と方程式と同じ）：よこ（x）＝青 --gx、たて（y）＝緑 --gy、直線・円＝橙 --gl、長さ＝紫 --gr、領域＝桃 --gp */
-  const zplot = (r=5) => Plot({w:320, h:320, x0:-r, x1:r, y0:-r, y1:r, pad:14});
-  const zticks = (p, r=5) => { const L=[]; for(let k=-r+1;k<r;k++) if(k) L.push([k, String(k).replace("-","−")]); p.xt(L.filter(([v])=>v%2===0)); p.yt(L.filter(([v])=>v%2===0)); return p; };
-  const sg = v => (v<0?"−":"+");
-  const nf = v => fx(v,2);
-  /* 式の見た目：a x + b（係数 1 や 0 を整える） */
-  const lin = (m, n) => { let s = m===0 ? "" : (m===1?"x":m===-1?"−x":nf(m)+"x"); if(n!==0 || !s) s += (s? (n<0?" − ":" + ") : (n<0?"−":"")) + nf(Math.abs(n)); return s; };
-
-  /* 2点の距離：よこの差・たての差・三平方 */
-  lib.zdist = box => {
-    const F=frame(box,"2点 P、Q の距離（点を動かそう）"); let P=[-3,-1], Q=[2,3];
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      p.seg(P[0],P[1],Q[0],P[1],"var(--gx)",3).seg(Q[0],P[1],Q[0],Q[1],"var(--gy)",3).seg(P[0],P[1],Q[0],Q[1],"var(--gr)",3);
-      p.dot(P[0],P[1],"var(--ink)").dot(Q[0],Q[1],"var(--ink)");
-      p.text(P[0],P[1],"P","var(--ink)",14,"end",-6,16,true).text(Q[0],Q[1],"Q","var(--ink)",14,"start",6,-6,true);
-      F.fig.innerHTML=p.svg();
-      const dx=Q[0]-P[0], dy=Q[1]-P[1], d2=dx*dx+dy*dy;
-      const rt = (()=>{ let k=1; for(let j=2;j*j<=d2;j++) if(d2%(j*j)===0) k=j; const m=d2/(k*k); return m===1? String(k) : (k===1?"":k)+"√"+m; })();
-      F.ro.innerHTML=`P(${P.join(", ").replace(/-/g,"−")})　Q(${Q.join(", ").replace(/-/g,"−")})<br><span style="color:var(--gx)">よこの差 ${Math.abs(dx)}</span>　<span style="color:var(--gy)">たての差 ${Math.abs(dy)}</span><br><span class="big">PQ² = ${Math.abs(dx)}² + ${Math.abs(dy)}² = ${d2}</span>　→　<b style="color:var(--gr)">PQ = ${rt}</b>`;
-    }
-    const L=[-4,-3,-2,-1,0,1,2,3,4], lab=L.map(v=>String(v).replace("-","−"));
-    F.ctl.append(listSlider("P の x",L,lab,L.indexOf(P[0]),v=>{P[0]=v;draw();}), listSlider("P の y",L,lab,L.indexOf(P[1]),v=>{P[1]=v;draw();}),
-                 listSlider("Q の x",L,lab,L.indexOf(Q[0]),v=>{Q[0]=v;draw();}), listSlider("Q の y",L,lab,L.indexOf(Q[1]),v=>{Q[1]=v;draw();}));
-    draw();
-  };
-
-  /* 内分点：m:n を動かす */
-  lib.znaibun = box => {
-    const F=frame(box,"線分 PQ を m : n に分ける点 R"); let m=1, n=2; const P=[-4,-2], Q=[2,4];
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      const Rx=(n*P[0]+m*Q[0])/(m+n), Ry=(n*P[1]+m*Q[1])/(m+n);
-      p.seg(P[0],P[1],Rx,Ry,"var(--gl)",4).seg(Rx,Ry,Q[0],Q[1],"var(--gr)",4);
-      p.dot(P[0],P[1],"var(--ink)").dot(Q[0],Q[1],"var(--ink)").dot(Rx,Ry,"var(--orange)",6);
-      p.text(P[0],P[1],"P","var(--ink)",14,"start",8,14,true).text(Q[0],Q[1],"Q","var(--ink)",14,"end",-8,-4,true).text(Rx,Ry,"R","var(--orange)",14,"start",8,14,true);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`P(−4, −2)　Q(2, 4)　<b>PR : RQ = <span style="color:var(--gl)">${m}</span> : <span style="color:var(--gr)">${n}</span></b><br>R の x 座標 = ${R(`$@frac{${n}×(-4)+${m}×2}{${m}+${n}}$`)} = <b>${nf(Rx)}</b>　y 座標 = <b>${nf(Ry)}</b><br><small>Q の座標には m（P がわの長さ）を、P の座標には n をかける。m を大きくすると R は Q に近づく。</small>`;
-    }
-    F.ctl.append(slider("m（P から R）",1,5,1,m,v=>String(v),v=>{m=v;draw();}), slider("n（R から Q）",1,5,1,n,v=>String(v),v=>{n=v;draw();}));
-    draw();
-  };
-
-  /* 直線：点と傾き */
-  lib.zline = box => {
-    const F=frame(box,"点 (p, q) を通り、傾き m の直線"); let px=1, py=3, m=2;
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      p.curve(x=>py+m*(x-px),"var(--gl)",3);
-      p.seg(px,py,px+1,py,"var(--gx)",2.5).seg(px+1,py,px+1,py+m,"var(--gy)",2.5);
-      p.dot(px,py,"var(--ink)");
-      F.fig.innerHTML=p.svg();
-      const n=py-m*px;
-      F.ro.innerHTML=`${R(`$y-${py<0?`(${py})`:py}=${m<0?`(${nf(m)})`:nf(m)}(x-${px<0?`(${px})`:px})$`)}<br>整理すると <span class="big">${R("$y=$")} ${lin(m,n)}</span><br><small>点から<span style="color:var(--gx)">右へ 1</span> 進むと、<span style="color:var(--gy)">上へ ${nf(m)}</span>（傾き）</small>`;
-    }
-    const L=[-3,-2,-1,0,1,2,3], lab=L.map(v=>String(v).replace("-","−"));
-    const M=[-3,-2,-1,-0.5,0,0.5,1,2,3], ml=["−3","−2","−1","−1/2","0","1/2","1","2","3"];
-    F.ctl.append(listSlider("p",L,lab,L.indexOf(px),v=>{px=v;draw();}), listSlider("q",L,lab,L.indexOf(py),v=>{py=v;draw();}), listSlider("傾き m",M,ml,M.indexOf(m),v=>{m=v;draw();}));
-    draw();
-  };
-
-  /* 垂直：傾き m と −1/m */
-  lib.zperp = box => {
-    const F=frame(box,"y = mx と、それに垂直な直線"); let i=5;
-    const M=[-3,-2,-1,-0.5,0.5,1,2,3], ml=["−3","−2","−1","−1/2","1/2","1","2","3"], pl=["1/3","1/2","1","2","−2","−1","−1/2","−1/3"];
-    function draw(){
-      const m=M[i], q=-1/m, p=zplot(); p.grid(1,1).axes(); zticks(p);
-      p.curve(x=>m*x,"var(--gl)",3).curve(x=>q*x,"var(--gr)",3);
-      /* 直角の印 */
-      const u=0.6, a=[1/Math.hypot(1,m),m/Math.hypot(1,m)], b=[1/Math.hypot(1,q),q/Math.hypot(1,q)]; const s=(m>0?-1:1);
-      p.raw(`<polyline points="${p.sx(u*a[0])},${p.sy(u*a[1])} ${p.sx(u*a[0]+s*u*b[0])},${p.sy(u*a[1]+s*u*b[1])} ${p.sx(s*u*b[0])},${p.sy(s*u*b[1])}" fill="none" style="stroke:var(--ink)" stroke-width="1.5"/>`);
-      /* 傾きの階段 */
-      p.seg(2,2*m,3,2*m,"var(--gx)",2).seg(3,2*m,3,3*m,"var(--gy)",2);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`<span style="color:var(--gl)">傾き ${ml[i]}</span>　と　<span style="color:var(--gr)">傾き ${pl[i]}</span><br><span class="big">${ml[i]} × ${pl[i].startsWith("−")?"("+pl[i]+")":pl[i]} = −1</span><br><small>垂直な傾きは「ひっくり返して、符号を反対に」。</small>`;
-    }
-    F.ctl.append(listSlider("m",M,ml,i,(v,k)=>{i=k;draw();}));
-    draw();
-  };
-
-  /* 円：中心と半径 */
-  lib.zcircle = box => {
-    const F=frame(box,"中心 (a, b)、半径 r の円"); let a=2, b=1, r=3, t=40;
-    function draw(){
-      const p=zplot(6); p.grid(1,1).axes(); zticks(p,6);
-      p.circle(a,b,r,"var(--gl)",3);
-      const X=a+r*Math.cos(t*Math.PI/180), Y=b+r*Math.sin(t*Math.PI/180);
-      p.seg(a,b,X,b,"var(--gx)",2.5).seg(X,b,X,Y,"var(--gy)",2.5).seg(a,b,X,Y,"var(--gr)",2.5);
-      p.dot(a,b,"var(--ink)").dot(X,Y,"var(--orange)",6).text(X,Y,"P(x, y)","var(--orange)",13,"start",8,-6);
-      F.fig.innerHTML=p.svg();
-      const A=v=>v===0?"x":(v>0?`(x−${v})`:`(x+${-v})`), B=v=>v===0?"y":(v>0?`(y−${v})`:`(y+${-v})`);
-      F.ro.innerHTML=`P はいつも中心から距離 <b style="color:var(--gr)">${r}</b>。三平方で<br><span style="color:var(--gx)">(x−a)²</span> + <span style="color:var(--gy)">(y−b)²</span> = <span style="color:var(--gr)">r²</span><br><span class="big">${A(a)}² + ${B(b)}² = ${r*r}</span>`;
-    }
-    const L=[-3,-2,-1,0,1,2,3], lab=L.map(v=>String(v).replace("-","−"));
-    F.ctl.append(listSlider("a",L,lab,L.indexOf(a),v=>{a=v;draw();}), listSlider("b",L,lab,L.indexOf(b),v=>{b=v;draw();}), slider("r",1,4,1,r,v=>String(v),v=>{r=v;draw();}), slider("P を回す",0,360,5,t,v=>v+"°",v=>{t=v;draw();}));
-    draw();
-  };
-
-  /* 円と直線：x²+y²=4 と y=x+k */
-  lib.zcl = box => {
-    const F=frame(box,"円 x² + y² = 4 と 直線 y = x + k"); let k=1;
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      p.circle(0,0,2,"var(--gl)",3).curve(x=>x+k,"var(--gx)",3);
-      const fx0=-k/2, fy0=k/2; p.seg(0,0,fx0,fy0,"var(--gr)",2.5,"5 4"); p.dot(0,0,"var(--ink)",4);
-      const D=8-k*k; // 2x²+2kx+k²−4=0 の D/4 = k² − 2(k²−4) = 8 − k²
-      if(D>=-1e-9){ const s=Math.sqrt(Math.max(D,0)); [(-k-s)/2,(-k+s)/2].forEach(x=>p.dot(x,x+k,"var(--orange)",5.5)); }
-      F.fig.innerHTML=p.svg();
-      const d=Math.abs(k)/Math.SQRT2;
-      const rel = Math.abs(D)<1e-9 ? "d = r　→　<b>接する</b>（共有点 1 こ）" : D>0 ? "d ＜ r　→　<b>2点で交わる</b>" : "d ＞ r　→　<b>共有点なし</b>";
-      F.ro.innerHTML=`k = ${nf(k)}　中心と直線の<span style="color:var(--gr)">距離 d = ${R(`$@frac{|${nf(k)}|}{@sqrt2}$`)} ≒ ${fx(d,2)}</span>　半径 r = 2<br><span class="big">${rel}</span>`;
-    }
-    const K=[-4,-3,-2*Math.SQRT2,-2,-1,0,1,2,2*Math.SQRT2,3,4], kl=["−4","−3","−2√2","−2","−1","0","1","2","2√2","3","4"];
-    F.ctl.append(listSlider("k",K,kl,6,v=>{k=v;draw();}));
-    draw();
-  };
-
-  /* 軌跡：O と Q から等しい距離の点 */
-  lib.zlocus = box => {
-    const F=frame(box,"O(0, 0) と Q(4, 2) から等しい距離にある点 P をさがそう"); let x=1, y=1; const found=new Set();
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      const d1=Math.hypot(x,y), d2=Math.hypot(x-4,y-2), eq=Math.abs(d1-d2)<1e-9;
-      if(eq) found.add(x+","+y);
-      if(found.size>=3) p.curve(t=>5-2*t,"var(--gl)",2.5,{dash:"6 5"});
-      found.forEach(s=>{ const [a,b]=s.split(",").map(Number); p.dot(a,b,"var(--orange)",5); });
-      p.seg(0,0,x,y,"var(--gx)",2.5).seg(4,2,x,y,"var(--gy)",2.5);
-      p.dot(0,0,"var(--ink)").dot(4,2,"var(--ink)").dot(x,y,eq?"var(--orange)":"var(--muted)",6);
-      p.text(0,0,"O","var(--ink)",13,"end",-6,16,true).text(4,2,"Q","var(--ink)",13,"start",6,-6,true).text(x,y,"P","var(--ink)",13,"start",8,14,true);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`<span style="color:var(--gx)">OP ≒ ${fx(d1,2)}</span>　<span style="color:var(--gy)">QP ≒ ${fx(d2,2)}</span>　${eq?"<b>等しい！</b>":""}<br><small>見つけた点 ${found.size} こ${found.size>=3?"　→　点がならぶ線が見えてきた（橙の点線）":"（3こ見つけると、線が出る）"}</small>`;
-    }
-    const L=[-4,-3,-2,-1,0,1,2,3,4], lab=L.map(v=>String(v).replace("-","−"));
-    F.ctl.append(listSlider("P の x",L,lab,L.indexOf(x),v=>{x=v;draw();}), listSlider("P の y",L,lab,L.indexOf(y),v=>{y=v;draw();}));
-    draw();
-  };
-
-  /* 領域：y > x + 1 を満たす点 */
-  lib.zregion = box => {
-    const F=frame(box,"y > x + 1 を満たす点はどこ？"); let x=0, y=3, show=false;
-    function draw(){
-      const p=zplot(); p.grid(1,1).axes(); zticks(p);
-      if(show) p.poly([[-5,-4],[4,5],[-5,5]],"var(--gp)",.18);
-      p.curve(t=>t+1,"var(--gl)",2.5,{dash:"7 5"});
-      const ok=y>x+1;
-      p.dot(x,y,ok?"var(--gp)":"var(--muted)",7).text(x,y,`(${x}, ${y})`.replace(/-/g,"−"),"var(--ink)",12,"start",9,-6);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`点 (${x}, ${y}) を入れると　${R(`$y=${y<0?"−"+(-y):y}$`)}、${R(`$x+1=${x+1<0?"−"+(-(x+1)):x+1}$`)}<br><span class="big">${ok?"成り立つ（○）":"成り立たない（×）"}</span><br><small>境界の直線 y = x + 1 は「ふくまない」ので点線。</small>`.replace(/\(-/g,"(−");
-    }
-    const L=[-4,-3,-2,-1,0,1,2,3,4], lab=L.map(v=>String(v).replace("-","−"));
-    F.ctl.append(listSlider("x",L,lab,L.indexOf(x),v=>{x=v;draw();}), listSlider("y",L,lab,L.indexOf(y),v=>{y=v;draw();}),
-      buttons([["成り立つ点をぬる",b=>{ show=!show; b.textContent=show?"ぬりを消す":"成り立つ点をぬる"; draw(); }]]));
-    draw();
-  };
-
-  /* ===== いろいろな式の動く図 ===== */
-  /* パスカルの三角形と (a+b)^n */
-  lib.pascal = box => {
-    const F=frame(box,"(a + b)ⁿ の係数（n を動かそう）"); let n=3;
-    const C=(n,r)=>{ let v=1; for(let k=0;k<r;k++) v=v*(n-k)/(k+1); return Math.round(v); };
-    function draw(){
-      let h='<div style="text-align:center;font-family:var(--f-math);line-height:1.9">';
-      for(let m=0;m<=Math.max(n,1)+0;m++){ if(m>6) break;
-        h+=`<div style="${m===n?"font-weight:800;color:var(--teal);font-size:18px":"color:var(--muted);font-size:15px"}">`+[...Array(m+1)].map((_,r)=>`<span style="display:inline-block;min-width:30px">${C(m,r)}</span>`).join("")+`</div>`; }
-      h+='</div>'; F.fig.innerHTML=h;
-      const term=(r)=>{ const c=C(n,r), ea=n-r, eb=r; let t=(c===1?"":c)+(ea? "a"+(ea>1?`^${ea}`:""):"")+(eb? "b"+(eb>1?`^${eb}`:""):""); return t||"1"; };
-      F.ro.innerHTML=`<span class="big">${R(`$(a+b)^${n}=${[...Array(n+1)].map((_,r)=>term(r)).join("+")}$`)}</span><br><small>どの段も、両はしは 1。まん中の数は、すぐ上の2つの数の和。$a^{n-r}b^r$ の係数は ₙCᵣ（n 個のかっこから b を r 個選ぶ選び方）。</small>`.replace(/\$([^$]*)\$/g,(m,x)=>R("$"+x+"$"));
-    }
-    F.ctl.append(slider("n",1,6,1,n,v=>String(v),v=>{n=v;draw();}));
-    draw();
-  };
-
-  /* 割り算の筆算を1行ずつ：(x³+2x²−5x+3)÷(x−1) */
-  lib.polydiv = box => {
-    const F=frame(box,"(x³ + 2x² − 5x + 3) ÷ (x − 1) の筆算"); let k=0;
-    const steps=[
-      ["x³ ÷ x = <b>x²</b>（商の1つめ）","x²(x − 1) = x³ − x² をひく → 3x² − 5x"],
-      ["3x² ÷ x = <b>3x</b>（商の2つめ）","3x(x − 1) = 3x² − 3x をひく → −2x + 3"],
-      ["−2x ÷ x = <b>−2</b>（商の3つめ）","−2(x − 1) = −2x + 2 をひく → <b>1</b>"],
-      ["余り 1 は x − 1 より次数が低い。ここで終わり。","商 <b>x² + 3x − 2</b>、余り <b>1</b>"],
-    ];
-    const lines=["　　　　x³ + 2x² − 5x + 3","−)　 x³ −　x²","　　　　　 3x² − 5x","　−)　　 3x² − 3x","　　　　　　　 −2x + 3","　　−)　　　 −2x + 2","　　　　　　　　　　 1"];
-    const quo=["x²","x² + 3x","x² + 3x − 2","x² + 3x − 2"];
-    function draw(){
-      const show = k===0?1: Math.min(lines.length, 1+2*k);
-      F.fig.innerHTML=`<div style="font-family:var(--f-math);font-size:16px;line-height:1.7;white-space:pre;overflow-x:auto;padding:6px 4px">商：<b style="color:var(--teal)">${k?quo[k-1]:"　"}</b>\n${lines.slice(0,show).join("\n")}</div>`;
-      F.ro.innerHTML = k ? `${steps[k-1][0]}<br>${steps[k-1][1]}` : "「つぎ」で1行ずつ進む。整数の割り算と同じ「たてる → かける → ひく → おろす」。";
-    }
-    F.ctl.append(buttons([["◀ もどる",()=>{ if(k>0){k--;draw();} }],["つぎ ▶",()=>{ if(k<4){k++;draw();} }]]));
-    draw();
-  };
-
-  /* 剰余の定理：P(a) を調べる */
-  lib.rem = box => {
-    const F=frame(box,"P(x) = x³ − 2x² − 5x + 6 に x = a を入れる"); let a=1;
-    const P=x=>x**3-2*x*x-5*x+6;
-    function draw(){
-      const p=Plot({w:320,h:240,x0:-3.5,x1:4.5,y0:-12,y1:12,pad:16}); p.grid(1,4).axes();
-      p.xt([-3,-2,-1,1,2,3,4].map(v=>[v,String(v).replace("-","−")])).yt([[-8,"−8"],[8,"8"]]);
-      p.curve(P,"var(--gl)",2.5);
-      const v=P(a); p.seg(a,0,a,v,"var(--gr)",2.5,"4 4").dot(a,v,v===0?"var(--orange)":"var(--gr)",6);
-      F.fig.innerHTML=p.svg();
-      const xa = a<0?`x + ${-a}`:`x − ${a}`;
-      F.ro.innerHTML=`P(${String(a).replace("-","−")}) = <b>${String(v).replace("-","−")}</b>　→　${R("$P(x)$")} を ${xa} で割った余りは <b>${String(v).replace("-","−")}</b><br>${v===0?`<span class="big">余り 0：${xa} は P(x) の<b>因数</b>（割り切れる）</span>`:`<small>グラフが x 軸と交わる所（P(a)=0）をさがそう。</small>`}`;
-    }
-    F.ctl.append(slider("a",-3,4,1,a,v=>String(v).replace("-","−"),v=>{a=v;draw();}));
-    draw();
-  };
-
-  /* 相加平均と相乗平均：x + 16/x */
-  lib.amgm = box => {
-    const F=frame(box,"たて x、よこ 16/x の長方形（面積はいつも 16）"); let x=2;
-    function draw(){
-      const y=16/x, u=12, ox=20, oy=14, W=Math.min(x,24)*u, H=Math.min(y,24)*u;
-      let s=`<svg viewBox="0 0 340 ${Math.max(H,4*u)+40}" role="img"><rect x="${ox}" y="${oy}" width="${W}" height="${H}" style="fill:var(--teal-soft);stroke:var(--teal)" stroke-width="2"/>`;
-      s+=`<rect x="${ox}" y="${oy}" width="${4*u}" height="${4*u}" style="fill:none;stroke:var(--orange)" stroke-width="2" stroke-dasharray="5 4"/>`;
-      s+=`<text x="${ox+W/2}" y="${oy+H+18}" text-anchor="middle" style="fill:var(--gx);font-size:14px;font-family:var(--f-math)">x = ${fx(x,2)}</text>`;
-      s+=`<text x="${ox+Math.max(W,4*u)+8}" y="${oy+H/2+5}" style="fill:var(--gy);font-size:14px;font-family:var(--f-math)">16/x = ${fx(y,2)}</text></svg>`;
-      F.fig.innerHTML=s;
-      F.ro.innerHTML=`たて＋よこ ＝ ${fx(x,2)} ＋ ${fx(y,2)} ＝ <b class="big">${fx(x+y,2)}</b><br>相乗平均 ${R("$@sqrt{x×@frac{16}{x}}=4$")} だから　${R("$x+@frac{16}{x}≧2×4=8$")}<br><small>${Math.abs(x-4)<1e-9?"<b>x = 16/x（正方形）のとき、和は最小の 8</b>":"橙の点線の正方形（4×4）のとき、和がいちばん小さくなる"}</small>`;
-    }
-    const L=[0.5,1,1.5,2,2.5,3,4,5,6,8,10,16];
-    F.ctl.append(listSlider("x",L,L.map(v=>String(v)),3,v=>{x=v;draw();}));
-    draw();
-  };
-
-  /* i の累乗：回転 */
-  lib.ipow = box => {
-    const F=frame(box,"i をかけるたびに 90° 回る"); let n=1;
-    const V=[["1",1,0],["i",0,1],["−1",-1,0],["−i",0,-1]];
-    function draw(){
-      const p=Plot({w:260,h:260,x0:-1.6,x1:1.6,y0:-1.6,y1:1.6,pad:12}); p.axes("実","虚");
-      V.forEach(([l,a,b])=>p.dot(a,b,"var(--muted)",4).text(a,b,l,"var(--muted)",13,"start",6,-6));
-      const [l,a,b]=V[n%4]; p.seg(0,0,a,b,"var(--gl)",3).dot(a,b,"var(--orange)",7);
-      F.fig.innerHTML=p.svg();
-      F.ro.innerHTML=`<span class="big">${R(`$i^${n}$`)} = ${l}</span><br><small>${R("$i^2=-1$")}、${R("$i^3=i^2×i=-i$")}、${R("$i^4=(i^2)^2=1$")}。4 回で 1 にもどる。</small>`;
-    }
-    F.ctl.append(slider("n",1,8,1,n,v=>String(v),v=>{n=v;draw();}));
-    draw();
-  };
-
-  /* 判別式と解：x² + 2x + c = 0 */
-  lib.dz = box => {
-    const F=frame(box,"y = x² + 2x + c と x 軸（c を動かそう）"); let c=-3;
-    function draw(){
-      const p=Plot({w:320,h:240,x0:-5,x1:3,y0:-5,y1:9,pad:16}); p.grid(1,1).axes();
-      p.xt([-4,-3,-2,-1,1,2].map(v=>[v,String(v).replace("-","−")]));
-      p.curve(x=>x*x+2*x+c,"var(--gl)",2.5);
-      const D=4-4*c;
-      if(D>=0){ const s=Math.sqrt(D)/2; [-1-s,-1+s].forEach(x=>p.dot(x,0,"var(--orange)",6)); }
-      F.fig.innerHTML=p.svg();
-      const q=Math.sqrt(Math.abs(D))/2;
-      const sol = D>0 ? `x = −1 ± ${fx(q,3)}（異なる2つの実数解）` : D===0 ? "x = −1（重解）" : `x = −1 ± ${q===1?"":fx(q,3)}i（異なる2つの<b>虚数解</b>）`;
-      F.ro.innerHTML=`判別式 D = 2² − 4×1×(${String(c).replace("-","−")}) = <b>${String(D).replace("-","−")}</b><br><span class="big">${sol}</span><br><small>${D<0?"グラフは x 軸と出会わない。でも、複素数の範囲なら解がある。":"グラフと x 軸の出会う所が、実数解。"}</small>`;
-    }
-    F.ctl.append(slider("c",-3,5,1,c,v=>String(v).replace("-","−"),v=>{c=v;draw();}));
-    draw();
-  };
-
   return lib;
 })();
 
-/* ===== なっとく 数Ⅰ 2次関数　全9回（第0回＋第1〜8回）の中身 =====
-   数式は $ ... $ の中に @記法（tex.js 参照）。$ の外に「<」を書かない（＜ を使う）。
-   FILL の ans は生徒の入力と同じ書き方（√ / − ( )）。chk は検算用（Python/sympy の式。x, a, k, t が使える）。
-   FILLS は □ がいくつかある問題：parts の中の B(ans, chk) が □。
-   CH の ov は選択肢の値（sympy の式）。MU の cond は「0 になれば正解」の式（t に選択肢の値を入れる）。
-   section の tag：ふり返り（前に習ったこと）／見る／手を動かす／考える／解く。
-   動画との対応は video.js（中身を作ったあとで入れた）。
-   back：その回の前に確かめておきたい回（回の上に「↩ ◯◯があやしいときは」を出す）。 */
+/* ===== 全20回の中身 =====
+   数式は $ ... $ の中に @記法（tex.js 参照）。
+   FILL の ans は生徒の入力と同じ書き方（√ π x ^ /）。chk は検算用（Python/sympy の式）。
+   CH/MU の ov は選択肢の値（sympy の式）。cond は「0 になれば正解」の式（t が角）。 */
 const NAZO = (html) => ({t:"info", k:"なぞ", cls:"nazo", html});
 const WORD = (html, k="ことば") => ({t:"info", k, cls:"word", html});
 const INFO = (k, html) => ({t:"info", k, html});
@@ -1634,586 +970,20 @@ const FIG = (name, arg) => ({t:"fig", name, arg});
 const CH = (q, opts, ans, o) => Object.assign({t:"choice", q, opts, ans}, o||{});
 const MU = (q, opts, ans, o) => Object.assign({t:"multi", q, opts, ans}, o||{});
 const FILL = (q, ans, o) => Object.assign({t:"fill", q, ans}, o||{});
-const FILLS = (q, parts, o) => Object.assign({t:"fills", q, parts}, o||{});
-const B = (ans, chk) => ({b:1, ans, chk: chk==null ? ans.replace(/−/g,"-") : chk});
 const CLS = (q, opts, rows, o) => Object.assign({t:"cls", q, opts, rows}, o||{});
 const FREE = (q) => ({t:"free", q});
 const S = (tag, title, items) => ({tag, title, items});
 
-const ZONES = [];
-/* ===== なっとく数Ⅱ いろいろな式　全9回（第0回＋第1〜8回）の中身 =====
-   組み立て：数でやってきたことを式でもやる（整数の割り算 → 多項式の割り算、分数 → 分数式、√ → 複素数）。
-   複素数の答えは「実部の □ ＋ 虚部の □ i」で入れる。chk：sympy で確かめる式（FILLS は □ の順に答えのリスト）。 */
-const ZI = ZONES.length;
-ZONES.push(
-  {name:"ふり返り", sub:"数Ⅰの展開・因数分解・2次方程式", c:"--z0", t:"--z0t", f:"shiki"},
-  {name:"式の計算", sub:"3次式・割り算・分数式", c:"--z1", t:"--z1t", f:"shiki"},
-  {name:"等式・不等式の証明", sub:"恒等式・相加平均と相乗平均", c:"--z2", t:"--z2t", f:"shiki"},
-  {name:"複素数と方程式", sub:"i・判別式・解と係数・高次方程式", c:"--z3", t:"--z3t", f:"shiki"},
-);
-const LESSONS_I = [
-{id:"I0", no:0, zone:ZI+0, title:"数Ⅰのふり返り：展開・因数分解・2次方程式", kp:"√",
- goal:"乗法公式で展開・因数分解できる。2次方程式を因数分解か解の公式で解ける。判別式の符号で解の個数がわかる。",
- secs:[
-  S("見る","この分野の地図",[
-    NAZO("数でやってきたことを、式でもやる。それが「いろいろな式」。整数の割り算 → 式の割り算、分数 → 分数式、√ → 2乗して −1 になる数。まず、土台の数Ⅰの計算を確かめよう。"),
-  ]),
-  S("手を動かす","展開と因数分解",[
-    FILLS("$(x+3)(x-5)=x^2-$",[B("2"),"$x-$",B("15")],{chk:"[2,15]"}),
-    FILLS("$x^2-9=(x+3)(x-$",[B("3"),"$)$"],{chk:"[3]"}),
-    FILLS("$x^2+x-6=(x+$",[B("3"),"$)(x-$",B("2"),"$)$"],{chk:"[3,2]",hint:"かけて −6、たして 1 になる2数"}),
-  ]),
-  S("手を動かす","2次方程式",[
-    FILLS("$x^2-5x+6=0$ の解（小さい順）",[B("2"),"、",B("3")],{chk:"[2,3]"}),
-    WORD("2次方程式 $ax^2+bx+c=0$ の<b>解の公式</b>　$x=@frac{-b±@sqrt{b^2-4ac}}{2a}$<br>$D=b^2-4ac$ を<b>判別式</b>という。$D>0$：実数解2つ　$D=0$：1つ（重解）　$D<0$：実数解なし"),
-    FILLS("$x^2-2x-1=0$ の解",["$x=1±$",B("√2")],{chk:"[sqrt(2)]",hint:"$@frac{2±@sqrt{4+4}}{2}=@frac{2±2@sqrt2}{2}$"}),
-  ]),
-  S("考える","判別式",[
-    CH("$x^2+2x+3=0$ の判別式 D の符号は？",["正","0","負"],2,{why:"$D=2^2-4×1×3=-8$。負。"}),
-    CH("$D<0$ のとき、2次方程式の実数の解は？",["2つ","1つ","ない"],2,{why:"√ の中が負になり、実数の範囲では解けない。この分野の後半で、解ける数（複素数）を作る。"}),
-  ]),
- ]},
-
-{id:"I1", no:1, zone:ZI+1, title:"3次式の展開と二項定理", kp:"",
- goal:"3次の乗法公式で展開・因数分解できる。パスカルの三角形・二項定理で係数を出せる。",
- secs:[
-  S("ふり返り","2乗の展開",[
-    FILLS("$(x+4)^2=x^2+$",[B("8"),"$x+$",B("16")],{chk:"[8,16]"}),
-  ]),
-  S("見る","3乗の公式",[
-    NAZO("$(a+b)^2=a^2+2ab+b^2$。では $(a+b)^3$ は？ $(a+b)^2(a+b)$ と、2乗の結果にもう1回かければいい。"),
-    WORD("$(a+b)^3=a^3+3a^2b+3ab^2+b^3$　　$(a-b)^3=a^3-3a^2b+3ab^2-b^3$<br>$a^3+b^3=(a+b)(a^2-ab+b^2)$　　$a^3-b^3=(a-b)(a^2+ab+b^2)$"),
-  ]),
-  S("手を動かす","展開と因数分解",[
-    FILLS("$(x+2)^3=x^3+$",[B("6"),"$x^2+$",B("12"),"$x+$",B("8")],{chk:"[6,12,8]",hint:"$a=x$、$b=2$：$3a^2b=3x^2×2$、$3ab^2=3x×4$"}),
-    FILLS("$(x-1)^3=x^3-$",[B("3"),"$x^2+$",B("3"),"$x-$",B("1")],{chk:"[3,3,1]"}),
-    FILLS("$x^3+8=(x+2)(x^2-$",[B("2"),"$x+$",B("4"),"$)$"],{chk:"[2,4]",hint:"$8=2^3$。$a^2-ab+b^2$ に $a=x$、$b=2$"}),
-    FILLS("$x^3-27=(x-3)(x^2+$",[B("3"),"$x+$",B("9"),"$)$"],{chk:"[3,9]"}),
-  ]),
-  S("見る","パスカルの三角形",[
-    FIG("pascal"),
-    WORD("$(a+b)^n$ の係数は、パスカルの三角形の n 段目。<br><b>二項定理</b>：$(a+b)^n$ を展開したときの $a^{n-r}b^r$ の係数は ₙCᵣ"),
-  ]),
-  S("手を動かす","係数を出す",[
-    FILL("$(a+b)^4$ の $a^2b^2$ の係数","6",{chk:"binomial(4,2)"}),
-    FILL("$(a+b)^5$ の $a^3b^2$ の係数","10",{chk:"binomial(5,2)"}),
-    FILL("$(x+2)^4$ の $x^2$ の係数","24",{chk:"binomial(4,2)*2**2",hint:"$x^2×2^2$ の項。係数は ₄C₂ × $2^2$"}),
-  ]),
-  S("考える","よくあるまちがい",[
-    CH("$(x+1)^3$ を展開すると？",["$x^3+1$","$x^3+3x^2+3x+1$","$x^3+x^2+x+1$"],1,{why:"3乗は「それぞれを3乗してたす」ではない。$(x+1)(x+1)(x+1)$ から、x と 1 の選び方の数だけ項ができる（パスカルの三角形の 1, 3, 3, 1）。"}),
-  ]),
-  S("解く","まとめて",[
-    FILL("$(x-1)^5$ の $x^3$ の係数","10",{chk:"binomial(5,2)*(-1)**2",hint:"$x^3×(-1)^2$ の項"}),
-    FILL("$(2x+1)^3$ の $x^2$ の係数","12",{chk:"expand((2*x+1)**3).coeff(x,2)",hint:"$3×(2x)^2×1$"}),
-  ]),
- ]},
-
-{id:"I2", no:2, zone:ZI+1, title:"多項式の割り算", kp:"",
- goal:"多項式の割り算の筆算ができる。A = BQ + R の形で書ける。",
- secs:[
-  S("ふり返り","整数の割り算",[
-    FILLS("$17÷5$",["商 ",B("3"),"　余り ",B("2")],{chk:"[3,2]"}),
-  ]),
-  S("見る","式でも同じ筆算",[
-    NAZO("$17÷5=3$ 余り 2 は、$17=5×3+2$ と書ける。式でも、同じ「たてる → かける → ひく → おろす」で割り算ができる。"),
-    FIG("polydiv"),
-    WORD("A を B で割った商を Q、余りを R とすると　$A=BQ+R$（R の次数 ＜ B の次数）<br>筆算は、どちらも<b>次数の高い順</b>に並べてから。ない次数の所は 0 か空白をあけておく。"),
-  ]),
-  S("手を動かす","筆算する",[
-    FILLS("$(x^2+5x+7)÷(x+2)$",["商 $x+$",B("3"),"　余り ",B("1")],{chk:"[3,1]",hint:"$x^2÷x=x$。$x(x+2)$ をひくと $3x+7$"}),
-    FILLS("$(2x^2-x-4)÷(x-2)$",["商 $2x+$",B("3"),"　余り ",B("2")],{chk:"[3,2]"}),
-    FILLS("$(x^3-1)÷(x-1)$",["商 $x^2+x+$",B("1"),"　余り ",B("0")],{chk:"[1,0]",hint:"$x^3+0x^2+0x-1$ と書いて筆算"}),
-  ]),
-  S("考える","筆算の注意",[
-    CH("$(x^3+1)÷(x+1)$ を筆算するとき、気をつけることは？",["$x^2$ と $x$ の場所をあけておく","そのまま $x^3+1$ と書いて始める"],0,{why:"$x^3+0x^2+0x+1$ と考える。場所をあけないと、ひき算で次数がずれる。"}),
-    CH("$A=BQ+R$ で、B が1次式のとき、余り R は？",["定数（数）","1次式","2次式"],0,{why:"余りの次数は、割る式の次数より低い。"}),
-  ]),
-  S("解く","割られる式をもとにもどす",[
-    FILLS("割る式が $x-3$、商が $x+2$、余りが 4。割られる式は",["$x^2-$",B("1"),"$x-$",B("2")],{chk:"[1,2]",hint:"$A=(x-3)(x+2)+4$"}),
-    FILLS("$(x^3+2x^2-5x+3)÷(x-1)$",["商 $x^2+$",B("3"),"$x-$",B("2"),"　余り ",B("1")],{chk:"[3,2,1]"}),
-  ]),
- ]},
-
-{id:"I3", no:3, zone:ZI+1, title:"剰余の定理と因数定理（ボス回）", kp:"",
- goal:"割り算をしないで余りを出せる（P(a)）。因数定理で3次式を因数分解できる。",
- secs:[
-  S("ふり返り","A = BQ + R",[
-    FILL("$x^2+3x+5$ を $x-1$ で割った余り（筆算で）","9",{chk:"rem(x**2+3*x+5, x-1)"}),
-  ]),
-  S("見る","代入するだけで余りがわかる",[
-    NAZO("$P(x)=x^3-2x^2-5x+6$ を $x-1$ で割った余り。筆算しなくても、$P(1)$ を計算するだけでわかる。なぜだろう。"),
-    FIG("rem"),
-    WORD("<b>剰余の定理</b>：P(x) を $x-a$ で割った余りは P(a)<br>（$P(x)=(x-a)Q(x)+R$ に $x=a$ を入れると、$P(a)=0×Q(a)+R=R$）<br><b>因数定理</b>：$P(a)=0$ ⇔ P(x) は $x-a$ で割り切れる（$x-a$ を因数にもつ）"),
-  ]),
-  S("手を動かす","余りを出す",[
-    FILL("$P(x)=x^3-2x^2-5x+6$ で、P(2)","-4",{chk:"(x**3-2*x**2-5*x+6).subs(x,2)"}),
-    FILL("この P(x) を $x+1$ で割った余り","8",{chk:"(x**3-2*x**2-5*x+6).subs(x,-1)",hint:"$x+1=x-(-1)$。P(−1) を計算"}),
-    CLS("$x-a$ は P(x) の因数？（P(a) を計算）",["因数","因数でない"],[["$x-1$",0],["$x+2$",0],["$x-3$",0],["$x+1$",1]]),
-  ]),
-  S("考える","代入する数",[
-    CH("$x+2$ で割った余りを求めるとき、代入する数は？",["2","−2"],1,{why:"$x+2=x-(-2)$。「$x+2=0$ になる x」を入れる、と覚えてもよい。"}),
-  ]),
-  S("解く","ボス：3次式の因数分解",[
-    BOSS("$P(x)=x^3-6x^2+11x-6$ を因数分解しよう。<br>① $P(a)=0$ となる a を、定数項 6 の約数 ±1, ±2, ±3, ±6 からさがす　② $x-a$ で割る　③ 商を因数分解"),
-    FILL("P(1)","0",{chk:"(x**3-6*x**2+11*x-6).subs(x,1)"}),
-    FILLS("P(x) を $x-1$ で割った商",["$x^2-$",B("5"),"$x+$",B("6")],{chk:"[5,6]"}),
-    FILLS("$x^3-6x^2+11x-6=(x-1)(x-$",[B("2"),"$)(x-$",B("3"),"$)$"],{chk:"[2,3]"}),
-    FILLS("$x^3+2x^2-x-2=(x-1)(x+$",[B("1"),"$)(x+$",B("2"),"$)$"],{chk:"[1,2]",hint:"P(1)=0。$x-1$ で割ると商は $x^2+3x+2$"}),
-  ]),
- ]},
-
-{id:"I4", no:4, zone:ZI+2, title:"分数式と恒等式", kp:"",
- goal:"分数式を約分・通分できる。恒等式の係数をくらべて文字の値を決められる。",
- secs:[
-  S("ふり返り","因数分解",[
-    FILLS("$x^2-x-2=(x+$",[B("1"),"$)(x-$",B("2"),"$)$"],{chk:"[1,2]"}),
-  ]),
-  S("見る","分数と同じように",[
-    NAZO("$@frac{6}{8}=@frac{3}{4}$ のように、分数は約分できた。$@frac{x^2-1}{x^2+x}$ も、因数分解すれば約分できる。"),
-    WORD("<b>分数式</b>：約分は、分子・分母を<b>因数分解</b>して、共通の因数で割る。たし算・ひき算は<b>通分</b>（分母をそろえる）。"),
-  ]),
-  S("手を動かす","約分・通分",[
-    FILL("$@frac{x^2-1}{x^2+x}$ を約分すると","(x-1)/x",{x:true,chk:"cancel((x**2-1)/(x**2+x))",hint:"分子 $(x+1)(x-1)$、分母 $x(x+1)$"}),
-    FILL("$@frac{x^2-4}{x^2-x-2}$ を約分すると","(x+2)/(x+1)",{x:true,chk:"cancel((x**2-4)/(x**2-x-2))"}),
-    FILL("$@frac{1}{x}+@frac{1}{x+1}$ を計算すると","(2x+1)/(x(x+1))",{x:true,chk:"together(1/x+1/(x+1))",hint:"分母を $x(x+1)$ にそろえる"}),
-  ]),
-  S("考える","消してよいのはどれ？",[
-    CH("$@frac{x^2-1}{x^2+x}$ の「$x^2$ どうしを消して」$@frac{-1}{x}$ とした。正しい？",["正しい","まちがい"],1,{why:"約分できるのは、かけ算でできた<b>因数</b>だけ。たし算・ひき算の一部だけを消すことはできない。$x=2$ を入れると、もとの式は $@frac36=@frac12$、$@frac{-1}{2}$ とは合わない。"}),
-  ]),
-  S("見る","恒等式",[
-    WORD("x にどんな値を入れても成り立つ等式を<b>恒等式</b>という。例　$(x+1)^2=x^2+2x+1$<br>恒等式なら、両辺の<b>同じ次数の項の係数が等しい</b>（係数比較）。"),
-  ]),
-  S("手を動かす","恒等式の係数",[
-    CLS("恒等式？ 方程式？",["恒等式","方程式"],[["$(x-1)(x+1)=x^2-1$",0],["$2x+1=5$",1],["$x^2-1=0$",1],["$(x+2)^2-4x=x^2+4$",0]],{why:"方程式は、特定の x のときだけ成り立つ。"}),
-    FILLS("$a(x-1)+b(x+1)=4x+2$ が恒等式のとき",["$a=$",B("1"),"　$b=$",B("3")],{chk:"[1,3]",hint:"左辺を整理：$(a+b)x+(-a+b)$。$a+b=4$、$-a+b=2$"}),
-  ]),
-  S("解く","係数をくらべる",[
-    FILLS("$x^2+ax+b=(x+3)(x-1)$ が恒等式のとき",["$a=$",B("2"),"　$b=$",B("−3")],{chk:"[2,-3]"}),
-    FILL("$@frac{x}{x-1}-@frac{1}{x-1}$ を計算すると","1",{x:true,chk:"cancel(x/(x-1)-1/(x-1))"}),
-  ]),
- ]},
-
-{id:"I5", no:5, zone:ZI+2, title:"等式・不等式の証明と、相加平均・相乗平均", kp:"",
- goal:"「左辺 − 右辺」で等式・不等式を証明できる。相加平均 ≧ 相乗平均で最小値を出せる。",
- secs:[
-  S("ふり返り","展開",[
-    FILLS("$(a-b)^2=a^2-$",[B("2"),"$ab+b^2$"],{chk:"[2]"}),
-  ]),
-  S("見る","左辺 − 右辺 を調べる",[
-    NAZO("「A = B」を証明するには、$A-B$ を計算して 0 になることを示せばよい。「A ≧ B」なら、$A-B≧0$ を示す。0 以上だと言うには、(実数)² ≧ 0 が役に立つ。"),
-    WORD("等式 $A=B$ の証明：$A-B=0$ を示す（どちらかの辺を変形して、もう一方と同じ式にしてもよい）。<br>不等式 $A≧B$ の証明：$A-B≧0$ を示す。<b>実数の2乗は 0 以上</b>をよく使う。"),
-  ]),
-  S("手を動かす","証明のしくみ",[
-    FILLS("$(a+b)^2-(a-b)^2=$",[B("4"),"$ab$"],{chk:"[4]"}),
-    CH("$a^2+b^2≧2ab$ の証明。$(左辺)-(右辺)=a^2-2ab+b^2$ は？",["$(a+b)^2$","$(a-b)^2$","$2ab$"],1,{why:"$(a-b)^2≧0$ だから $a^2+b^2≧2ab$。等号は $a=b$ のとき。"}),
-    FILLS("$x^2-6x+10=(x-$",[B("3"),"$)^2+$",B("1")],{chk:"[3,1]"}),
-    CH("よって $x^2-6x+10$ は",["いつも正","負になることがある"],0,{why:"$(x-3)^2≧0$ に 1 をたすので、いつも 1 以上。"}),
-  ]),
-  S("見る","相加平均と相乗平均",[
-    FIG("amgm"),
-    WORD("$a>0$、$b>0$ のとき　$@frac{a+b}{2}≧@sqrt{ab}$（<b>相加平均 ≧ 相乗平均</b>）。等号は $a=b$ のとき。<br>$a+b≧2@sqrt{ab}$ の形でよく使う。かけると一定になる2数の和の、最小値がわかる。"),
-  ]),
-  S("手を動かす","平均を出す",[
-    FILL("$a=2$、$b=8$ の相加平均 $@frac{a+b}{2}$","5",{chk:"(2+8)/2"}),
-    FILL("$a=2$、$b=8$ の相乗平均 $@sqrt{ab}$","4",{chk:"sqrt(16)"}),
-  ]),
-  S("考える","使える条件",[
-    CH("相加平均 ≧ 相乗平均 を使えるのは？",["a、b が正のとき","いつでも"],0,{why:"a、b が負だと $@sqrt{ab}$ の意味が変わる。たとえば $a=b=-1$ なら、相加平均 −1 は相乗平均 1 より小さい。"}),
-  ]),
-  S("解く","最小値を出す",[
-    FILL("$x>0$ のとき、$x+@frac{9}{x}$ の最小値","6",{chk:"2*sqrt(9)",hint:"$x×@frac9x=9$ で一定。$x+@frac9x≧2@sqrt9$"}),
-    FILL("そのときの x","3",{chk:"3",hint:"等号は $x=@frac9x$ のとき"}),
-    FILL("$x>0$ のとき、$4x+@frac{1}{x}$ の最小値","4",{chk:"2*sqrt(4)"}),
-  ]),
- ]},
-
-{id:"I6", no:6, zone:ZI+3, title:"複素数：2乗して −1 になる数", kp:"√",
- goal:"i² = −1 を使って、複素数のたし算・ひき算・かけ算・割り算ができる。",
- secs:[
-  S("ふり返り","√ の計算",[
-    FILL("$@sqrt{12}$ を簡単にすると","2√3",{chk:"sqrt(12)",form:"simp"}),
-  ]),
-  S("見る","新しい数 i",[
-    NAZO("$x^2=-1$ を満たす実数はない（実数は2乗すると 0 以上）。そこで、2乗して −1 になる数を新しく作り、i と名前をつける。"),
-    FIG("ipow"),
-    WORD("$i^2=-1$ となる数 i を<b>虚数単位</b>という。<br>$a+bi$（a、b は実数）の形の数を<b>複素数</b>、a を<b>実部</b>、b を<b>虚部</b>という。<br>計算は i を文字と思って進め、$i^2$ が出たら −1 にかえる。<br>負の数の平方根：$a>0$ のとき $@sqrt{-a}=@sqrt{a}i$"),
-  ]),
-  S("手を動かす","i の計算",[
-    CH("$i^3$ は？",["1","−1","$i$","$-i$"],3,{why:"$i^3=i^2×i=-i$"}),
-    FILLS("$(2+3i)+(4-i)=$",[B("6"),"$+$",B("2"),"$i$"],{chk:"[6,2]"}),
-    FILLS("$(3+2i)-(1+5i)=$",[B("2"),"$-$",B("3"),"$i$"],{chk:"[2,3]"}),
-    FILLS("$(1+2i)(3-i)=$",[B("5"),"$+$",B("5"),"$i$"],{chk:"[5,5]",hint:"展開すると $3-i+6i-2i^2$。$i^2=-1$"}),
-    FILLS("$(2+i)(2-i)=$",[B("5")],{chk:"[5]",hint:"$4-i^2$"}),
-    FILLS("$@sqrt{-9}=$",[B("3"),"$i$"],{chk:"[3]"}),
-  ]),
-  S("考える","√ の中が負のとき",[
-    CH("$@sqrt{-2}×@sqrt{-3}$ は？",["$@sqrt6$","$-@sqrt6$"],1,{why:"$@sqrt2i×@sqrt3i=@sqrt6i^2=-@sqrt6$。√ の中が負のときは、先に i を出してから計算する。$@sqrt{(-2)(-3)}=@sqrt6$ としてはいけない。"}),
-  ]),
-  S("解く","割り算は分母を実数に",[
-    WORD("$a+bi$ と $a-bi$ を<b>共役な複素数</b>という。かけると $a^2+b^2$（実数）。割り算は、分母と共役な数を分母・分子にかける。"),
-    FILLS("$@frac{5}{2+i}=$",[B("2"),"$-$",B("1"),"$i$"],{chk:"[2,1]",hint:"分母・分子に $2-i$ をかける。分母は $4-i^2=5$"}),
-    FILLS("$@frac{1+i}{1-i}=$",[B("0"),"$+$",B("1"),"$i$"],{chk:"[0,1]",hint:"分母・分子に $1+i$。分子 $(1+i)^2=2i$、分母 2"}),
-    FILLS("$(x-1)+(y+2)i=3+5i$ のとき（x、y は実数）",["$x=$",B("4"),"　$y=$",B("3")],{chk:"[4,3]",hint:"実部どうし、虚部どうしが等しい"}),
-  ]),
- ]},
-
-{id:"I7", no:7, zone:ZI+3, title:"判別式と解と係数の関係（ボス回）", kp:"√",
- goal:"D < 0 の2次方程式を複素数の範囲で解ける。解と係数の関係で、解の和・積を使った値を出せる。",
- secs:[
-  S("ふり返り","判別式",[
-    FILL("$x^2+2x+5=0$ の判別式 D","-16",{chk:"2**2-4*5"}),
-  ]),
-  S("見る","D < 0 でも解ける",[
-    NAZO("$x^2+2x+5=0$。解の公式に入れると、√ の中が負になる。でも、いまは i がある。"),
-    FIG("dz"),
-    WORD("2次方程式 $ax^2+bx+c=0$ の判別式 $D=b^2-4ac$<br>$D>0$：異なる2つの実数解　$D=0$：重解　$D<0$：異なる2つの<b>虚数解</b>"),
-  ]),
-  S("手を動かす","解の種類",[
-    FILLS("$x^2+2x+5=0$ の解",["$x=-1±$",B("2"),"$i$"],{chk:"[2]",hint:"$@frac{-2±@sqrt{-16}}{2}=@frac{-2±4i}{2}$"}),
-    CLS("解の種類は？",["異なる2つの実数解","重解","虚数解"],[["$x^2-4x+4=0$",1],["$x^2+x+1=0$",2],["$x^2-3x-1=0$",0],["$2x^2+3x+2=0$",2]]),
-  ]),
-  S("見る","解と係数の関係",[
-    WORD("$ax^2+bx+c=0$ の2つの解を α、β とすると　$α+β=-@frac{b}{a}$　$αβ=@frac{c}{a}$<br>（$a(x-α)(x-β)$ を展開して、係数をくらべるとわかる）"),
-  ]),
-  S("手を動かす","和と積",[
-    FILL("$x^2-5x+3=0$ の2つの解 α、β で、$α+β$","5",{chk:"5"}),
-    FILL("同じく $αβ$","3",{chk:"3"}),
-    FILL("同じく $α^2+β^2$","19",{chk:"5**2-2*3",hint:"$α^2+β^2=(α+β)^2-2αβ$"}),
-    FILL("$2x^2+6x-1=0$ の2つの解で、$αβ$","-1/2",{chk:"Rational(-1,2)"}),
-  ]),
-  S("考える","符号に注意",[
-    CH("$x^2+4x+2=0$ の2つの解 α、β で、$α+β$ は？",["4","−4","2"],1,{why:"$α+β=-@frac{b}{a}=-@frac41$。マイナスを忘れやすい。$(x-α)(x-β)=x^2-(α+β)x+αβ$ を思い出すと、x の係数は $-(α+β)$。"}),
-  ]),
-  S("解く","ボス：和と積から2数を出す",[
-    BOSS("和が 3、積が 5 になる2つの数は？<br>2数を α、β とすると、α、β は $x^2-3x+5=0$ の解（解と係数の関係を逆に使う）。"),
-    FILLS("2数を解にもつ2次方程式",["$x^2-$",B("3"),"$x+$",B("5"),"$=0$"],{chk:"[3,5]"}),
-    FILLS("2数は",["$@frac32±$",B("√11/2"),"$i$"],{chk:"[sqrt(11)/2]",hint:"$@frac{3±@sqrt{9-20}}{2}=@frac{3±@sqrt{11}i}{2}$"}),
-  ]),
- ]},
-
-{id:"I8", no:8, zone:ZI+3, title:"高次方程式（ラスボス）", kp:"√",
- goal:"因数分解と因数定理で3次・4次の方程式を解ける。複素数の範囲の解も出せる。",
- secs:[
-  S("ふり返り","因数定理",[
-    FILL("$P(x)=x^3-3x^2+4$ で P(−1)","0",{chk:"(x**3-3*x**2+4).subs(x,-1)"}),
-  ]),
-  S("見る","x³ = 1 の解は1つだけ？",[
-    NAZO("$x^3=1$ の解は $x=1$ だけ？ 複素数まで広げると、あと2つある。"),
-    WORD("<b>高次方程式</b>は、因数分解して「（積）＝ 0」にする。因数が見つからないときは因数定理（$P(a)=0$ となる a をさがす）。"),
-  ]),
-  S("手を動かす","x³ = 1",[
-    FILLS("$x^3-1=(x-1)(x^2+x+$",[B("1"),"$)$"],{chk:"[1]"}),
-    FILLS("$x^2+x+1=0$ の解",["$x=-@frac12±$",B("√3/2"),"$i$"],{chk:"[sqrt(3)/2]",hint:"$@frac{-1±@sqrt{-3}}{2}$"}),
-    CH("$x^3=1$ の解は、複素数の範囲でいくつ？",["1つ","2つ","3つ"],2),
-  ]),
-  S("手を動かす","置きかえる",[
-    FILLS("$x^4-5x^2+4=0$。$X=x^2$ とおくと $X^2-5X+4=0$。X の値（小さい順）",[B("1"),"、",B("4")],{chk:"[1,4]"}),
-    FILLS("x の正の解（小さい順）",[B("1"),"、",B("2")],{chk:"[1,2]",hint:"$x^2=1$、$x^2=4$。負の解 −1、−2 もある"}),
-  ]),
-  S("考える","割り算をする前に",[
-    CH("$x^3-3x^2+4=0$ を解く。まず何をする？",["解の公式に入れる","$P(a)=0$ となる a をさがす","両辺を x で割る"],1,{why:"3次式には、2次の解の公式のようなかんたんな公式は使えない。定数項 4 の約数 ±1, ±2, ±4 を入れてみる。x で割ると、$x=0$ の場合を落とすうえ、式も簡単にならない。"}),
-  ]),
-  S("解く","ラスボス：3次方程式",[
-    BOSS("$x^3-3x^2+4=0$ を解こう。P(−1) = 0 だったので、$x+1$ が因数。"),
-    FILLS("$x^3-3x^2+4=(x+1)(x^2-$",[B("4"),"$x+$",B("4"),"$)$"],{chk:"[4,4]"}),
-    FILLS("解は $x=-1$ と、重解 $x=$",[B("2")],{chk:"[2]",hint:"$x^2-4x+4=(x-2)^2$"}),
-    FILLS("$x^3-8=0$ の虚数解",["$x=-1±$",B("√3"),"$i$"],{chk:"[sqrt(3)]",hint:"$(x-2)(x^2+2x+4)=0$。$x^2+2x+4=0$ を解く"}),
-  ]),
- ]},
+const ZONES = [
+  {name:"指数", sub:"かけ算の回数", c:"--z1", s:"--z1s"},
+  {name:"対数", sub:"「何乗？」の答え", c:"--z2", s:"--z2s"},
+  {name:"三角関数", sub:"ぐるぐる回る角", c:"--z3", s:"--z3s"},
+  {name:"微分・積分", sub:"傾きと面積", c:"--z4", s:"--z4s"},
 ];
 
-const WHYS_I = {
-  I0:[{q:"なんで数Ⅱで、また展開や因数分解をやるの？", a:"数Ⅱでは3次式・4次式が出てくる。でも、方法は数Ⅰと同じ「かけてばらす（展開）」「かけ算の形にまとめる（因数分解）」。3次式の因数分解も、最後は2次式の因数分解にもどってくる。"}],
-  I1:[{q:"なんで ₙCᵣ が係数になるの？", a:"$(a+b)^3=(a+b)(a+b)(a+b)$。3つのかっこから a か b を1つずつ選んでかける。$a^2b$ になるのは「b を選ぶかっこ」を3つから1つ選ぶとき。選び方は ₃C₁ = 3 通りなので、係数は 3。", tr:"$(a+b)^4$ の $a^2b^2$ は、4つのかっこから b を2つ選ぶ。何通り？ → 6"}],
-  I2:[{q:"なんで余りの次数は、割る式より低いの？", a:"余りの次数が割る式と同じか高いと、まだ割れる（商をもう1つたてられる）。整数で「17÷5 の余りは 5 より小さい」のと同じ。"}],
-  I3:[{q:"なんで ±(定数項の約数) からさがすの？", a:"$P(x)=x^3-6x^2+11x-6$ が $(x-a)(x^2+…)$ と整数で因数分解できるなら、定数項どうしをかけたものが −6。だから a は 6 の約数のどれか。全部の数をためさなくてよい。"}],
-  I4:[{q:"なんで恒等式だと、係数が等しいと言えるの？", a:"$(a+b-4)x+(b-a-2)=0$ がどんな x でも成り立つとする。$x=0$ を入れると $b-a-2=0$。それを使うと $(a+b-4)x=0$ がどんな x でも成り立つので、$a+b-4=0$。こうして係数がすべて 0、つまり両辺の係数が等しくなる。"}],
-  I5:[{q:"相加平均・相乗平均は、どこで役に立つの？", a:"「かけると一定」の2つの量の和の、いちばん小さい値がわかる。たとえば面積 16 の長方形のまわりの長さは、正方形（4×4）のときがいちばん短い。材料を少なくする工夫で使われる考え方。"}],
-  I6:[{q:"i は「ない数」なのに、なんで使っていいの？", a:"負の数も、はじめは「ない数」とされていた。でも、計算のきまりがこわれないように決めれば、使える。i も $i^2=-1$ 以外は文字と同じきまりで計算でき、矛盾が出ない。実際に、電気の交流の計算などで毎日使われている。"}],
-  I7:[{q:"虚数解のとき、グラフはどうなっているの？", a:"$y=x^2+2x+5$ のグラフは x 軸と交わらない（頂点 (−1, 4) が x 軸より上）。実数の世界では「解なし」。解 $-1±2i$ の実部 −1 は、ちょうど頂点の x 座標になっている。"}],
-  I8:[{q:"n 次方程式には、解がいくつあるの？", a:"複素数の範囲で、重解を重ねて数えると、ちょうど n 個ある（<b>代数学の基本定理</b>。証明は大学で学ぶ）。$x^3=1$ は3つ、$x^4-5x^2+4=0$ は4つ。"}],
-};
-
-/* ===== なっとく数Ⅱ 図形と方程式　全8回（第0回＋第1〜7回）の中身 =====
-   点の名前は P・Q・R（基礎講座と同じ。a・b は中心 (a, b) と ax+by+c=0 で使うので A・B は使わない）。
-   chk：sympy で確かめる式。FILLS は □ の順に答えのリスト。 */
-const ZZ = ZONES.length;
-ZONES.push(
-  {name:"ふり返り", sub:"中学の座標・1次関数・三平方", c:"--z0", t:"--z0t", f:"zukei"},
-  {name:"点と直線", sub:"距離・内分・直線の式", c:"--z1", t:"--z1t", f:"zukei"},
-  {name:"円", sub:"円の式・円と直線", c:"--z2", t:"--z2t", f:"zukei"},
-  {name:"軌跡と領域", sub:"点の集まり・不等式の図", c:"--z3", t:"--z3t", f:"zukei"},
-);
-const LESSONS_Z = [
-{id:"Z0", no:0, zone:ZZ+0, title:"中学のふり返り：座標・傾き・三平方", kp:"√",
- goal:"座標で点の位置が言える。2点から直線の傾きを出せる。三平方の定理で斜辺の長さを出せる。",
- secs:[
-  S("見る","点の位置は2つの数で決まる",[
-    NAZO("地図アプリの「現在地」は、緯度と経度の2つの数でぴたりと決まる。平面の上の点も同じ。2つの数で決まるなら、図形を<b>式</b>で表せるはず。これが「図形と方程式」。"),
-    WORD("点 P の位置を (x 座標, y 座標) で表す。x 座標は<b>よこ</b>（右が正）、y 座標は<b>たて</b>（上が正）。<br>原点 O は (0, 0)。"),
-    CH("点 (−2, 3) はどこにある？",["右上","左上","左下","右下"],1,{why:"x 座標が負なので左、y 座標が正なので上。"}),
-    CH("点 (0, 5) はどこにある？",["x 軸の上","y 軸の上","原点"],1,{why:"x 座標が 0 の点は、よこに動いていない。y 軸の上にある。"}),
-  ]),
-  S("手を動かす","1次関数 $y=ax+b$",[
-    FILL("$y=2x-3$ で、$x=4$ のときの y","5",{chk:"2*4-3"}),
-    FILL("$y=2x-3$ の傾き","2",{chk:"2"}),
-    FILL("$y=2x-3$ の切片（y 軸と交わる点の y 座標）","-3",{chk:"-3"}),
-    FILL("2点 (1, 2), (3, 8) を通る直線の傾き","3",{chk:"(8-2)/(3-1)",hint:"傾き ＝（たての増え方）÷（よこの増え方）＝ $@frac{8-2}{3-1}$"}),
-  ]),
-  S("手を動かす","三平方の定理",[
-    WORD("直角をはさむ2辺が a、b、斜辺が c のとき　$a^2+b^2=c^2$（<b>三平方の定理</b>）"),
-    FILL("直角をはさむ2辺が 3 と 4。斜辺は？","5",{chk:"sqrt(3**2+4**2)"}),
-    FILL("直角をはさむ2辺が 1 と 2。斜辺は？","√5",{chk:"sqrt(1+4)",hint:"$1^2+2^2=5$。5 は何かの2乗ではないので √ のまま"}),
-  ]),
-  S("考える","まちがえやすい所",[
-    CH("傾きが負の直線は？",["右上がり","右下がり","水平"],1,{why:"右へ進むと、下がる。"}),
-    CH("2点 (1, 5), (3, 1) を通る直線の傾き。正しいのは？",["$@frac{3-1}{1-5}$","$@frac{1-5}{3-1}$","$@frac{5-1}{3-1}$"],1,{why:"分子も分母も「あとの点 − 前の点」とそろえる。$@frac{1-5}{3-1}=-2$。分子と分母で引く順がちがうと、符号が逆になる。"}),
-  ]),
-  S("解く","まとめて",[
-    FILL("2点 (−1, 4), (2, −2) を通る直線の傾き","-2",{chk:"(-2-4)/(2-(-1))"}),
-    FILL("その直線を $y=-2x+b$ とすると、b は？","2",{chk:"4-(-2)*(-1)",hint:"点 (−1, 4) を代入：$4=-2×(-1)+b$"}),
-    FILL("原点と点 (2, 3) の距離（直角三角形の斜辺）","√13",{chk:"sqrt(13)",hint:"よこ 2、たて 3 の直角三角形"}),
-  ]),
- ]},
-
-{id:"Z1", no:1, zone:ZZ+1, title:"2点の距離と、線分を分ける点", kp:"√",
- goal:"2点の距離を「よこの差・たての差・三平方」で出せる。中点・内分点の座標を出せる。",
- secs:[
-  S("ふり返り","三平方の定理",[
-    FILL("直角をはさむ2辺が 5 と 12。斜辺は？","13",{chk:"sqrt(25+144)"}),
-  ]),
-  S("見る","距離は三平方で",[
-    NAZO("2つのコンビニの位置が座標でわかっている。まっすぐ歩くと何 km？ 2点を結んで直角三角形をかけば、中学の三平方の定理が使える。"),
-    FIG("zdist"),
-    WORD("2点 $P(x_1, y_1)$、$Q(x_2, y_2)$ の距離<br>$PQ=@sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$<br>（よこの差の2乗 ＋ たての差の2乗 の √）"),
-  ]),
-  S("手を動かす","距離を出す",[
-    FILL("P(1, 2)、Q(4, 6) の距離 PQ","5",{chk:"sqrt(3**2+4**2)"}),
-    FILL("P(−2, 1)、Q(3, 1) の距離 PQ","5",{chk:"sqrt(5**2+0)",hint:"y 座標が同じ。よこに並んでいる"}),
-    FILL("P(0, 0)、Q(2, −2) の距離 PQ","2√2",{chk:"sqrt(8)",form:"simp",hint:"$2^2+(-2)^2=8$。$@sqrt8$ はもっと簡単にできる"}),
-    FILL("P(−1, 3)、Q(2, −1) の距離 PQ","5",{chk:"sqrt(3**2+4**2)",hint:"よこの差 $2-(-1)=3$、たての差 $-1-3=-4$"}),
-  ]),
-  S("見る","線分を m : n に分ける点",[
-    FIG("znaibun"),
-    WORD("線分 PQ を <b>m : n に内分する点</b>（P から m、Q まで n）の座標<br>$@frac{nx_1+mx_2}{m+n}$、$@frac{ny_1+my_2}{m+n}$<br><b>中点</b>（1 : 1）は $@frac{x_1+x_2}{2}$、$@frac{y_1+y_2}{2}$（平均）"),
-  ]),
-  S("手を動かす","中点・内分点",[
-    FILLS("P(2, 4)、Q(6, 0) の中点",["(",B("4"),", ",B("2"),")"],{chk:"[4,2]"}),
-    FILLS("P(−3, 5)、Q(1, −1) の中点",["(",B("−1"),", ",B("2"),")"],{chk:"[-1,2]"}),
-    FILLS("P(1, 1)、Q(7, 4) を 2 : 1 に内分する点",["(",B("5"),", ",B("3"),")"],{chk:"[(1*1+2*7)/3,(1*1+2*4)/3]",hint:"x 座標は $@frac{1×1+2×7}{2+1}$"}),
-  ]),
-  S("考える","どちらにかける？",[
-    CH("m : n に内分する点の x 座標。Q の x 座標 $x_2$ にかけるのは？",["m","n"],0,{why:"PR : RQ = m : n。m を大きくすると R は Q に近づく。だから Q の座標の重みは m。「反対がわの数をかける」と覚える。"}),
-  ]),
-  S("解く","三角形の重心",[
-    WORD("三角形 PQR の<b>重心</b>の座標は、3つの頂点の座標の平均 $@frac{x_1+x_2+x_3}{3}$、$@frac{y_1+y_2+y_3}{3}$"),
-    FILLS("P(0, 0)、Q(6, 0)、R(3, 6) の三角形の重心",["(",B("3"),", ",B("2"),")"],{chk:"[3,2]"}),
-    FILLS("P(−1, 2)、Q(4, 3)、R(0, −2) の三角形の重心",["(",B("1"),", ",B("1"),")"],{chk:"[1,1]"}),
-  ]),
- ]},
-
-{id:"Z2", no:2, zone:ZZ+1, title:"直線の方程式", kp:"",
- goal:"点と傾きから直線の式を出せる。2点を通る直線の式を出せる。ax+by+c=0 の形を読める。",
- secs:[
-  S("ふり返り","傾き",[
-    FILL("2点 (1, 1)、(3, 7) を通る直線の傾き","3",{chk:"(7-1)/(3-1)"}),
-  ]),
-  S("見る","点と傾きで決まる",[
-    NAZO("「傾き 2 で、点 (1, 3) を通る直線」。中学では $y=2x+b$ に代入して b を出した。毎回同じ計算をするなら、公式にしておける。"),
-    FIG("zline"),
-    WORD("点 $(x_1, y_1)$ を通り、傾き m の直線　$y-y_1=m(x-x_1)$<br>2点を通る直線は、先に傾き $@frac{y_2-y_1}{x_2-x_1}$ を出してから、この公式へ。<br>y 軸に平行な直線は $x=k$（傾きはない）"),
-  ]),
-  S("手を動かす","直線の式を出す",[
-    FILL("点 (1, 3) を通り、傾き 2 の直線。y = ?","2x+1",{x:true,chk:"2*x+1",hint:"$y-3=2(x-1)$ を整理"}),
-    FILL("点 (−2, 1) を通り、傾き −3 の直線。y = ?","-3x-5",{x:true,chk:"-3*x-5",hint:"$y-1=-3(x+2)$"}),
-    FILL("2点 (1, 1)、(3, 7) を通る直線。y = ?","3x-2",{x:true,chk:"3*x-2",hint:"傾きは 3（上で出した）。点 (1, 1) を使う"}),
-    FILL("2点 (−1, 4)、(2, −2) を通る直線。y = ?","-2x+2",{x:true,chk:"-2*x+2"}),
-  ]),
-  S("考える","たての直線と、ax+by+c=0",[
-    CH("2点 (3, 1)、(3, 5) を通る直線は？",["$y=3$","$x=3$","$y=x$"],1,{why:"x 座標がどちらも 3。たての線 $x=3$。よこの増え方が 0 なので、傾きは計算できない。"}),
-    FILL("直線 $2x+y-4=0$ の傾き","-2",{chk:"-2",hint:"$y=…$ の形に直す：$y=-2x+4$"}),
-    FILL("直線 $x-2y+6=0$ の傾き","1/2",{chk:"Rational(1,2)",hint:"$2y=x+6$ → $y=@frac12x+3$"}),
-  ]),
-  S("解く","ax + by + c = 0 の形で答える",[
-    FILLS("点 (2, −1) を通り、傾き $@frac12$ の直線",["$x-$",B("2"),"$y-$",B("4"),"$=0$"],{chk:"[2,4]",hint:"$y+1=@frac12(x-2)$ の両辺を 2 倍"}),
-    FILLS("2点 (0, 3)、(2, 0) を通る直線",["$3x+$",B("2"),"$y-$",B("6"),"$=0$"],{chk:"[2,6]",hint:"傾き $-@frac32$、切片 3。$y=-@frac32x+3$ の両辺を 2 倍"}),
-  ]),
- ]},
-
-{id:"Z3", no:3, zone:ZZ+1, title:"平行・垂直と、点と直線の距離（ボス回）", kp:"√",
- goal:"平行・垂直な直線の傾きがわかる。点と直線の距離の公式を使える。",
- secs:[
-  S("ふり返り","直線の式",[
-    FILL("点 (0, 1) を通り、傾き 3 の直線。y = ?","3x+1",{x:true,chk:"3*x+1"}),
-  ]),
-  S("見る","垂直な傾き",[
-    NAZO("直線 $y=2x$ に垂直な直線の傾きは？ $-2$？ $@frac12$？ どちらでもない。方眼で直角を作って確かめよう。"),
-    FIG("zperp"),
-    WORD("2直線の傾きを $m_1$、$m_2$ とすると<br><b>平行</b> ⇔ $m_1=m_2$　　<b>垂直</b> ⇔ $m_1m_2=-1$<br>垂直な傾きは「ひっくり返して、符号を反対に」"),
-  ]),
-  S("手を動かす","平行・垂直な傾き",[
-    FILL("$y=3x+1$ に平行な直線の傾き","3",{chk:"3"}),
-    FILL("$y=3x+1$ に垂直な直線の傾き","-1/3",{chk:"-Rational(1,3)"}),
-    FILL("$y=-@frac23x$ に垂直な直線の傾き","3/2",{chk:"Rational(3,2)"}),
-    FILL("点 (1, 2) を通り、$y=-2x+5$ に垂直な直線。y = ?","x/2+3/2",{x:true,chk:"x/2+Rational(3,2)",hint:"垂直な傾きは $@frac12$。$y-2=@frac12(x-1)$"}),
-  ]),
-  S("考える","符号に注意",[
-    CH("傾き −3 の直線に垂直な直線の傾きは？",["3","$@frac13$","$-@frac13$"],1,{why:"かけて −1 になる数。$(-3)×@frac13=-1$。$-@frac13$ にすると $(-3)×(-@frac13)=1$ で、垂直にならない。ひっくり返すだけでなく、<b>符号も反対</b>にする。"}),
-  ]),
-  S("見る","点と直線の距離",[
-    WORD("点 $(x_1, y_1)$ と直線 $ax+by+c=0$ の距離（点から直線に下ろした垂線の長さ）<br>$d=@frac{|ax_1+by_1+c|}{@sqrt{a^2+b^2}}$<br>分子は「点を直線の式の左辺に入れた値」。0 なら点は直線の上にある。"),
-  ]),
-  S("解く","ボス：いちばん近い所までの長さ",[
-    BOSS("原点 O から直線 $3x+4y-10=0$ までの距離は？ 直線の上で、O にいちばん近い点までの長さのこと。"),
-    FILL("原点と直線 $3x+4y-10=0$ の距離","2",{chk:"Abs(-10)/sqrt(9+16)",hint:"分子 $|3×0+4×0-10|=10$、分母 $@sqrt{3^2+4^2}$"}),
-    FILL("点 (1, 2) と直線 $x+y+1=0$ の距離","2√2",{chk:"Abs(1+2+1)/sqrt(2)",form:"rat",hint:"$@frac{4}{@sqrt2}$。分母を有理化"}),
-    FILL("点 (2, −1) と直線 $y=2x+5$ の距離","2√5",{chk:"Abs(2*2-(-1)+5)/sqrt(5)",form:"rat",hint:"まず $2x-y+5=0$ の形に"}),
-  ]),
- ]},
-
-{id:"Z4", no:4, zone:ZZ+2, title:"円の方程式", kp:"√",
- goal:"中心と半径から円の式を作れる。円の式から中心と半径を読める（平方完成）。",
- secs:[
-  S("ふり返り","2点の距離",[
-    FILL("点 (1, 2) と原点の距離","√5",{chk:"sqrt(5)"}),
-  ]),
-  S("見る","中心からの距離がいつも同じ",[
-    NAZO("コンパスの針を (2, 1) に置いて、半径 3 の円をかく。円の上の点 P(x, y) が満たす式は？ 「中心からの距離がいつも 3」を、距離の公式で式にすればいい。"),
-    FIG("zcircle"),
-    WORD("中心 (a, b)、半径 r の円　$(x-a)^2+(y-b)^2=r^2$<br>中心が原点なら　$x^2+y^2=r^2$"),
-  ]),
-  S("手を動かす","円の式を作る・読む",[
-    FILLS("中心 (2, 1)、半径 3 の円",["$(x-$",B("2"),"$)^2+(y-$",B("1"),"$)^2=$",B("9")],{chk:"[2,1,9]"}),
-    FILLS("中心 (−1, 3)、半径 2 の円",["$(x+$",B("1"),"$)^2+(y-$",B("3"),"$)^2=$",B("4")],{chk:"[1,3,4]"}),
-    FILLS("円 $(x-4)^2+(y+2)^2=25$ の中心と半径",["中心 (",B("4"),", ",B("−2"),")　半径 ",B("5")],{chk:"[4,-2,5]"}),
-    FILL("円 $x^2+y^2=7$ の半径","√7",{chk:"sqrt(7)"}),
-  ]),
-  S("考える","よくあるまちがい",[
-    CH("$(x+3)^2+y^2=16$ の中心は？",["(3, 0)","(−3, 0)","(0, −3)"],1,{why:"$(x-a)^2$ の形に直す。$x+3=x-(-3)$ なので a = −3。"}),
-    CH("中心が原点、半径 5 の円は？",["$x^2+y^2=5$","$x^2+y^2=25$","$x^2+y^2=10$"],1,{why:"右辺は半径の<b>2乗</b>。"}),
-  ]),
-  S("解く","展開された式から中心と半径",[
-    FILLS("$x^2+y^2-4x+6y-3=0$ を変形すると",["$(x-$",B("2"),"$)^2+(y+$",B("3"),"$)^2=$",B("16")],{chk:"[2,3,16]",hint:"$x^2-4x=(x-2)^2-4$、$y^2+6y=(y+3)^2-9$。$-3$ も右へ"}),
-    FILLS("この円の中心と半径",["中心 (",B("2"),", ",B("−3"),")　半径 ",B("4")],{chk:"[2,-3,4]"}),
-    FILLS("中心 (1, 2) で、原点を通る円",["$(x-1)^2+(y-2)^2=$",B("5")],{chk:"[5]",hint:"半径は、中心と原点の距離"}),
-  ]),
- ]},
-
-{id:"Z5", no:5, zone:ZZ+2, title:"円と直線・接線", kp:"√",
- goal:"中心と直線の距離 d と半径 r をくらべて、円と直線の位置関係がわかる。円の接線の式を作れる。",
- secs:[
-  S("ふり返り","点と直線の距離",[
-    FILL("原点と直線 $x+y-2=0$ の距離","√2",{chk:"Abs(-2)/sqrt(2)",form:"rat"}),
-  ]),
-  S("見る","出会い方は3通り",[
-    NAZO("円と直線の出会い方は、2点で交わる・1点で接する・出会わない、の3通り。式を見ただけで、どれかわかるだろうか。"),
-    FIG("zcl"),
-    WORD("円の中心と直線の距離 d、半径 r をくらべる<br>$d<r$：2点で交わる　$d=r$：接する　$d>r$：共有点なし<br>（y を消した2次方程式の判別式 D でも見分けられる：$D>0$、$D=0$、$D<0$）"),
-  ]),
-  S("手を動かす","d と r をくらべる",[
-    CLS("円 $x^2+y^2=4$（半径 2）と直線。中心と直線の距離 d が次のとき",["2点で交わる","接する","共有点なし"],[["$d=1$",0],["$d=2$",1],["$d=3$",2],["$d=@sqrt3$",0]]),
-    CH("円 $x^2+y^2=4$ と直線 $x+y-2=0$ は？",["2点で交わる","接する","共有点なし"],0,{why:"$d=@sqrt2≒1.41$、$r=2$。$d<r$。"}),
-    FILL("円 $x^2+y^2=4$ と直線 $y=x+k$ が接するときの、正の k","2√2",{chk:"2*sqrt(2)",hint:"距離 $@frac{|k|}{@sqrt2}$ が半径 2 と等しい"}),
-  ]),
-  S("見る","接線",[
-    WORD("円 $x^2+y^2=r^2$ の上の点 $(x_1, y_1)$ での<b>接線</b>　$x_1x+y_1y=r^2$<br>（接線は、接点を通る半径に垂直）"),
-  ]),
-  S("手を動かす","接線の式",[
-    FILLS("円 $x^2+y^2=25$ の上の点 (3, 4) での接線",["$3x+$",B("4"),"$y=$",B("25")],{chk:"[4,25]"}),
-    FILLS("円 $x^2+y^2=10$ の上の点 (1, −3) での接線",["$x-$",B("3"),"$y=$",B("10")],{chk:"[3,10]"}),
-  ]),
-  S("考える","接線は半径に垂直",[
-    CH("円 $x^2+y^2=25$ の点 (3, 4) での接線の傾きは？",["$@frac43$","$-@frac34$","$@frac34$"],1,{why:"半径（原点と (3, 4)）の傾きは $@frac43$。接線はこれに垂直なので $-@frac34$。$3x+4y=25$ を $y=…$ にしても同じ。"}),
-  ]),
-  S("解く","交点を出す",[
-    FILLS("円 $x^2+y^2=5$ と直線 $y=x+1$ の交点の x 座標（小さい順）",[B("−2"),"、",B("1")],{chk:"[-2,1]",hint:"代入：$x^2+(x+1)^2=5$ → $2x^2+2x-4=0$ → $x^2+x-2=0$"}),
-    FILLS("そのときの y 座標（x の小さい順に）",[B("−1"),"、",B("2")],{chk:"[-1,2]"}),
-  ]),
- ]},
-
-{id:"Z6", no:6, zone:ZZ+3, title:"軌跡：条件を満たす点の集まり", kp:"",
- goal:"P(x, y) とおいて、条件を x、y の式にし、軌跡が何の図形かを読める。",
- secs:[
-  S("ふり返り","円の式",[
-    FILLS("$(x-4)^2+y^2=4$ の中心と半径",["中心 (",B("4"),", ",B("0"),")　半径 ",B("2")],{chk:"[4,0,2]"}),
-  ]),
-  S("見る","2点から等しい距離の点",[
-    NAZO("O(0, 0) と Q(4, 2) から、ちょうど同じ距離にある点 P。1つ見つけたら、ほかにもある？ それらは、どんな形に並ぶ？"),
-    FIG("zlocus"),
-    WORD("条件を満たす点 P 全体が作る図形を、その条件を満たす点の<b>軌跡</b>という。<br>求め方：① P(x, y) とおく　② 条件を x、y の式にする　③ 式から図形を読む"),
-  ]),
-  S("手を動かす","式にする",[
-    FILLS("$OP^2=QP^2$ は $x^2+y^2=(x-4)^2+(y-2)^2$。整理すると",["$2x+y-$",B("5"),"$=0$"],{chk:"[5]",hint:"展開すると $x^2$ と $y^2$ が消える。$0=-8x+16-4y+4$"}),
-    CH("この軌跡は？",["直線（線分 OQ の垂直二等分線）","円","放物線"],0,{why:"OQ の中点 (2, 1) を通り、OQ の傾き $@frac12$ に垂直な傾き −2 の直線。"}),
-    CH("「原点からの距離が 3」の点の軌跡は？",["直線 $x=3$","円 $x^2+y^2=9$","円 $x^2+y^2=3$"],1),
-  ]),
-  S("考える","条件をことばから読む",[
-    CH("「点 (1, 2) からの距離が 3」の点の軌跡は？",["中心 (1, 2)、半径 3 の円","中心 (1, 2)、半径 9 の円","直線"],0,{why:"「1点からの距離が一定」は円。式は $(x-1)^2+(y-2)^2=9$（右辺は 3 の2乗）。"}),
-  ]),
-  S("解く","距離の比が一定",[
-    BOSS("O(0, 0)、Q(3, 0) からの距離の比が OP : QP = 2 : 1 となる点 P の軌跡。<br>$OP=2QP$ の両辺を2乗して $x^2+y^2=4((x-3)^2+y^2)$"),
-    FILLS("整理すると",["$(x-$",B("4"),"$)^2+y^2=$",B("4")],{chk:"[4,4]",hint:"$3x^2-24x+3y^2+36=0$ → 3 で割って $x^2-8x+y^2+12=0$ → 平方完成"}),
-    CH("この軌跡は？",["中心 (4, 0)、半径 2 の円","中心 (−4, 0)、半径 4 の円","直線"],0),
-  ]),
- ]},
-
-{id:"Z7", no:7, zone:ZZ+3, title:"不等式の表す領域（ラスボス）", kp:"",
- goal:"不等式を満たす点の集まりが、直線や円のどちらがわかを判断できる。境界をふくむかがわかる。",
- secs:[
-  S("ふり返り","直線の式",[
-    FILL("$2x+y-4=0$ を $y=…$ の形に。y = ?","-2x+4",{x:true,chk:"-2*x+4"}),
-  ]),
-  S("見る","不等式は「がわ」を表す",[
-    NAZO("$y=x+1$ は直線。では $y>x+1$ は？ 点をいくつか入れて、「成り立つ点」がどこに集まるか調べよう。"),
-    FIG("zregion"),
-    WORD("$y>mx+n$：直線の<b>上がわ</b>　$y<mx+n$：<b>下がわ</b><br>$x^2+y^2<r^2$：円の<b>内部</b>　$x^2+y^2>r^2$：<b>外部</b><br>境界線をふくむ（≧、≦）ときは実線、ふくまない（＞、＜）ときは破線でかく。"),
-  ]),
-  S("手を動かす","点を入れて確かめる",[
-    CLS("点は $y>x+1$ を満たす？",["満たす","満たさない"],[["(0, 3)",0],["(2, 1)",1],["(0, 1)",1],["(−3, 0)",0]],{why:"(0, 1) は $1>1$ で成り立たない（境界の上の点は、＞ ではふくまない）。"}),
-    CH("$y≦-2x+4$ の表す領域は？",["直線の上がわ（境界をふくむ）","直線の下がわ（境界をふくむ）","直線の下がわ（境界をふくまない）"],1),
-    CH("$x^2+y^2>9$ の表す領域は？",["円の内部","円の外部"],1),
-    CH("$x>2$ の表す領域は？",["直線 $x=2$ の右がわ","直線 $x=2$ の左がわ","直線 $y=2$ の上がわ"],0),
-  ]),
-  S("考える","まず y = … の形に",[
-    CH("$2x+y-4<0$ の表す領域は、直線 $2x+y-4=0$ の？",["上がわ","下がわ"],1,{why:"y について解くと $y<-2x+4$。「y ＜」なので下がわ。"}),
-    CH("$x-2y+2>0$ の表す領域は、直線 $x-2y+2=0$ の？",["上がわ","下がわ"],1,{why:"$-2y>-x-2$。両辺を −2 で割ると<b>向きが逆</b>になり $y<@frac12x+1$。下がわ。y の係数が負のときは要注意。"}),
-  ]),
-  S("解く","ラスボス：2つの条件を同時に",[
-    BOSS("連立不等式 $x^2+y^2≦4$、$y≧x$ の表す領域。円の内部（境界ふくむ）で、しかも直線 $y=x$ の上がわ。"),
-    CLS("次の点は、この領域に入る？",["入る","入らない"],[["(0, 1)",0],["(1, 0)",1],["(−1, 1)",0],["(−2, 2)",1]],{why:"(1, 0)：$0≧1$ が成り立たない。(−2, 2)：$4+4=8>4$ で円の外。"}),
-    CH("この領域の形は？",["半円（直線 $y=x$ の上がわ）","半円（下がわ）","円の外がわ"],0),
-    FILL("点 (x, y) が $x≧0$、$y≧0$、$x+y≦4$ の領域を動くとき、$x+2y$ の最大値","8",{chk:"Max(0, 4, 8)",hint:"領域は三角形。頂点 (0, 0)、(4, 0)、(0, 4) で $x+2y$ を計算してくらべる"}),
-  ]),
- ]},
-];
-
-const WHYS_Z = {
-  Z0:[{q:"なんで「図形」を「式」で表すの？", a:"図は見ればわかるけれど、正確な長さや交わる点は、図だけでは決められない。点を数の組 (x, y) で表すと、図形の問題を<b>計算</b>で解ける。たとえば2直線の交点は、連立方程式を解けば出る。"}],
-  Z1:[{q:"なんで距離の公式に2乗があるの？", a:"よこの差・たての差は負になることもある。2乗すれば正になり、三平方の定理がそのまま使える。$(x_2-x_1)^2$ と $(x_1-x_2)^2$ は同じなので、どちらから引いてもよい。", tr:"P(1, 2)、Q(4, 6) で、$(1-4)^2+(2-6)^2$ を計算しても 25 になる？"}],
-  Z2:[{q:"なんで $y-y_1=m(x-x_1)$ で点 $(x_1, y_1)$ を通るの？", a:"$x=x_1$ を入れると右辺は $m×0=0$。だから $y=y_1$。この式は「点 $(x_1, y_1)$ から x が 1 ふえると y が m ふえる」を表している。"}],
-  Z3:[{q:"なんで垂直だと、傾きをかけて −1 になるの？", a:"傾き m の直線を 90° 回すことを考える。「右へ 1、上へ m」の階段を 90° 回すと「左へ m、上へ 1」の階段になる。傾きは $@frac{1}{-m}=-@frac1m$。だから $m×(-@frac1m)=-1$。"}],
-  Z4:[{q:"$x^2+y^2+2x+4y+10=0$ はどんな円？", a:"平方完成すると $(x+1)^2+(y+2)^2=-5$。2乗の和は負にならないので、この式を満たす点は<b>ない</b>。右辺が 0 なら1点、正なら円になる。展開した形からは、平方完成しないと見分けられない。"}],
-  Z5:[{q:"なんで d と r をくらべるだけでわかるの？", a:"中心から直線までのいちばん近い距離が d。円は中心から r の所にある点の集まり。直線のいちばん近い所が円の中（$d<r$）なら円を横切り、ちょうど円の上（$d=r$）ならふれるだけ、外（$d>r$）なら届かない。"}],
-  Z6:[{q:"なんで「P(x, y) とおく」の？", a:"軌跡は「条件を満たす点<b>全部</b>」。1つ1つ点をさがすかわりに、どの点でも成り立つ関係を x と y の式で書く。式になれば、直線か円かが読める。"}],
-  Z7:[{q:"なんで「上がわ」とわかるの？ 1点だけ調べてもいいの？", a:"直線は平面を2つに分ける。同じがわの点は、不等式が成り立つかどうかも同じ（境界をまたがないと、＞ と ＜ が入れかわらない）。だから1点（原点など）を入れて確かめればよい。原点が直線の上にあるときは、別の点で。"}],
-};
-
-/* ===== なっとく数Ⅱ（公開中の kajyo 版）の20回を、分野ごとに分けたもの =====
-   tools/extract_kajyo.py で base/kajyo_index.html から自動で取り出した（中身は変えていない。id と回の番号だけ分野ごとにした）。
-   指数・対数 E1〜E6（もと第1〜6回）／三角関数 T1〜T7（もと第7〜13回）／微分・積分 D1〜D7（もと第14〜20回）。 */
-const ZB = ZONES.length;
-ZONES.push(
-  {name:"指数", sub:"かけ算の回数", c:"--z1", t:"--z1t", f:"shisu"},
-  {name:"対数", sub:"「何乗？」の答え", c:"--z2", t:"--z2t", f:"shisu"},
-  {name:"角と単位円", sub:"ぐるぐる回る角", c:"--z1", t:"--z1t", f:"sankaku"},
-  {name:"グラフと方程式", sub:"波・単位円と線", c:"--z2", t:"--z2t", f:"sankaku"},
-  {name:"加法定理", sub:"ばらす・まとめる", c:"--z3", t:"--z3t", f:"sankaku"},
-  {name:"微分", sub:"瞬間の傾き", c:"--z1", t:"--z1t", f:"bibun"},
-  {name:"積分", sub:"もとにもどす・面積", c:"--z2", t:"--z2t", f:"bibun"},
-);
-const LESSONS_K = [
+const LESSONS = [
 /* ================= 指数 ================= */
-{id:"E1", no:1, zone:ZB+0, title:"2倍の2倍の… 指数法則", kp:"",
+{id:"L1", no:1, zone:0, title:"2倍の2倍の… 指数法則", kp:"",
  goal:"$a^n$ は「a を n 回かける」こと。指数法則は「かける回数を数える」だけでわかる。",
  secs:[
   S("見る","紙を何回折ると月にとどく？",[
@@ -2245,7 +1015,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"E2", no:2, zone:ZB+0, title:"0乗・マイナス乗・分数乗", kp:"√",
+{id:"L2", no:2, zone:0, title:"0乗・マイナス乗・分数乗", kp:"√",
  goal:"$2^0$、$2^{-1}$、$2^{@frac12}$ の意味を「階段」と「指数法則」で説明できる。",
  secs:[
   S("見る","0回かけるって何？",[
@@ -2276,7 +1046,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"E3", no:3, zone:ZB+0, title:"指数関数のグラフ（ボス回）", kp:"",
+{id:"L3", no:3, zone:0, title:"指数関数のグラフ（ボス回）", kp:"",
  goal:"$y=a^x$ のグラフの形がわかる。指数の方程式を「底をそろえて」解ける。",
  secs:[
   S("見る","毎日2倍のおこづかい",[
@@ -2311,7 +1081,7 @@ const LESSONS_K = [
  ]},
 
 /* ================= 対数 ================= */
-{id:"E4", no:4, zone:ZB+1, title:"対数ってなに？「何乗？」の答え", kp:"",
+{id:"L4", no:4, zone:1, title:"対数ってなに？「何乗？」の答え", kp:"",
  goal:"$@log_2 8$ は「2を何乗したら8？」の答え、と自分のことばで言える。",
  secs:[
   S("見る","何乗クイズ",[
@@ -2344,7 +1114,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"E5", no:5, zone:ZB+1, title:"かけ算がたし算に変わる（対数の計算）", kp:"",
+{id:"L5", no:5, zone:1, title:"かけ算がたし算に変わる（対数の計算）", kp:"",
  goal:"log の計算ルールが「指数法則の言いかえ」だとわかり、使える。",
  secs:[
   S("見る","電卓のない時代のかけ算",[
@@ -2373,7 +1143,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"E6", no:6, zone:ZB+1, title:"対数のグラフとけた数（ボス回）", kp:"",
+{id:"L6", no:6, zone:1, title:"対数のグラフとけた数（ボス回）", kp:"",
  goal:"$y=@log_2 x$ のグラフの形がわかる。常用対数で大きな数のけた数が出せる。",
  secs:[
   S("見る","計算しないでけた数がわかる？",[
@@ -2408,7 +1178,7 @@ const LESSONS_K = [
  ]},
 
 /* ================= 三角関数 ================= */
-{id:"T1", no:1, zone:ZB+2, title:"ぐるぐる回る角とラジアン", kp:"π",
+{id:"L7", no:7, zone:2, title:"ぐるぐる回る角とラジアン", kp:"π",
  goal:"360°をこえる角・マイナスの角がわかる。角を「半径何本ぶんの弧か」（ラジアン）で測れる。",
  secs:[
   S("見る","角は360°で終わりじゃない",[
@@ -2440,7 +1210,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T2", no:2, zone:ZB+2, title:"単位円で sin・cos を決める", kp:"√π",
+{id:"L8", no:8, zone:2, title:"単位円で sin・cos を決める", kp:"√π",
  goal:"sin θ は「単位円上の点の高さ」、cos θ は「よこの位置」と言える。",
  secs:[
   S("見る","観覧車の高さとよこの位置",[
@@ -2469,7 +1239,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T3", no:3, zone:ZB+2, title:"sin²θ + cos²θ = 1 と角の性質", kp:"√π",
+{id:"L9", no:9, zone:2, title:"sin²θ + cos²θ = 1 と角の性質", kp:"√π",
  goal:"$@sin^2θ+@cos^2θ=1$ が「三平方の定理」だとわかり、使える。",
  secs:[
   S("見る","どこでも1？",[
@@ -2501,7 +1271,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T4", no:4, zone:ZB+3, title:"三角関数のグラフは波", kp:"√π",
+{id:"L10", no:10, zone:2, title:"三角関数のグラフは波", kp:"√π",
  goal:"$y=@sin θ$ のグラフが「単位円の高さ」を順にならべた波だとわかる。",
  secs:[
   S("見る","観覧車の高さを記録すると",[
@@ -2531,7 +1301,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T5", no:5, zone:ZB+3, title:"方程式は「単位円と線の交点」", kp:"√π",
+{id:"L11", no:11, zone:2, title:"方程式は「単位円と線の交点」", kp:"√π",
  goal:"$@sin θ=k$ は「高さ k の横線と単位円の交点」で解ける。",
  secs:[
   S("見る","高さ 1/2 になるのはいつ？",[
@@ -2560,7 +1330,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T6", no:6, zone:ZB+4, title:"加法定理：sin(α+β) をばらす", kp:"√π",
+{id:"L12", no:12, zone:2, title:"加法定理：sin(α+β) をばらす", kp:"√π",
  goal:"$@sin(α+β)≠@sin α+@sin β$ を確かめ、加法定理を使える。",
  secs:[
   S("見る","足せばいい…わけがない",[
@@ -2588,7 +1358,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"T7", no:7, zone:ZB+4, title:"2倍角と合成（ボス回）", kp:"√π",
+{id:"L13", no:13, zone:2, title:"2倍角と合成（ボス回）", kp:"√π",
  goal:"2倍角の公式が使える。2つの波を1つにまとめる「合成」ができる。",
  secs:[
   S("見る","2つの波をたすと？",[
@@ -2620,7 +1390,7 @@ const LESSONS_K = [
  ]},
 
 /* ================= 微分・積分 ================= */
-{id:"D1", no:1, zone:ZB+5, title:"瞬間の速さと微分係数", kp:"",
+{id:"L14", no:14, zone:3, title:"瞬間の速さと微分係数", kp:"",
  goal:"「2点を結ぶ直線の傾き」を近づけると「接線の傾き」になる、と言える。",
  secs:[
   S("見る","スピードメーターのなぞ",[
@@ -2649,7 +1419,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D2", no:2, zone:ZB+5, title:"導関数：傾きを出す公式", kp:"x",
+{id:"L15", no:15, zone:3, title:"導関数：傾きを出す公式", kp:"x",
  goal:"傾きを出す関数 $f'(x)$（導関数）を公式で求められる。",
  secs:[
   S("見る","規則を見つけよう",[
@@ -2676,7 +1446,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D3", no:3, zone:ZB+5, title:"接線を引く", kp:"",
+{id:"L16", no:16, zone:3, title:"接線を引く", kp:"",
  goal:"接点と傾きから、接線の式をつくれる。",
  secs:[
   S("見る","ライトはどこを照らす？",[
@@ -2706,7 +1476,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D4", no:4, zone:ZB+5, title:"増減と極値：山と谷", kp:"x",
+{id:"L17", no:17, zone:3, title:"増減と極値：山と谷", kp:"x",
  goal:"$f'(x)$ の符号で、グラフの上り下りと山・谷（極値）がわかる。",
  secs:[
   S("見る","てっぺんの傾きは？",[
@@ -2732,7 +1502,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D5", no:5, zone:ZB+5, title:"いちばん大きい箱（ボス回）", kp:"",
+{id:"L18", no:18, zone:3, title:"いちばん大きい箱（ボス回）", kp:"",
  goal:"増減表を使って、最大・最小を見つけられる。",
  secs:[
   S("見る","箱づくり",[
@@ -2761,7 +1531,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D6", no:6, zone:ZB+6, title:"積分：微分をもとにもどす", kp:"xC",
+{id:"L19", no:19, zone:3, title:"積分：微分をもとにもどす", kp:"xC",
  goal:"積分は「微分すると f(x) になる関数をさがす」こと。＋C の意味がわかる。",
  secs:[
   S("見る","逆向きにたどる",[
@@ -2790,7 +1560,7 @@ const LESSONS_K = [
   ]),
  ]},
 
-{id:"D7", no:7, zone:ZB+6, title:"定積分と面積（ラスボス）", kp:"",
+{id:"L20", no:20, zone:3, title:"定積分と面積（ラスボス）", kp:"",
  goal:"定積分で面積が出せる。微分と積分のつながりを自分のことばで言える。",
  secs:[
   S("見る","曲線で囲まれた面積",[
@@ -2818,123 +1588,128 @@ const LESSONS_K = [
   ]),
  ]},
 ];
-const WHYS_K = {
-  E1:[
+
+
+/* ===== よくある「なんで？」（各回の最後に入れる） =====
+   q：問い　a：答え（数Ⅱの範囲で）　t：ためしてみよう（任意）
+   数式は $ ... $ の中に @記法。数値は test/check_whys.py で検算する。 */
+const WHYS = {
+  L1:[
     {q:"なんで $2^3×2^4$ は $2^{12}$ じゃなくて $2^7$ なの？",
      a:"$2^3$ は「2を3回かける」、$2^4$ は「2を4回かける」。全部ならべると、2を $3+4=7$ 回かけている。かける回数を数えているので、指数はたし算になる。指数がかけ算になって $2^{12}$ になるのは $(2^3)^4$（$2^3$ を4セット）のとき。",
      tr:"$(2^3)^4$ は、2を何回かけている？ → 12回"},
     {q:"なんで $2^3$ と $3^2$ はちがう数なの？",
      a:"$2^3=2×2×2=8$、$3^2=3×3=9$。底と指数を入れかえると、「何を」かけるかと「何回」かけるかが入れかわる。だから別の数になる。"},
   ],
-  E2:[
+  L2:[
     {q:"なんで $2^0$ は 0 じゃなくて 1 なの？",
      a:"指数法則で $2^3÷2^3=2^{3-3}=2^0$。同じ数どうしのわり算なので答えは 1。だから $2^0=1$ と決めると、指数法則がこわれない。かけ算の「まだ何もかけていない」スタートは 1（たし算のスタートが 0 なのと同じ）、と考えてもよい。"},
     {q:"なんで $2^{-1}$ は $-2$ にならないの？",
      a:"指数のマイナスは「数が負になる」ではなく「向きが逆」の意味。指数の世界では「かける」の逆は「わる」。$2^{-1}$ は 1 を 2 で1回わる → $@frac12$。何回わっても正の数のまま。",
      tr:"$2^{-3}$ は 1 を 2 で何回わる？ → 3回で $@frac18$"},
   ],
-  E3:[
+  L3:[
     {q:"なんで指数関数の底 a は「正の数で、1 でない」と決めるの？",
      a:"a=1 だと $1^x$ はいつも 1 で、ただの横線になる。a が負の数だと、$(-2)^{@frac12}=@sqrt{-2}$ のように、x によっては値が決まらない。グラフがなめらかにつながるのは a＞0 のとき。だから a＞0、a≠1 と決める。"},
     {q:"なんで $y=2^x$ のグラフは x 軸にさわらないの？",
      a:"x を小さくすると $@frac12$, $@frac14$, $@frac18$ … と、2 でわり続けることになる。どんどん 0 に近づくが、何回わっても 0 にはならない。だからグラフは x 軸に近づくだけで、さわらない。"},
   ],
-  E4:[
+  L4:[
     {q:"なんで log なんて新しい記号がいるの？",
      a:"$2^x=8$ なら x=3 とすぐ書ける。でも $2^x=10$ の x は 3 と 4 のあいだで、整数や分数ではきれいに書けない。そこで「2を何乗したら10になるか」の答えに名前をつけて $@log_2 10$ と書くことにした。$@sqrt2$（2乗して2になる数）に名前をつけたのと同じ考え方。",
      tr:"$2^3=8$、$2^4=16$ だから、$@log_2 10$ は 3 と 4 のあいだ（だいたい 3.32）"},
     {q:"なんで log の真数は正の数だけなの？",
      a:"2 を何乗しても（0乗でもマイナス乗でも）、答えはいつも正の数。だから「2を何乗したら $-4$ になる？」の答えはない。答えがないものには log を使わない、というきまり。"},
   ],
-  E5:[
+  L5:[
     {q:"なんで $@log_2 MN=@log_2 M+@log_2 N$ になるの？",
      a:"$M=2^p$、$N=2^q$ とおくと、指数法則で $MN=2^p×2^q=2^{p+q}$。だから $@log_2 MN=p+q=@log_2 M+@log_2 N$。対数のルールは、指数法則を「何乗か」の言葉で言いかえたもの。"},
     {q:"$@log_2 3$ はきれいな数にならないの？",
      a:"ならない。$2^x=3$ となる x は分数で書けない数（1.58…）。$@sqrt2$ と同じように、記号のまま $@log_2 3$ と書いて答えにしてよい。"},
   ],
-  E6:[
+  L6:[
     {q:"なんで常用対数でけた数がわかるの？",
      a:"$10^9$ は 1 のあとに 0 が9個で10けた、$10^{10}$ は11けた。ある数 N が $10^9≦N<10^{10}$ なら N は10けた。log をとると $9≦@log_{10}N<10$。つまり「$@log_{10}N$ の整数の部分＋1」がけた数になる。"},
     {q:"なんで底の変換の式が成り立つの？",
      a:"$@log_a b=x$ とおくと $a^x=b$。両方の $@log_c$ をとると $x@log_c a=@log_c b$。だから $x=@frac{@log_c b}{@log_c a}$。底を好きな数にそろえ直せる。"},
   ],
-  T1:[
+  L7:[
     {q:"なんでラジアンを使うの？ 度のままじゃだめ？",
      a:"半径 r、中心角60°のおうぎ形の弧の長さは、度だと $2@pi r×@frac{60}{360}$。ラジアンだと角は $@frac{@pi}{3}$ で、弧の長さは $r×@frac{@pi}{3}$。かけ算1回ですむ。ラジアンは「半径何本ぶんの弧か」で角を測るので、半径×角＝弧の長さ になる。角を「ふつうの数」として x 軸にならべられるので、$y=@sin x$ のグラフもかける。（先の話：数学Ⅲの微分では、ラジアンでないと式に $@frac{@pi}{180}$ がくっつく）",
      tr:"半径6、中心角60°の弧の長さを、度とラジアンの2通りで出してみよう → どちらも $2@pi$"},
     {q:"なんで 1ラジアンは約57°なの？",
      a:"半円の弧は半径の π 本ぶん（$@pi r$）で、半円は180°。だから半径1本ぶんの角は $180÷@pi$ ≒ 57.3°。"},
   ],
-  T2:[
+  L8:[
     {q:"なんで半径 1 の円（単位円）を使うの？",
      a:"半径 r の円なら、点の座標は $(r@cos θ, r@sin θ)$。r=1 にすると、点の「よこ」と「高さ」がそのまま $@cos θ$ と $@sin θ$ になる。いちばん簡単だから 1 にする。"},
     {q:"なんで 90° をこえても sin が使えるの？",
      a:"直角三角形では、角は 90° 未満しか作れない。そこで「単位円の点の高さ」を $@sin θ$ と決めなおした。90° 未満では今までの三角比と同じ値になり、それ以外の角にも使えるようになった。"},
   ],
-  T3:[
+  L9:[
     {q:"なんで $@sin^2θ$ と書くの？ $@sin θ^2$ じゃだめ？",
      a:"$@sin^2θ$ は $(@sin θ)^2$ のこと。$@sin θ^2$ と書くと「$θ^2$ の sin」と読めてしまい、別のものになる。まぎらわしいので、sin の右上に 2 をつける書き方に決めている。"},
     {q:"なんで $@tan θ=@frac{@sin θ}{@cos θ}$ なの？",
      a:"tan θ は直線 OP の傾き。傾きは「高さ÷よこ」で、単位円では高さが $@sin θ$、よこが $@cos θ$。だから $@tan θ=@frac{@sin θ}{@cos θ}$。よこが 0（θ=90° など）のときは、わり算ができないので tan は決まらない。"},
   ],
-  T4:[
+  L10:[
     {q:"なんで $y=@sin 2θ$ の周期は π なの？",
      a:"θ が π 進むと、中身の 2θ は 2π 進む。sin は中身が 2π 進むと1周してもとにもどる。だから θ は π 進むだけで1周ぶん。$y=@sin bθ$ の周期は $2@pi÷b$。"},
     {q:"なんで sin と cos のグラフは同じ形なの？",
      a:"単位円で、cos（よこ）は sin（高さ）を 90° ずらして見たもの。式では $@cos θ=@sin(θ+@frac{@pi}{2})$。だから cos のグラフは、sin の波を左に $@frac{@pi}{2}$ ずらした形になる。"},
   ],
-  T5:[
+  L11:[
     {q:"なんで $@sin θ=@frac12$ の答えが2つあるの？",
      a:"高さ $@frac12$ の横線は、単位円と右上・左上の2か所で交わる。だから 0≦θ＜2π では $@frac{@pi}{6}$ と $@frac{5@pi}{6}$ の2つ。"},
     {q:"なんで θ の範囲（0≦θ＜2π）を決めるの？",
      a:"2π 回ると同じ点にもどるので、範囲を決めないと $@frac{@pi}{6}+2@pi$、$@frac{@pi}{6}+4@pi$ … と答えが限りなく出てくる。1周ぶんに区切ると、答えを全部書き出せる。"},
   ],
-  T6:[
+  L12:[
     {q:"加法定理はなんで成り立つの？",
      a:"教科書では「2点のきょり」で確かめる。単位円の上に角 α の点と角 β の点をとり、2点のきょりを2通りで計算する。① 座標からそのまま計算する。② 図を回して、片方の点を (1, 0) に移してから計算する。回してもきょりは変わらないので、2つの式を等しいとおくと $@cos(α-β)=@cos α@cos β+@sin α@sin β$ が出る。ほかの式はここから作れる。",
      tr:"この式で β=α にすると、左辺は $@cos 0=1$、右辺は $@cos^2α+@sin^2α$ → 1 になって合う"},
   ],
-  T7:[
+  L13:[
     {q:"なんで合成の r は $@sqrt{a^2+b^2}$ なの？",
      a:"$r@sin(θ+α)$ を加法定理でばらすと $r@cos α·@sin θ+r@sin α·@cos θ$。これが $a@sin θ+b@cos θ$ と同じなら $a=r@cos α$、$b=r@sin α$。点 (a, b) を「半径 r、角 α の点」と見ていることになる。だから r は原点から (a, b) までのきょり $@sqrt{a^2+b^2}$。"},
     {q:"なんで $@cos 2α$ の公式は3つもあるの？",
      a:"$@cos^2α-@sin^2α$ の $@sin^2α$ を $1-@cos^2α$ に置きかえると $2@cos^2α-1$。$@cos^2α$ を $1-@sin^2α$ に置きかえると $1-2@sin^2α$。$@sin^2α+@cos^2α=1$ で書きかえただけ。わかっているほう（sin か cos）を使う。"},
   ],
-  D1:[
+  L14:[
     {q:"なんで h に 0 を入れちゃだめなの？",
      a:"$@frac{f(a+h)-f(a)}{h}$ に h=0 を入れると $@frac{0}{0}$ になり、計算できない。そこで「h を 0 にどんどん近づけたとき、値がどこに近づくか」を見る。先に式を約分してから（例：$@frac{2h+h^2}{h}=2+h$）近づけると、行き先の値がわかる。"},
     {q:"なんで接線の傾きが「その瞬間の速さ」なの？",
      a:"グラフの横が時間、たてが進んだきょりなら、2点を結ぶ直線の傾きは「きょり÷時間」＝平均の速さ。2点を近づけると、ほとんど0の時間での平均、つまり瞬間の速さになる。そのとき直線は接線になる。"},
   ],
-  D2:[
+  L15:[
     {q:"なんで $(x^3)'=3x^2$ になるの？",
      a:"$@frac{(x+h)^3-x^3}{h}$ を計算する。$(x+h)^3=x^3+3x^2h+3xh^2+h^3$ なので、$x^3$ を引いて h でわると $3x^2+3xh+h^2$。h を 0 に近づけると $3x^2$。$x^n$ でも、h が1つだけの項 $nx^{n-1}h$ だけが残るので $nx^{n-1}$ になる。",
      tr:"$(x^2)'$ を同じやり方で → $@frac{(x+h)^2-x^2}{h}=2x+h$ → $2x$"},
     {q:"なんで $2x^3$ を微分すると、2 がそのまま残るの？",
      a:"$y=2x^3$ のグラフは、$y=x^3$ をたてに2倍に引きのばしたもの。引きのばすと、どこの傾きもちょうど2倍になる。だから $(2x^3)'=2×3x^2=6x^2$。"},
   ],
-  D3:[
+  L16:[
     {q:"なんで接線の式は $y-f(a)=f'(a)(x-a)$ なの？",
      a:"直線は「通る1点」と「傾き」で1本に決まる。「点 (p, q) を通り傾き m の直線は $y-q=m(x-p)$」に、点 (a, f(a))、傾き f'(a) を入れただけ。"},
     {q:"接線は、グラフと1点でしか交わらないの？",
      a:"そうとは限らない。$y=x^3$ の x=1 での接線 $y=3x-2$ は、x=−2 でもう一度グラフと交わる。接線は「その点で、グラフと同じ向きにふれる線」のこと。",
      tr:"$x^3=3x-2$ に x=−2 を入れてみよう → 左右とも −8"},
   ],
-  D4:[
+  L17:[
     {q:"なんで f'(x)=0 の点を調べるの？",
      a:"山のてっぺんや谷底では、上りから下り（または下りから上り）に変わる。そのしゅんかん、傾きは 0。だから傾きが 0 の点が山や谷の「候補」になる。ただし $y=x^3$ の x=0 のように、傾き 0 でも上りのまま通りすぎる点もあるので、前後の符号（増減表）で確かめる。"},
   ],
-  D5:[
+  L18:[
     {q:"なんで区間のはしの値も調べるの？",
      a:"極大値は「その近くでいちばん高い」というだけ。区間全体を見ると、はしのほうがもっと高いことがある。例：$y=x^3-3x$（−2≦x≦3）では、極大値 2 より、はしの x=3 での値 18 のほうが大きい。"},
   ],
-  D6:[
+  L19:[
     {q:"なんで積分の答えに +C をつけるの？",
      a:"$x^2$、$x^2+1$、$x^2-5$ は、どれも微分すると 2x。定数は微分すると 0 になって消えるので、2x からもとにもどすとき、どの定数だったかわからない。「何かの定数」という意味で +C をつける。"},
     {q:"なんで $@int x^n dx=@frac{x^{n+1}}{n+1}+C$ なの？",
      a:"$x^{n+1}$ を微分すると $(n+1)x^n$。前に (n+1) が出てくるので、それを打ち消すために、はじめから (n+1) でわっておく。答えを微分して、もとの式にもどるか確かめるとよい。"},
   ],
-  D7:[
+  L20:[
     {q:"なんで面積が F(b)−F(a) で出るの？",
      a:"a から x までの面積を S(x) とする。x を少し（h）ふやすと、面積は「高さ f(x)×はば h」くらいふえる。つまり S(x) の傾きは f(x) で、S は f の原始関数の1つ。原始関数どうしは定数しかちがわないので、a から b の面積 S(b)−S(a) は F(b)−F(a) と同じ（C は引き算で消える）。"},
     {q:"なんで速さのグラフの面積が、進んだきょりになるの？",
@@ -2942,269 +1717,12 @@ const WHYS_K = {
   ],
 };
 
-const T_ = LESSONS_K.filter(l=>l.id[0]==="T"), E_ = LESSONS_K.filter(l=>l.id[0]==="E"), D_ = LESSONS_K.filter(l=>l.id[0]==="D");
-const LESSONS = [...LESSONS_I, ...LESSONS_Z, ...T_, ...E_, ...D_];
-const WHYS = Object.assign({}, WHYS_I, WHYS_Z, WHYS_K);
-LESSONS.forEach(l=>{ l.field=ZONES[l.zone].f; });
-
-/* ===== 分野（なっとく数Ⅰ は分野を選んで進める） =====
-   ready:false の分野は表紙に「準備中」で出す（動画の再生リストだけ開ける）。
-   CH：基礎講座の動画の章。MAP：アプリの回 → わからなければ見る章（top：回の上、sec：セクションごと、l0：第0回へもどる道を出す）。 */
-const FIELDS = [
-  {id:"shiki", name:"いろいろな式", sub:"式と証明・複素数と方程式", ready:true,
-   series:"基礎講座（数Ⅱ 式と証明）", playlist:"https://www.youtube.com/playlist?list=PLTvVxrKVKCqw",
-   CH:[
-    {no:1, t:"3次式の展開と因数分解", id:""},
-    {no:2, t:"二項定理", id:""},
-    {no:3, t:"多項式の割り算", id:""},
-    {no:4, t:"剰余の定理と因数定理", id:""},
-    {no:5, t:"分数式", id:""},
-    {no:6, t:"恒等式", id:""},
-    {no:7, t:"等式の証明", id:""},
-    {no:8, t:"不等式の証明", id:""},
-    {no:9, t:"相加平均と相乗平均", id:""},
-    {no:10, t:"複素数", id:""},
-    {no:11, t:"2次方程式の解と判別式", id:""},
-    {no:12, t:"解と係数の関係", id:""},
-    {no:13, t:"高次方程式", id:""},
-    {no:14, t:"まとめ", id:""},
-    {no:15, t:"発展：3次方程式の解と係数", id:""}
-   ],
-   MAP:{
-    I0:{top:[11]},
-    I1:{top:[1, 2]},
-    I2:{top:[3]},
-    I3:{top:[4]},
-    I4:{top:[5, 6]},
-    I5:{top:[7, 8, 9]},
-    I6:{top:[10]},
-    I7:{top:[11, 12]},
-    I8:{top:[13]}
-   }},
-  {id:"zukei", name:"図形と方程式", sub:"点・直線・円・軌跡・領域", ready:true,
-   series:"基礎講座（数Ⅱ図形と方程式）", playlist:"https://www.youtube.com/playlist?list=PLHCv_FfgNaW4",
-   CH:[
-    {no:1, t:"数直線上の点", id:""},
-    {no:2, t:"平面上の点", id:""},
-    {no:3, t:"直線の方程式", id:""},
-    {no:4, t:"2直線の関係と点と直線の距離", id:""},
-    {no:5, t:"円の方程式", id:""},
-    {no:6, t:"円と直線", id:""},
-    {no:7, t:"円の接線", id:""},
-    {no:8, t:"2つの円の位置関係", id:""},
-    {no:9, t:"軌跡", id:""},
-    {no:10, t:"不等式の表す領域", id:""},
-    {no:11, t:"まとめ", id:""},
-    {no:12, t:"発展：領域と最大・最小", id:""}
-   ],
-   MAP:{
-    Z0:{top:[1, 2]},
-    Z1:{top:[2], l0:true},
-    Z2:{top:[3], l0:true},
-    Z3:{top:[4]},
-    Z4:{top:[5]},
-    Z5:{top:[6, 7]},
-    Z6:{top:[9]},
-    Z7:{top:[10, 12]}
-   }},
-  {id:"sankaku", name:"三角関数", sub:"弧度法・単位円・グラフ・加法定理", ready:true,
-   series:"基礎講座（数Ⅱ三角関数）", playlist:"https://www.youtube.com/playlist?list=PLXvyKCA8ZkbA",
-   CH:[
-    {no:1, t:"三角比のふり返り", id:""},
-    {no:2, t:"一般角", id:""},
-    {no:3, t:"弧度法", id:""},
-    {no:4, t:"三角関数の定義", id:""},
-    {no:5, t:"相互関係", id:""},
-    {no:6, t:"三角関数の性質", id:""},
-    {no:7, t:"sin・cos のグラフ", id:""},
-    {no:8, t:"tan のグラフ・グラフの変形", id:""},
-    {no:9, t:"方程式・不等式", id:""},
-    {no:10, t:"加法定理", id:""},
-    {no:11, t:"2倍角・半角の公式", id:""},
-    {no:12, t:"三角関数の合成", id:""},
-    {no:13, t:"まとめ", id:""},
-    {no:14, t:"発展：置きかえて解く", id:""},
-    {no:15, t:"発展：身近な三角関数", id:""}
-   ],
-   MAP:{
-    T1:{top:[2, 3]},
-    T2:{top:[4]},
-    T3:{top:[5, 6]},
-    T4:{top:[7, 8]},
-    T5:{top:[9]},
-    T6:{top:[10]},
-    T7:{top:[11, 12]}
-   }},
-  {id:"shisu", name:"指数・対数関数", sub:"指数法則・グラフ・対数", ready:true,
-   series:"基礎講座（数Ⅱ指数・対数関数）", playlist:"https://www.youtube.com/playlist?list=PLfuXLuvhD1aw",
-   CH:[
-    {no:1, t:"累乗と指数法則", id:""},
-    {no:2, t:"0乗・負の指数", id:""},
-    {no:3, t:"累乗根", id:""},
-    {no:4, t:"有理数の指数", id:""},
-    {no:5, t:"指数関数のグラフ", id:""},
-    {no:6, t:"指数方程式・不等式", id:""},
-    {no:7, t:"対数とは", id:""},
-    {no:8, t:"対数の性質", id:""},
-    {no:9, t:"底の変換公式", id:""},
-    {no:10, t:"対数関数のグラフ", id:""},
-    {no:11, t:"対数方程式・不等式", id:""},
-    {no:12, t:"常用対数", id:""},
-    {no:13, t:"まとめ", id:""},
-    {no:14, t:"発展：置きかえて最大・最小", id:""},
-    {no:15, t:"発展：身近な指数・対数", id:""}
-   ],
-   MAP:{
-    E1:{top:[1]},
-    E2:{top:[2, 3, 4]},
-    E3:{top:[5, 6]},
-    E4:{top:[7]},
-    E5:{top:[8, 9]},
-    E6:{top:[10, 12]}
-   }},
-  {id:"bibun", name:"微分・積分", sub:"微分係数・増減・積分・面積", ready:true,
-   series:"基礎講座（数Ⅱ微分・積分）", playlist:"https://www.youtube.com/playlist?list=PLS4M0S8wtwwU",
-   CH:[
-    {no:1, t:"平均変化率", id:""},
-    {no:2, t:"極限と微分係数", id:""},
-    {no:3, t:"導関数と微分の公式", id:""},
-    {no:4, t:"接線の方程式", id:""},
-    {no:5, t:"関数の増減", id:""},
-    {no:6, t:"極大・極小とグラフ", id:""},
-    {no:7, t:"最大・最小", id:""},
-    {no:8, t:"方程式・不等式への応用", id:""},
-    {no:9, t:"不定積分", id:""},
-    {no:10, t:"定積分", id:""},
-    {no:11, t:"面積(1) 曲線と x 軸", id:""},
-    {no:12, t:"面積(2) 2つのグラフの間", id:""},
-    {no:13, t:"まとめ", id:""},
-    {no:14, t:"発展：6分の1の公式", id:""},
-    {no:15, t:"発展：微分と積分のつながり", id:""}
-   ],
-   MAP:{
-    D1:{top:[1, 2]},
-    D2:{top:[3]},
-    D3:{top:[4]},
-    D4:{top:[5, 6]},
-    D5:{top:[7]},
-    D6:{top:[9]},
-    D7:{top:[10, 11, 12]}
-   }},
-];
-/* 動画ID はまだ入れていない（id:""）。そのあいだ「動画で見る」は再生リストを開く案内になる。 */
-const FIELD = id => FIELDS.find(f=>f.id===id);
-const FIELD_OF = les => FIELD(les.field);
-
-const VIDEO = (() => {
-  const ENTRY = [
-    {t:"① 使い方", s:"1〜2分", id:""},
-    {t:"② 学び方", s:"3〜5分", id:""},
-    {t:"③ なぜ今学ぶか", s:"見たい人だけ", id:""},
-  ];
-  const lesF = lesId => { const L=LESSONS.find(l=>l.id===lesId); return L?FIELD_OF(L):null; };
-  const curF = () => (cur?FIELD_OF(cur):null);
-  const ch = (f,n) => f.CH.find(c=>c.no===n);
-  const label = (n,f) => { f=f||curF(); return `第${n}章「${ch(f,n).t}」`; };
-
-  function play(title, id, note, f){
-    const m=el("div","vmodal"); m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
-    const noEmbed = (typeof VIDEO_EMBED!=="undefined" && !VIDEO_EMBED);
-    m.innerHTML=`<div class="vbox"><div class="vh"><b>🎬 ${title}</b><button type="button">とじる ✕</button></div>
-      ${(id && noEmbed) ? `<a class="vopen" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">▶ YouTube で見る</a><div class="vnote">YouTube が新しいタブで開く。見おわったら、このタブにもどろう。</div>` : `<div class="vframe">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1" title="${title}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-        :`<div class="vprep">${f&&f.playlist?`この章は、再生リストから開こう。<br><a href="${f.playlist}" target="_blank" rel="noopener" style="color:#fff;font-weight:700">▶ YouTube の再生リストを開く</a>`:`この動画は準備中です。<br><small>できあがったら、ここで見られるようになります。</small>`}</div>`}</div>`}
-      ${(id && !noEmbed)?`<div class="vnote"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">▶ YouTube で開く</a>（うまく再生されないとき）</div>`:""}
-      <div class="vnote">${note||"とじると、もとの問題にもどる。"}</div></div>`;
-    const close=()=>{ m.remove(); document.removeEventListener("keydown",esc); };
-    const esc=e=>{ if(e.key==="Escape") close(); };
-    m.querySelector(".vh button").addEventListener("click",close);
-    m.addEventListener("click",e=>{ if(e.target===m) close(); });
-    document.addEventListener("keydown",esc);
-    document.body.appendChild(m);
-    if(typeof touch==="function") touch();
-  }
-  function open(n, f){ f=f||curF(); const c=ch(f,n); play(`${f.name} ${label(n,f)}${c.len?"（"+c.len+"）":""}`, c.id, `${f.series}　章を丸ごと見よう。とじると、もとの問題にもどる。`, f); }
-  function entry(i){ const e=ENTRY[i]; play(e.t, e.id, "見なくても先へ進める。あとから、いつでも見られる。"); }
-
-  function row(lesId){
-    const f=lesF(lesId); if(!f||!f.MAP) return null; const m=f.MAP[lesId]; if(!m) return null;
-    const d=el("div","vrow"); d.appendChild(el("span","vl","🎬 わからなければ動画："));
-    m.top.forEach(n=>{ const b=el("button","vbtn",`第${n}章 ${ch(f,n).t}`); b.type="button"; b.addEventListener("click",()=>open(n,f)); d.appendChild(b); });
-    return d;
-  }
-  function forSec(lesId, si){ const f=lesF(lesId); if(!f||!f.MAP) return null; const m=f.MAP[lesId]; if(!m) return null; return (m.sec&&m.sec[si])||m.top[0]; }
-
-  /* 分野の動画一覧（アプリの回との対応つき） */
-  function page(fid){
-    const f=FIELD(fid);
-    hideKP(); MEMO.leave(); cur=null;
-    const used={}; Object.entries(f.MAP).forEach(([lid,m])=>{ const L=LESSONS.find(l=>l.id===lid); if(!L) return; const no=L.no; new Set([...(m.top||[]),...(m.sec||[])]).forEach(n=>{ (used[n]=used[n]||new Set()).add(no); }); });
-    app.innerHTML=`<div class="bar"><button class="back" id="bk">← ${f.name}</button><span class="ttl">🎬 ${f.name}の動画</span><span class="sc">全${f.CH.length}章</span></div>
-      <p class="note" style="margin-top:0">${f.series}。アプリの回とは数が合っていない（それぞれ、わかりやすい長さで作ってある）。長い動画は、途中で止めてよい。${f.playlist?`<br><a href="${f.playlist}" target="_blank" rel="noopener">▶ YouTube の再生リストで見る</a>`:""}</p><div class="vlist" id="vl"></div>`;
-    document.getElementById("bk").addEventListener("click",()=>fieldHome(fid));
-    const box=document.getElementById("vl");
-    f.CH.forEach(c=>{ const b=el("button",null,`<b>第${c.no}章</b><span>${c.t}${c.len?`<small class="lscope">　${c.len}</small>`:""}</span><span class="vu">${used[c.no]?((typeof MIHON!=="undefined"&&MIHON)?"全体版のアプリの ":"アプリの ")+[...used[c.no]].sort((x,y)=>x-y).map(n=>"第"+n+"回").join("・")+" とつながる":"動画だけ（アプリにはない）"}</span>`); b.type="button"; b.addEventListener("click",()=>open(c.no,f)); box.appendChild(b); });
-    window.scrollTo(0,0);
-  }
-  const backToL0 = lesId => { const f=lesF(lesId); return !!(f&&f.MAP&&f.MAP[lesId]&&f.MAP[lesId].l0); };
-  /* その分野の第0回 */
-  const zeroOf = lesId => { const L=LESSONS.find(l=>l.id===lesId); const z=L&&LESSONS.find(l=>l.field===L.field&&l.no===0); return z?z.id:null; };
-  return {ENTRY, open, entry, row, forSec, label, page, backToL0, zeroOf};
-})();
-
-/* ===== 質問メモ：「次のスクーリングで聞くことリスト」（質問の設定が (b) のとき） =====
-   わからない問題や「なんで？」を、この端末の中のリストにためる。スクーリングの日に先生に見せる。
-   どこにも送らない。 */
-const KIKU = (() => {
-  function list(){ ST.kiku=ST.kiku||[]; return ST.kiku; }
-  function plain(html){ const d=document.createElement("div"); d.innerHTML=html; return d.textContent.replace(/\s+/g," ").trim(); }
-  function has(src){ return list().some(k=>k.src===src && !k.done); }
-  function add(o){ const L=list(); if(o.src && has(o.src)) return L.find(k=>k.src===o.src && !k.done); const k=Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5), t:Date.now(), memo:"", done:false}, o); L.push(k); save(); if(typeof touch==="function") touch(); return k; }
-  function count(){ return list().filter(k=>!k.done).length; }
-  function daysTo(){ if(!ST.schoolDate) return null; const d=new Date(ST.schoolDate+"T00:00:00"), t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
-  function banner(){
-    const n=count(), d=daysTo(); if(!n || d===null || d<0 || d>1) return "";
-    return `<div class="kiku-banner">🙋 ${d===0?"今日":"あした"}はスクーリング。聞くことが <b>${n}</b> 件あります（もくじの「スクーリングで聞くこと」）</div>`;
-  }
-  /* 問題カードの「🙋 あとで聞く」ボタン */
-  function button(card, info){
-    const k0=list().find(k=>k.src===info.src && !k.done);
-    const b=el("button","vbtn kiku"+(k0?" done":""), k0?"✓ 聞くことリストに入れた":"🙋 スクーリングで聞く"); b.type="button";
-    const memo=el("div","kmemo");
-    const showMemo=(k)=>{ memo.innerHTML=`<small class="lscope">どこがわからない？（一言。書かなくてもよい）</small>`; const ta=el("textarea"); ta.value=k.memo||""; ta.maxLength=200; ta.placeholder="例：なんで右に動くのかわからない"; ta.addEventListener("input",()=>{ k.memo=ta.value; save(); }); memo.appendChild(ta); };
-    if(k0) showMemo(k0);
-    b.addEventListener("click",()=>{ if(b.classList.contains("done")) return; const k=add(info); b.textContent="✓ 聞くことリストに入れた"; b.classList.add("done"); showMemo(k); toast("聞くことリストに入れた。もくじから見られる",2400); });
-    return [b, memo];
-  }
-  function page(){
-    hideKP(); MEMO.leave(); cur=null;
-    const L=list();
-    app.innerHTML=`<div class="bar"><button class="back" id="bk">← もくじ</button><span class="ttl">🙋 スクーリングで聞くこと</span><span class="sc">${count()} 件</span></div>
-      <div class="kdate"><label for="sd">次のスクーリングの日</label><input type="date" id="sd" value="${ST.schoolDate||""}"><small class="lscope">前の日から、もくじにお知らせが出る</small></div>
-      <p class="note" style="margin-top:10px">スクーリングの日に、この画面を先生に見せよう。聞けたら「聞けた ✓」を押す。どこにも送られない（このスマホの中だけ）。</p>
-      <div id="kl"></div>`;
-    document.getElementById("bk").addEventListener("click",home);
-    const sd=document.getElementById("sd"); sd.addEventListener("change",()=>{ ST.schoolDate=sd.value; save(); });
-    const box=document.getElementById("kl");
-    const rows=L.slice().sort((a,b)=>(a.done-b.done)||(a.no-b.no)||(a.t-b.t));
-    if(!rows.length) box.appendChild(el("p","note","まだない。問題で2回まちがえたときや、「なんで？」を書いたときに、「🙋 スクーリングで聞く」で入れられる。"));
-    rows.forEach(k=>{
-      const c=el("div","kcard"+(k.done?" done":""));
-      c.innerHTML=`<div class="km">${k.f?k.f+"　":""}第${k.no}回　${R(k.title||"")}${k.kind?"　・"+k.kind:""}</div><div class="kq">${R(k.q)}</div>${k.memo?`<div class="km">わたしのメモ：${esc(k.memo)}</div>`:""}`;
-      const r=el("div","krow");
-      const b1=el("button",null,k.done?"もどす":"聞けた ✓"); b1.type="button"; b1.addEventListener("click",()=>{ k.done=!k.done; save(); page(); });
-      const b2=el("button",null,"けす"); b2.type="button"; b2.addEventListener("click",()=>{ if(b2.dataset.arm){ ST.kiku=L.filter(x=>x!==k); save(); page(); } else { b2.dataset.arm=1; b2.textContent="本当にけす？"; } });
-      r.append(b1,b2); c.appendChild(r); box.appendChild(c);
-    });
-    window.scrollTo(0,0);
-  }
-  return {add, button, count, banner, page, plain};
-})();
 
 /* ===== 手書きの計算メモ =====
    回の画面の右下に「✏️ メモ」。押すと画面の下半分に方眼の手書きスペースが出る（上半分の問題は見えたまま）。
    線は回ごとにこの端末に保存（記録としては送らない）。キーパッドとは同時に出さない。 */
 const MEMO = (() => {
-  const KEYP = "nattoku2f.memo.";
+  const KEYP = "nattoku2.memo.";
   let fab=null, panel=null, cv=null, ctx=null, lessonId=null, strokes=[], cur=null, mode="pen", big=false, clearArm=0;
 
   function load(id){ try{ return JSON.parse(localStorage.getItem(KEYP+id)||"[]"); }catch(e){ return []; } }
@@ -3290,55 +1808,47 @@ const MEMO = (() => {
   return {enter, leave, hide, show, isOpen, setFab};
 })();
 
-
-/* ===== 「なんで？」：問いを立てて、自分で調べる（＋設定によって先生へ） =====
-   質問の設定（app.js の QMODE）：
-   (a) 質問機能なし … 問いを書く → Google の AI モードで自分で調べる → わかったことを書きとめる（この端末の中だけ）
-   (b) 質問メモ     … (a) に加えて「🙋 スクーリングで聞く」で、聞くことリスト（kiku.js）に入れられる
-   (c) 先生が返事   … 問いが記録先（GAS）に届き、学校の先生の返事がアプリに出る（なっとく数Ⅱ の仕組み）
-   問いは回ごとに LS(id).qa に残す。 */
+/* ===== 「なんで？」：問いを立てて、AI（と北野先生）から返事をもらう =====
+   問いと返事は回ごとに LS(id).qa に残す。北野先生の返事は replies で取りに行く。 */
 const ASK = (() => {
-  const TEACHER = "学校の先生";
   const TYPES = [["なぜ〜？","なんで"],["〜でないとどうなる？","もし〜でなかったら、どうなる？"],["〜と〜はどこがちがう？","〜と〜は、どこがちがう？"],["いつでも成り立つ？","これは、いつでも成り立つ？"]];
-  const remote = () => QMODE==="c" && !!SUBMIT_URL;
   let lastPull = 0;
 
-  function bubble(item, noNext, les){
+  function bubble(item, noNext){
     const b=el("div","qa");
     b.innerHTML=`<div class="qq"><span>🤔</span>${esc(item.q)}</div>`;
-    if(remote() || item.id){
-      const a=el("div","qr");
-      if(item.pending){ a.innerHTML=`<span class="dots">考え中</span>`; }
-      else if(item.err){ a.innerHTML=`<p>${esc(item.err)}</p>`; }
-      else if(!item.answer){ a.innerHTML=`<p>📮 問いは${TEACHER}に届いたよ。返事を待つあいだに、自分で調べてみよう。</p>`; }
-      else a.innerHTML = (item.kind?`<div class="qk">${esc(item.kind)}</div>`:"") + `<p>${esc(item.answer||"")}</p>` + (item.check?`<div class="qc"><b>確かめてみよう</b>　${esc(item.check)}</div>`:"");
-      b.appendChild(a);
+    const a=el("div","qr");
+    if(item.pending){ a.innerHTML=`<span class="dots">考え中</span>`; }
+    else if(item.err){ a.innerHTML=`<p>${esc(item.err)}</p>`; }
+    else if(!item.answer){ a.innerHTML=`<p>📮 問いは北野先生に届いたよ。返事を待つあいだに、自分で調べてみよう。</p>`; }
+    else {
+      a.innerHTML = (item.kind?`<div class="qk">${esc(item.kind)}</div>`:"") + `<p>${esc(item.answer||"")}</p>` +
+        (item.check?`<div class="qc"><b>確かめてみよう</b>　${esc(item.check)}</div>`:"");
     }
+    b.appendChild(a);
     if(!item.pending && !item.err){
       const g=el("a","gbtn",item.answer?"🔍 もっと調べる（Google の AI モード）":"🔍 Google の AI モードで調べる");
       g.href=googleUrl(item.q, item.title||""); g.target="_blank"; g.rel="noopener";
-      g.addEventListener("click",()=>{ item.searched=true; save(); if(typeof touch==="function") touch(); });
+      g.addEventListener("click",()=>{ item.searched=true; save(); touch(); });
       b.appendChild(g);
-      if(!noNext){
+      if(!noNext && item.id){
         const w=el("div","qnote");
-        w.innerHTML=`<small>調べてわかったことを一言（${item.id?TEACHER+"に届く":"自分のメモ。どこにも送られない"}）</small>`;
-        const t=el("textarea"); t.value=item.found||""; t.maxLength=300; t.rows=2; t.placeholder="例：頂点が x=3 に来るから右に動く";
-        const sb=el("button","go sub",item.id?"送る":"書きとめる"); sb.type="button"; const f=el("div","fb");
+        w.innerHTML=`<small>調べてわかったことを一言（北野先生に届く）</small>`;
+        const t=el("textarea"); t.value=item.found||""; t.maxLength=300; t.rows=2; t.placeholder="例：ラジアンだと弧の長さが r×θ だけで出せる";
+        const sb=el("button","go sub","送る"); sb.type="button"; const f=el("div","fb");
         sb.addEventListener("click",async()=>{
           const v=t.value.trim(); if(v.length<3){ fbSet(f,false,"一言でいいので書いてみよう"); return; }
-          if(!item.id){ item.found=v; save(); fbSet(f,true,"○ 書きとめた。問い→調べる→まとめる、ができた！"); if(typeof touch==="function") touch(); return; }
           sb.disabled=true;
           try{ const r=await fetch(SUBMIT_URL+"?mode=note&id="+encodeURIComponent(item.id)+"&dev="+encodeURIComponent(ST.dev)+"&text="+encodeURIComponent(v)); const d=await r.json();
                if(d.ok){ item.found=v; save(); fbSet(f,true,"○ 送ったよ。問い→調べる→まとめる、ができた！"); } else fbSet(f,false,d.msg||"送れなかった"); }
           catch(e){ fbSet(f,false,"つながらなかった。もう一度押してね"); }
-          sb.disabled=false; if(typeof touch==="function") touch();
+          sb.disabled=false; touch();
         });
-        w.append(t, sb, f); if(item.found) fbSet(f,true,(item.id?"送ったもの：":"書きとめたこと：") + esc(item.found));
+        w.append(t, sb, f); if(item.found) fbSet(f,true,"送ったもの：" + esc(item.found));
         b.appendChild(w);
-        if(QMODE==="b" && les){ const [kb, km]=KIKU.button(b,{src:"ask:"+les.id+":"+item.t, f:FIELD_OF(les).name, no:les.no, title:les.title, kind:"なんで？", q:item.q}); const r=el("div","helprow"); r.appendChild(kb); b.append(r, km); }
       } else if(item.found){ b.appendChild(el("div","qt qf",`<b>調べてわかったこと</b>${esc(item.found)}`)); }
     }
-    if(item.teacher){ b.appendChild(el("div","qt",`<b>${TEACHER}から</b>${esc(item.teacher)}`)); }
+    if(item.teacher){ b.appendChild(el("div","qt",`<b>北野先生から</b>${esc(item.teacher)}`)); }
     if(!noNext && item.next && item.next.length && !item.pending){
       const n=el("div","qn",`<small>つぎの問いにしてみる？（タップすると下の欄に入る）</small>`);
       item.next.forEach(t=>{ const c=el("button","chip",esc(t)); c.type="button"; c.addEventListener("click",()=>{ const ta=document.getElementById("askta"); if(ta){ ta.value=t; ta.focus(); ta.scrollIntoView({behavior:"smooth",block:"center"}); } }); n.appendChild(c); });
@@ -3349,53 +1859,49 @@ const ASK = (() => {
 
   /* Google の AI モードを、問いと「答え方の注文」をつけて開く（udm=50 は AI モードを開く値。公式の仕様ではない） */
   function googleUrl(q, title){
-    const pre = `高校数学Ⅰ「2次関数」${title?"の「"+title+"」":""}で出てきた疑問：${q}　高校生にわかるように、数学Ⅰの範囲で言える理由を先に、短く説明してください。最後に、自分で確かめられる小さな問題を1つ出してください。`;
+    const pre = `高校数学Ⅱ${title?"「"+title+"」":""}で出てきた疑問：${q}　高校生にわかるように、数学Ⅱの範囲で言える理由を先に、短く説明してください。最後に、自分で確かめられる小さな問題を1つ出してください。`;
     return "https://www.google.com/search?udm=50&q=" + encodeURIComponent(pre);
   }
-  const plainTitle = s => s.replace(/\$|@[a-z]+|[{}]/g,"");
 
-  /* 回の最後（今日のチェック）の中に置くカード */
+  /* 回の「ふりかえり」の中に置くカード */
   function card(){
-    const les=cur, st=LS(les.id); st.qa=st.qa||[];
+    const st=LS(cur.id); st.qa=st.qa||[];
     const c=el("div","card askcard");
     c.innerHTML=`<div class="q">🤔 「なんで？」と思ったことを1文で</div>
-      <small class="asknote">モヤモヤを「問い」にしてみよう。${remote()?`問いは${TEACHER}に届く。`:""}Google の AI モードで、自分で調べられる。${QMODE==="b"?"スクーリングで先生に聞くこともできる。":""}名前や住所は書かないでね。</small>
+      <small class="asknote">モヤモヤを「問い」にしてみよう。問いは北野先生に届く。そのあと Google の AI モードで自分で調べられる。名前や住所は書かないでね。</small>
       <div class="qtypes"></div>`;
     const ty=c.querySelector(".qtypes");
-    const ta=el("textarea"); ta.id="askta"; ta.maxLength=300; ta.placeholder="例：なんで x−3 なのに右に動くの？"; ta.value=st.texts.askdraft||"";
-    TYPES.forEach(([lab,stub])=>{ const b=el("button","chip",lab); b.type="button"; b.addEventListener("click",()=>{ ta.value = stub; ta.focus(); }); ty.appendChild(b); });
-    ta.addEventListener("input",()=>{ st.texts.askdraft=ta.value; if(typeof touch==="function") touch(); });
-    const go=el("button","go",remote()?"きいてみる":"書きとめる"); go.type="button";
+    TYPES.forEach(([lab,stub])=>{ const b=el("button","chip",lab); b.type="button"; b.addEventListener("click",()=>{ ta.value = stub==="なんで" ? "なんで" : stub; ta.focus(); }); ty.appendChild(b); });
+    const ta=el("textarea"); ta.id="askta"; ta.maxLength=300; ta.placeholder="例：なんでラジアンが必要なの？"; ta.value=st.texts.askdraft||"";
+    ta.addEventListener("input",()=>{ st.texts.askdraft=ta.value; touch(); });
+    const go=el("button","go","きいてみる"); go.type="button";
     const fb=el("div","fb");
     const list=el("div","qalist");
-    const paint=()=>{ list.innerHTML=""; st.qa.slice().reverse().forEach(it=>list.appendChild(bubble(it,false,les))); };
+    const paint=()=>{ list.innerHTML=""; st.qa.slice().reverse().forEach(it=>list.appendChild(bubble(it))); };
     go.addEventListener("click",async()=>{
       const q=ta.value.trim();
       if(q.length<4){ fbSet(fb,false,"もう少しくわしく書いてみよう（どこが、なんで？）"); return; }
-      fb.className="fb"; fb.textContent="";
-      if(!remote()){
-        st.qa.push({q, t:Date.now(), title:plainTitle(les.title)}); ta.value=""; st.texts.askdraft=""; save(); paint(); if(typeof touch==="function") touch(); return;
-      }
       if(!ST.nick){ fbSet(fb,false,"もくじにもどって、ニックネームを入れてから聞こう。"); return; }
-      const item={q, pending:true, t:Date.now(), title:plainTitle(les.title)}; st.qa.push(item); save(); paint(); go.disabled=true;
+      fb.className="fb"; fb.textContent="";
+      const item={q, pending:true, t:Date.now(), title:cur.title.replace(/\$|@[a-z]+|[{}]/g,"")}; st.qa.push(item); save(); paint(); go.disabled=true;
       try{
-        const url=SUBMIT_URL+"?"+Object.entries({mode:"ask", q, nick:ST.nick, dev:ST.dev, lesson:les.no, title:plainTitle(les.title), goal:plainTitle(les.goal)}).map(([k,v])=>k+"="+encodeURIComponent(String(v).slice(0,300))).join("&");
+        const url=SUBMIT_URL+"?"+Object.entries({mode:"ask", q, nick:ST.nick, dev:ST.dev, lesson:cur.no, title:cur.title.replace(/\$|@/g,""), goal:cur.goal.replace(/\$|@[a-z]+|[{}]/g,"")}).map(([k,v])=>k+"="+encodeURIComponent(String(v).slice(0,300))).join("&");
         const r=await fetch(url,{method:"GET"}); const d=await r.json();
         delete item.pending;
         if(d.ok){ Object.assign(item,{id:d.id, kind:d.kind, answer:d.answer, check:d.check, next:d.next||[], human:!!d.human}); ta.value=""; st.texts.askdraft=""; }
         else if(d.limit){ item.err=d.msg; }
         else { st.qa.pop(); fbSet(fb,false,d.msg||"うまく送れなかった。もう一度ためしてね。"); }
       }catch(e){ delete item.pending; st.qa.pop(); fbSet(fb,false,"つながらなかった。電波のいいところで、もう一度「きいてみる」を押してね。"); }
-      go.disabled=false; save(); paint(); if(typeof touch==="function") touch();
+      go.disabled=false; save(); paint(); touch();
     });
     c.append(ta, go, fb, list); paint();
     pull();
     return c;
   }
 
-  /* 先生の返事を取りに行く（(c) のときだけ。1分に1回まで） */
+  /* 北野先生の返事を取りに行く（1分に1回まで） */
   async function pull(force){
-    if(!remote() || !ST.dev) return;
+    if(!SUBMIT_URL || !ST.dev) return;
     const hasQ = Object.values(ST.lessons).some(l=>(l.qa||[]).some(x=>x.id));
     if(!hasQ) return;
     if(!force && Date.now()-lastPull<60000) return; lastPull=Date.now();
@@ -3403,7 +1909,7 @@ const ASK = (() => {
       const r=await fetch(SUBMIT_URL+"?mode=replies&dev="+encodeURIComponent(ST.dev)); const d=await r.json();
       if(!d.ok) return; let changed=false;
       (d.items||[]).forEach(x=>{ Object.values(ST.lessons).forEach(l=>(l.qa||[]).forEach(it=>{ if(it.id===x.id && it.teacher!==x.reply){ it.teacher=x.reply; it.unread=true; changed=true; } })); });
-      if(changed){ save(); if(cur){ const box=document.querySelector(".askcard"); if(box){ const nc=card(); box.replaceWith(nc); } } else if(document.getElementById("myq")) home(); toast(TEACHER+"から返事がきたよ", 3000); }
+      if(changed){ save(); if(cur){ const box=document.querySelector(".askcard"); if(box){ const nc=card(); box.replaceWith(nc); } } else if(document.getElementById("myq")) home(); toast("北野先生から返事がきたよ", 3000); }
     }catch(e){}
   }
 
@@ -3417,14 +1923,14 @@ const ASK = (() => {
       <p class="note" style="margin-top:0">これまでに立てた問い。問いがふえるほど、数学が「自分のもの」になっていく。</p><div id="ql"></div>`;
     document.getElementById("bk").addEventListener("click",home);
     const box=document.getElementById("ql");
-    if(!rows.length) box.appendChild(el("p","note","まだない。各回の最後の「なんで？」で書いてみよう。"));
-    rows.reverse().forEach(([les,x])=>{ const h=el("div","qhead",`${FIELD_OF(les).name}　第${les.no}回　${R(les.title)}`); box.append(h, bubble(x, true)); x.unread=false; });
+    if(!rows.length) box.appendChild(el("p","note","まだない。各回の最後の「なんで？」で聞いてみよう。"));
+    rows.reverse().forEach(([les,x])=>{ const h=el("div","qhead",`第${les.no}回　${R(les.title)}`); box.append(h, bubble(x, true)); x.unread=false; });
     save(); window.scrollTo(0,0);
   }
-  return {card, pull, count, page, remote};
+  return {card, pull, count, page};
 })();
 
-/* ===== 生徒への通知（学校の先生の返事）と、記録の引っ越し =====
+/* ===== 生徒への通知（北野先生の返事）と、記録の引っ越し =====
    もくじの「🔔 返事の通知」カード。
    ・通知できる端末：「通知を受け取る」→ 許可 → 宛先を記録先に登録。「止める」でいつでも解除。
    ・iPhone の Safari のタブ：通知はホーム画面に追加したアプリでしか使えないので、手順と「記録の引っ越し」を出す。 */
@@ -3480,7 +1986,7 @@ const PUSH = (() => {
     const c = el("div", "card pushcard");
     const paint = async () => {
       const on = !!(await currentSub().catch(() => null)) && Notification.permission === "granted";
-      let h = `<div class="q">🔔 学校の先生の返事を通知で受け取る</div>`;
+      let h = `<div class="q">🔔 北野先生の返事を通知で受け取る</div>`;
       if (can() && (!isIOS || standalone())) {
         h += on ? `<p class="pnote">通知：<b class="okc">オン</b>　返事が来たら、このスマホに知らせます。</p><button type="button" class="go sub" id="poff">通知を止める</button>`
                 : (Notification.permission === "denied"
@@ -3522,30 +2028,14 @@ const PUSH = (() => {
   return {card, turnOn, turnOff, currentSub, can};
 })();
 
-
-/* ===== 設定（学校ごとに変える所） ===== */
-const APP_NAME = "なっとく数Ⅱ";
-const SUBMIT_URL = "";      /* 記録先（学校ごとの Apps Script の URL）。空なら送らない */
-const DEMO_SEND = true;     /* 見本：「記録を送る」ボタンは見せるが、送らない */
-const QMODE = "b";          /* 質問の設定 "a"：なし ／ "b"：質問メモ（スクーリングで聞くこと）／ "c"：先生が返事（SUBMIT_URL が要る） */
-const PDF_URL = "";         /* 基礎講座のスライドPDF（しおり付き）。空のあいだは「準備中」 */
-const CREDIT = "制作：至學舎";
-const MIHON = null;         /* 見本版：メニューに出す回の id の配列（例 ["L1","L4"]）。null なら全9回（build.py --mihon で入る） */
-const MODORI = null;        /* 見本版：メニューには出さないが、もどって開ける回 {"L1":"L0","L4":"L3"}（build.py --modori=L1:L0,L4:L3） */
-const VIDEO_EMBED = true;   /* 動画を小窓に埋めこむか。埋めこみを止めているページ（claude.ai のアーティファクトなど）に置くときは false（build.py --no-embed） */
+/* ===== 設定：Apps Script の URL を入れると「記録を送る」ボタンが出る ===== */
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwAsQjwHqO8pRHgohoYkpP3cO4XkrYwnE3cAqVHFEioswsmgtmQYCsr_EXlNaoWg-t1ig/exec";   /* 例: "https://script.google.com/macros/s/XXXX/exec" */
 const APP_VER = "1";
+const MATOME_URL = "matome.pdf";   /* 別冊（同じ場所に置く） */
 
 /* ---------- 保存（この端末の中だけ） ---------- */
-const KEY = "nattoku2f.v1";
-try{ if(!localStorage.getItem(KEY)){ const old=localStorage.getItem("nattoku2.v1"); if(old){
-  const nid=n=>{ n=+n; return n<=6?"E"+n : n<=13?"T"+(n-6) : "D"+(n-13); };
-  const o=JSON.parse(old), L={};
-  Object.entries(o.lessons||{}).forEach(([k,v])=>{ const m=/^L(\d+)$/.exec(k); if(!m) return;
-    const id=nid(m[1]), fix=obj=>{ const r={}; Object.entries(obj||{}).forEach(([a,b])=>{ r[a.replace(/^(in-)?L(\d+)-/,(z,p,n)=>(p||"")+nid(n)+"-")]=b; }); return r; };
-    L[id]=Object.assign({}, v, {items:fix(v.items), texts:fix(v.texts), sentAt:""}); });
-  localStorage.setItem(KEY, JSON.stringify({nick:o.nick||"", school:o.school||"", dev:o.dev||"", lessons:L}));
-  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); const m=k&&/^nattoku2\.memo\.L(\d+)$/.exec(k); if(m){ const nk="nattoku2f.memo."+nid(m[1]); if(!localStorage.getItem(nk)) localStorage.setItem(nk, localStorage.getItem(k)); } } } } }catch(e){}
-let ST = {nick:"", school:"", dev:"", lessons:{}, kiku:[], schoolDate:""};
+const KEY = "nattoku2.v1";
+let ST = {nick:"", school:"", dev:"", lessons:{}};
 try{ const raw=localStorage.getItem(KEY); if(raw) ST=Object.assign(ST, JSON.parse(raw)); }catch(e){}
 if(!ST.dev){ ST.dev=Math.random().toString(36).slice(2,8); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
@@ -3557,21 +2047,15 @@ const R = s => TEX.render(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
-/* セクションのタグの色（色だけでなく、タグの文字で区別する） */
-const TAGC = {"ふり返り":"--tg5","見る":"--tg1","手を動かす":"--tg2","考える":"--tg3","解く":"--tg4","知っておこう":"--tg0","今日のチェック":"--tg5"};
+const TAGC = {"見る":"--t1","手を動かす":"--t2","考える":"--t3","解く":"--t4","ふりかえり":"--t5"};
 
-/* よくある「なんで？」（知っておこう）を各回の最後に足す */
-LESSONS.forEach(les=>{ const w=(typeof WHYS!=="undefined"&&WHYS[les.id])||[]; if(w.length) les.secs.push({tag:"知っておこう", title:"よくある「なんで？」", items:w.map(x=>Object.assign({t:"why"},x))}); });
+/* よくある「なんで？」を各回の最後に足す */
+LESSONS.forEach(les=>{ const w=(typeof WHYS!=="undefined"&&WHYS[les.id])||[]; if(w.length) les.secs.push({tag:"考える", title:"もっと知りたい：よくある「なんで？」", items:w.map(x=>Object.assign({t:"why"},x))}); });
 
-const SHOWN = MIHON ? LESSONS.filter(l=>MIHON.includes(l.id)) : LESSONS;
-const REACH = MIHON ? LESSONS.filter(l=>MIHON.includes(l.id) || Object.values(MODORI||{}).includes(l.id)) : LESSONS;
-const inMihon = id => REACH.some(l=>l.id===id);              /* 開ける回か */
-const isModori = id => !!MIHON && !MIHON.includes(id) && inMihon(id);   /* 見本の「もどり先」の回か */
-const modoriFrom = id => { const e=Object.entries(MODORI||{}).find(([k,v])=>v===id); return e?LESSONS.find(l=>l.id===e[0]):null; };
 /* 判定の単位を数える */
-LESSONS.forEach(les=>{ let k=0; les.secs.forEach((sec,si)=>sec.items.forEach(it=>{
-  it.id=les.id+"-"+(k++); it.si=si; it.furi = sec.tag==="ふり返り";
-  it.units = it.t==="cls" ? it.rows.length : ["choice","multi","fill","fills"].includes(it.t) ? 1 : 0;
+LESSONS.forEach(les=>{ let k=0; les.secs.forEach(sec=>sec.items.forEach(it=>{
+  it.id=les.id+"-"+(k++);
+  it.units = it.t==="cls" ? it.rows.length : ["choice","multi","fill"].includes(it.t) ? 1 : 0;
 })); les.total=les.secs.reduce((a,s)=>a+s.items.reduce((b,i)=>b+i.units,0),0); });
 
 function unitKeys(it){ if(it.t==="cls") return it.rows.map((_,i)=>it.id+"."+i); return it.units?[it.id]:[]; }
@@ -3597,79 +2081,34 @@ function goSend(){ const e=document.getElementById("sendbox"); if(e) e.scrollInt
 function remindSend(){ if(!cur || warned || !needsSend(cur)) return false; warned=true; goSend(); toast("まだ記録を送っていないよ。「記録を送る」を押してから進もう（そのまま進むなら、もう一度押す）", 4500); return true; }
 function toast(msg, ms){ ms=ms||1800; let t=document.getElementById("toast"); if(!t){ t=el("div","toast"); t.id="toast"; document.body.appendChild(t); } t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),ms); }
 
-/* ---------- 表紙（分野のカード） ---------- */
+/* ---------- もくじ ---------- */
 const app=document.getElementById("app");
-function fieldStats(f){ let d=0,t=0,cl=0,st=0; const ls=SHOWN.filter(l=>l.field===f.id); ls.forEach(l=>{ const s=stats(l); d+=s.done; t+=s.total; if(s.total&&s.done===s.total) cl++; st+=stars(s); }); return {d,t,cl,n:ls.length,st}; }
 function home(){
   cur=null; hideKP(); MEMO.leave();
-  document.documentElement.style.removeProperty("--zc"); document.documentElement.style.removeProperty("--zct");
-  let allDone=0, allTotal=0; SHOWN.forEach(l=>{ const s=stats(l); allDone+=s.done; allTotal+=s.total; });
-  const kc = QMODE==="b" ? KIKU.count() : 0;
-  const ready=FIELDS.filter(f=>f.ready&&SHOWN.some(l=>l.field===f.id));
+  document.documentElement.style.removeProperty("--zc"); document.documentElement.style.removeProperty("--zs");
+  let allDone=0, allTotal=0; LESSONS.forEach(l=>{ const s=stats(l); allDone+=s.done; allTotal+=s.total; });
   app.innerHTML=`
-  <div class="hero"><div class="eb">数学Ⅱ　自分で進めるワーク</div><h1>なっとく数Ⅱ<small>分野を選んで始めよう${ready.length<FIELDS.length?`（いま使えるのは ${ready.map(f=>f.name).join("・")}）`:""}</small></h1>
-  <p>動かして、ためして、「なるほど」をつかむ。答えるとすぐに ○ か × かがわかる。1回30分くらい。</p></div>
-  ${QMODE==="b"?KIKU.banner():""}
-  <div class="entry">${VIDEO.ENTRY.map((e,i)=>`<button type="button" data-entry="${i}">🎬 ${e.t}<small>${e.s}</small></button>`).join("")}</div>
-  <div class="howto"><div class="ht">使い方</div><ul>
-    <li><b>下のカードから分野を選ぶ。</b>迷ったら、上のカードから順に。</li>
-    <li>進め方は2通り（アプリ → わからなければ動画／動画 → アプリで確認）。<b>迷ったら、まずアプリから。</b></li>
-    <li><b>まちがえたら動画を見ればいい。</b>各回の「🎬 わからなければ動画」から開ける。</li>
-    <li>前に習った内容があやしいときは、<b>第0回</b>（ふり返りの回。いろいろな式・図形と方程式にある）から。</li>
-    <li>PDF では色付きタグが目印：公式は<span class="ptag g">ことば</span>（緑）、解き方は<span class="ptag o">例題</span>（橙）。</li></ul></div>
-  <div class="fcards">${FIELDS.map(f=>{
-    const on=f.ready&&SHOWN.some(l=>l.field===f.id);
-    if(!on) return `<a class="fcard off" ${f.playlist?`href="${f.playlist}" target="_blank" rel="noopener"`:""}><span class="ftag">数学Ⅱ</span><span class="fn">${f.name}</span><span class="fs">${f.sub}</span><span class="fp">アプリは準備中</span><span class="fgo">▸ 動画（全${f.nch}本）を開く</span></a>`;
-    const s=fieldStats(f), p=s.t?Math.round(100*s.d/s.t):0;
-    return `<button type="button" class="fcard" data-f="${f.id}"><span class="ftag">数学Ⅱ</span><span class="fn">${f.name}</span><span class="fs">${f.sub}</span>
-      <span class="fp">全${s.n}回　クリア ${s.cl} / ${s.n}　★${s.st}</span><span class="track"><span style="width:${p}%"></span></span>
-      ${f.note?`<span class="fnote">↩ ${f.note}</span>`:""}<span class="fgo">▸ タップで開く</span></button>`; }).join("")}</div>
-  <div class="links">
-    ${QMODE==="b"?`<a href="#" id="kiku">🙋 スクーリングで聞くこと ${kc}件</a>`:""}
-    ${(()=>{ const c=ASK.count(); return `<a href="#" id="myq">🤔 わたしの問い ${c.n}こ${c.unread?` <span class="pill warn">返事 ${c.unread}</span>`:""}</a>`; })()}
-  </div>
+  <div class="hero"><div class="eb">数学Ⅱ　自分で進めるワーク</div><h1>なっとく数Ⅱ<small>指数・対数・三角関数・微分積分　全20回</small></h1>
+  <p>動かして、ためして、「なるほど」をつかむ。答えるとすぐに○かどうかがわかる。1回30分くらい。</p></div>
+  <div class="links"><a href="${MATOME_URL}" target="_blank" rel="noopener">📘 別冊「基本事項まとめ」</a>${SUBMIT_URL?(()=>{ const c=ASK.count(); return `<a href="#" id="myq">🤔 わたしの問い ${c.n}こ${c.unread?` <span class="pill warn">返事 ${c.unread}</span>`:""}</a>`; })():""}</div>
   <div class="who">
-    <div><label for="nk">ニックネーム（記録を送るときに使う）</label><input id="nk" maxlength="20" value="${esc(ST.nick)}" placeholder="例：なっとくん"></div>
+    <div><label for="nk">ニックネーム（記録を送るときに使う）</label><input id="nk" maxlength="20" value="${esc(ST.nick)}" placeholder="例：かじょう太郎"></div>
     <small class="whynote">本名でなくてよい。途中の記録はこのスマホの中に残る（同じブラウザで開けば続きから）。ぜんぶで ${allDone} / ${allTotal} 問</small>
   </div>
-  <p class="note">★1つ：全部とけた　★★：7割以上を1回目で正解　★★★：「答えを見る」なしで9割以上を1回目で正解</p>
-  <p class="credit">${CREDIT}</p>`;
-  if(QMODE==="c" && SUBMIT_URL){ const pc=PUSH.card(); if(pc) app.querySelector(".who").after(pc); }
-  const nk=document.getElementById("nk");
-  nk.addEventListener("input",()=>{ ST.nick=nk.value.trim(); save(); });
-  app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>fieldHome(b.dataset.f)));
-  app.querySelectorAll("[data-entry]").forEach(b=>b.addEventListener("click",()=>VIDEO.entry(+b.dataset.entry)));
-  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener("click",ev=>{ ev.preventDefault(); f(); }); };
-  on("kiku",()=>KIKU.page()); on("myq",()=>ASK.page());
-  ASK.pull();
-  window.scrollTo(0,0);
-}
-
-/* ---------- 分野のもくじ ---------- */
-function fieldHome(fid){
-  const f=FIELD(fid);
-  cur=null; hideKP(); MEMO.leave();
-  document.documentElement.style.removeProperty("--zc"); document.documentElement.style.removeProperty("--zct");
-  const FL=SHOWN.filter(l=>l.field===fid);
-  app.innerHTML=`<div class="bar"><button class="back" id="bk">← 表紙</button><span class="ttl">${f.name}</span><span class="sc">${fieldStats(f).d} / ${fieldStats(f).t}</span></div>
-  <div class="hero sm"><div class="eb">なっとく数Ⅱ</div><h1>${f.name}<small>全${FL.length}回（第${FL[0].no}回〜第${FL[FL.length-1].no}回）</small></h1>${f.note?`<p>↩ ${f.note}</p>`:""}</div>
-  <div class="links">
-    ${f.pdf?`<a href="${f.pdf}" target="_blank" rel="noopener">📄 スライドPDF</a>`:`<a href="#" id="pdf" class="off">📄 スライドPDF（準備中）</a>`}
-    <a href="#" id="vlist">🎬 ${f.name}の動画（全${f.CH.length}章）</a>
-  </div>
-  ${ZONES.map((z,zi)=>{ if(z.f!==fid) return ""; const ls=FL.filter(l=>l.zone===zi); if(!ls.length) return ""; let d=0,t=0; ls.forEach(l=>{const s=stats(l); d+=s.done; t+=s.total;});
-    return `<section class="zone"><div class="zh"><span class="zn" style="--zt:var(${z.t})">${z.name}</span><span class="zs">${z.sub}</span><span class="zst">${d} / ${t}</span></div>
+  ${ZONES.map((z,zi)=>{ const ls=LESSONS.filter(l=>l.zone===zi); let d=0,t=0; ls.forEach(l=>{const s=stats(l); d+=s.done; t+=s.total;});
+    return `<section class="zone"><div class="zh"><span class="zn" style="color:var(${z.c})">${z.name}</span><span class="zs">${z.sub}</span><span class="zst">${d} / ${t}</span></div>
     <div class="lessons">${ls.map(les=>{ const s=stats(les), p=Math.round(100*s.done/s.total), sr=stars(s);
       return `<button class="lcard" data-l="${les.id}"><span class="no" style="background:var(${z.c})"><span><small>第</small>${les.no}<small>回</small></span></span>
       <span class="t">${R(les.title)}</span><span class="stars" aria-label="星${sr}">${[1,2,3].map(k=>`<span class="${k<=sr?"on":""}">★</span>`).join("")}</span>
       <span class="meta"><span class="track"><span style="width:${p}%;background:var(${z.c})"></span></span>${s.done}/${s.total}${needsSend(les)?' <span class="pill warn">未送信</span>':LS(les.id).sentAt?' <span class="pill">送信済</span>':''}</span></button>`; }).join("")}</div></section>`; }).join("")}
-  ${SUBMIT_URL?`<p class="note">📮 各回の最後に、いちばん下の「記録を送る」を押そう。押さないと記録は届かない（途中で送ってもよい。何回でも送り直せる）。</p>`:""}
-  <p class="credit">${CREDIT}</p>`;
-  document.getElementById("bk").addEventListener("click",home);
+  <p class="note">📮 各回の最後に、いちばん下の「記録を送る」を押そう。押さないと記録は届かない（途中で送ってもよい。何回でも送り直せる）。</p>
+  <p class="note">★1つ：全部とけた　★★：7割以上を1回目で正解　★★★：「答えを見る」なしで9割以上を1回目で正解</p>`;
+  const pc=PUSH.card(); if(pc) app.querySelector(".who").after(pc);
+  const nk=document.getElementById("nk");
+  nk.addEventListener("input",()=>{ ST.nick=nk.value.trim(); save(); });
   app.querySelectorAll("[data-l]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.l)));
-  const on=(id,fn)=>{ const e=document.getElementById(id); if(e) e.addEventListener("click",ev=>{ ev.preventDefault(); fn(); }); };
-  on("pdf",()=>toast("スライドPDFは準備中。できたら、ここから開ける",2600));
-  on("vlist",()=>VIDEO.page(fid));
+  const mq=document.getElementById("myq"); if(mq) mq.addEventListener("click",e=>{ e.preventDefault(); ASK.page(); });
+  ASK.pull();
   window.scrollTo(0,0);
 }
 
@@ -3685,26 +2124,19 @@ function updateScore(){
 
 /* ---------- 1回分 ---------- */
 function open(id){
-  if(!inMihon(id)) return;
   cur=LESSONS.find(l=>l.id===id); streak=0; { const s0=stats(cur); wasDone=s0.done===s0.total; }
   const z=ZONES[cur.zone];
-  document.documentElement.style.setProperty("--zc",`var(${z.c})`); document.documentElement.style.setProperty("--zct",`var(${z.t})`);
-  app.innerHTML=`<div class="bar"><button class="back" id="bk">← もくじ</button><span class="ttl"><small class="fld">${FIELD_OF(cur).name}</small> 第${cur.no}回　${R(cur.title)}</span><span class="streak" id="sk"></span><span class="sc" id="sc"></span></div>
-  <div class="goal"><b>今日のゴール</b>　${R(cur.goal)}</div><div id="vr"></div>
+  document.documentElement.style.setProperty("--zc",`var(${z.c})`); document.documentElement.style.setProperty("--zs",`var(${z.s})`);
+  app.innerHTML=`<div class="bar"><button class="back" id="bk">← もくじ</button><span class="ttl">第${cur.no}回　${R(cur.title)}</span><span class="streak" id="sk"></span><span class="sc" id="sc"></span></div>
+  <div class="goal"><b>今日のゴール</b>　${R(cur.goal)}</div>
   ${SUBMIT_URL?`<button type="button" class="sendnote" id="sn"><span class="tx">📮 最後まで解いたら、いちばん下の<b>「記録を送る」</b>を押してね</span><span class="ar">↓</span></button>`:""}<div id="secs"></div>`;
   warned=false;
-  const vr=VIDEO.row(cur.id); if(vr) document.getElementById("vr").appendChild(vr);
-  /* 前に確かめておきたい回へ（あやしいときだけ） */
-  if(cur.back && inMihon(cur.back.to)){ const to=LESSONS.find(l=>l.id===cur.back.to); const d=el("div","vrow"); d.appendChild(el("span","vl","↩ あやしいときは：")); const b=el("button","vbtn back",`${cur.back.what} → ${to.field!==cur.field?FIELD_OF(to).name+" ":""}第${to.no}回`); b.type="button"; b.addEventListener("click",()=>{ if(remindSend()) return; open(to.id); }); d.appendChild(b); document.getElementById("vr").appendChild(d); }
-  /* 見本の「もどり先」の回：もとの回へ帰る道 */
-  if(isModori(cur.id)){ const fr=modoriFrom(cur.id); if(fr){ const d=el("div","modori-note"); d.innerHTML=`見本の「もどり先」の回。おわったら<b>第${fr.no}回</b>にもどろう。`; const b=el("button","vbtn",`→ 第${fr.no}回にもどる`); b.type="button"; b.addEventListener("click",()=>{ if(remindSend()) return; open(fr.id); }); d.appendChild(b); document.getElementById("vr").appendChild(d); } }
-  document.getElementById("bk").addEventListener("click", ()=>{ if(remindSend()) return; fieldHome(cur.field); });
+  document.getElementById("bk").addEventListener("click", ()=>{ if(remindSend()) return; home(); });
   const sn=document.getElementById("sn"); if(sn) sn.addEventListener("click", goSend);
   const box=document.getElementById("secs");
   cur.secs.forEach(sec=>{
     const d=el("section","sec");
-    d.innerHTML=`<div class="sh"><span class="tag" style="--tg:var(${TAGC[sec.tag]||"--tg5"})">${sec.tag}</span><h2>${R(sec.title)}</h2></div>`;
-    if(sec.tag==="ふり返り" && cur.no>0) d.appendChild(el("p","lscope", (VIDEO.backToL0(cur.id) && inMihon(VIDEO.zeroOf(cur.id))) ? "前に習ったことの確かめ。あやしいときは、まちがえたあとに出る「第0回へもどる」や動画で確かめよう。" : "前に習ったことの確かめ。あやしいときは、まちがえたあとに出る動画（はじめに、この内容のふり返りがある章）で確かめよう。"));
+    d.innerHTML=`<div class="sh"><span class="tag" style="background:var(${TAGC[sec.tag]})">${sec.tag}</span><h2>${R(sec.title)}</h2></div>`;
     sec.items.forEach(it=>{ const n=renderItem(it); if(n) d.appendChild(n); });
     box.appendChild(d);
   });
@@ -3715,33 +2147,13 @@ function open(id){
 
 function fbSet(fb, ok, msg, hint){ fb.className="fb "+(ok?"ok":"ng"); fb.innerHTML=msg+(hint?`<span class="hint">ヒント：${R(hint)}</span>`:""); }
 function showWhy(card, it){ if(it.why && !card.querySelector(".why")) card.appendChild(el("div","why",R(it.why))); }
-const OK_MSG = "○ せいかい！", NG_MSG = "× ちがう。もう一度";
-/* 2回まちがえたら：「答えを見る」と、動画・第0回・聞くことリストへの道 */
 function revealBtn(card, it, onReveal){
   if(card.querySelector(".reveal")) return;
   const b=el("button","reveal","答えを見る"); b.type="button";
   b.addEventListener("click",()=>{ b.remove(); onReveal(); });
   card.appendChild(b);
-  helpRow(card, it);
-}
-function helpRow(card, it){
-  if(card.querySelector(".helprow")) return;
-  const r=el("div","helprow");
-  const n=VIDEO.forSec(cur.id, it.si);
-  if(n){ const v=el("button","vbtn",`🎬 動画 第${n}章で確かめる`); v.type="button"; v.addEventListener("click",()=>VIDEO.open(n)); r.appendChild(v); }
-  if(it.furi && cur.no>0 && VIDEO.backToL0(cur.id) && inMihon(VIDEO.zeroOf(cur.id))){ const g=el("button","vbtn back","↩ 第0回へもどる"); g.type="button"; g.addEventListener("click",()=>{ if(remindSend()) return; open(VIDEO.zeroOf(cur.id)); }); r.appendChild(g); }
-  let km=null;
-  if(QMODE==="b"){ const [kb, m]=KIKU.button(card,{src:it.id, f:FIELD_OF(cur).name, no:cur.no, title:cur.title, kind:"問題", q:it.q}); r.appendChild(kb); km=m; }
-  card.appendChild(r); if(km) card.appendChild(km);
 }
 
-/* 値は合っていても形がちがうとき（form）の知らせ */
-function formNG(v, form){
-  const s=EXPR.norm(v);
-  if(form==="rat" && /\/(√|\([^)]*√)/.test(s)) return "分母に √ が残っている。分母を有理化しよう。";
-  if(form==="simp"){ if(/√\(/.test(s)) return "√ の中を計算して、小さくしよう。"; for(const m of s.matchAll(/√(\d+)/g)){ const n=+m[1]; for(let j=2;j*j<=n;j++) if(n%(j*j)===0) return "√ の中を、もっと小さくできる。"; } }
-  return "";
-}
 function renderItem(it){
   const st=LS(cur.id);
   if(it.t==="info"){ const c=el("div","card info"+(it.cls?" "+it.cls:""),`<span class="k">${it.k}</span>${R(it.html)}`); return c; }
@@ -3772,8 +2184,8 @@ function renderItem(it){
         if(it.t==="choice"){
           const ok=i===it.ans; const rr=mark(it.id, ok);
           ops.querySelectorAll(".opt").forEach(x=>x.classList.remove("wrong"));
-          if(ok) finish(OK_MSG);
-          else { b.classList.add("wrong"); fbSet(fb,false,NG_MSG, it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); finish("答え"); }); }
+          if(ok) finish("○ せいかい！");
+          else { b.classList.add("wrong"); fbSet(fb,false,"もう一度", it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); finish("答え"); }); }
         } else { if(picked.has(i)){ picked.delete(i); b.classList.remove("sel"); } else { picked.add(i); b.classList.add("sel"); } }
       });
       ops.appendChild(b);
@@ -3784,13 +2196,13 @@ function renderItem(it){
       go.addEventListener("click",()=>{
         const ok=picked.size===it.ans.length && it.ans.every(a=>picked.has(a));
         const rr=mark(it.id, ok);
-        if(ok) finish(OK_MSG);
-        else { fbSet(fb,false, picked.size<it.ans.length?"× ちがう。もう一度（まだ足りないかも）":NG_MSG, it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); finish("答え"); }); }
+        if(ok) finish("○ せいかい！");
+        else { fbSet(fb,false, picked.size<it.ans.length?"もう一度（まだ足りないかも）":"もう一度", it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); finish("答え"); }); }
       });
       card.appendChild(go);
     }
     card.appendChild(fb);
-    if(r&&r.ok) finish(r.shown?"答え":OK_MSG);
+    if(r&&r.ok) finish(r.shown?"答え":"○ せいかい！");
     else if(r&&r.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); finish("答え"); });
     return card;
   }
@@ -3803,59 +2215,22 @@ function renderItem(it){
     let val = st.texts["in-"+it.id] || "";
     const answerShow = ()=> it.show ? R(it.show) : EXPR.pretty(it.ans);
     const paint=(active)=>{ box.innerHTML = (val? EXPR.pretty(val) : (active?"":`<span class="ph">タップして入力</span>`)) + (active?'<span class="cur"></span>':""); };
-    const done=(shown)=>{ box.classList.add("done"); box.classList.remove("act"); box.innerHTML = shown ? answerShow() : EXPR.pretty(val); go.remove(); fbSet(fb,true, shown?"答え":OK_MSG); showWhy(card,it); if(kpTarget&&kpTarget.it===it) hideKP(); };
+    const done=(shown)=>{ box.classList.add("done"); box.classList.remove("act"); box.innerHTML = shown ? answerShow() : EXPR.pretty(val); go.remove(); fbSet(fb,true, shown?"答え":"○ せいかい！"); showWhy(card,it); if(kpTarget&&kpTarget.it===it) hideKP(); };
     const submit=()=>{
       if(!val){ fbSet(fb,false,"入力してから「こたえる」"); return; }
       if(!EXPR.valid(val)){ fbSet(fb,false,"式が読めない。かっこや記号を見直そう"); return; }
       const res=EXPR.same(val, it.ans, {x:!!it.x, c:!!it.c});
       if(res.needC && res.core){ const rr=mark(it.id,false); fbSet(fb,false,"式は合っている！ 最後に「＋C」をつけよう"); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); }); return; }
-      if(res.ok && it.form){ const m=formNG(val, it.form); if(m){ fbSet(fb,false,"△ 値は合っている。"+m); return; } }
       const rr=mark(it.id, res.ok);
       if(res.ok) done(false);
-      else { fbSet(fb,false,NG_MSG, it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); }); }
+      else { fbSet(fb,false,"もう一度", it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); }); }
     };
     const api={it, get:()=>val, set:v=>{ val=v; st.texts["in-"+it.id]=v; save(); paint(true); }, submit, box, card, paint, keys:(it.keys!=null?it.keys:(cur.kp||"")) + (it.x?"x":"") + (it.c?"C":"")};
     box.addEventListener("click",e=>{ e.stopPropagation(); if(!box.classList.contains("done")) showKP(api); });
-    box.addEventListener("keydown",e=>{ if(box.classList.contains("done")) return; if(e.key==="Enter"){ e.preventDefault(); submit(); } else if(e.key==="Backspace"){ e.preventDefault(); api.set(val.slice(0,-1)); } else if(e.key.length===1 && /[0-9.+\-*/^()x√]/.test(e.key)){ e.preventDefault(); api.set(val+e.key); } });
+    box.addEventListener("keydown",e=>{ if(box.classList.contains("done")) return; if(e.key==="Enter"){ e.preventDefault(); submit(); } else if(e.key==="Backspace"){ e.preventDefault(); api.set(val.slice(0,-1)); } else if(e.key.length===1 && /[0-9.+\-*/^()xCπ√]/.test(e.key)){ e.preventDefault(); api.set(val+e.key); } });
     go.addEventListener("click",submit);
     row.append(box, go); card.append(row, fb);
     if(r&&r.ok) done(r.shown); else { paint(false); if(r&&r.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); }); }
-    return card;
-  }
-
-  /* □ がいくつかある問題（頂点 (□, □)、平方完成、不等式の解 など） */
-  if(it.t==="fills"){
-    card.appendChild(el("div","q",R(it.q)));
-    const row=el("div","fbox"); const fb=el("div","fb");
-    const go=el("button","go","こたえる"); go.type="button";
-    const blanks=[]; let finished=false;
-    const submit=()=>{
-      if(finished) return;
-      if(blanks.some(b=>!b.val)){ fbSet(fb,false,"□ をぜんぶうめてから「こたえる」"); return; }
-      if(blanks.some(b=>!EXPR.valid(b.val))){ fbSet(fb,false,"式が読めない □ がある。見直そう"); return; }
-      const res=blanks.map(b=>EXPR.same(b.val, b.p.ans, {}).ok);
-      const ok=res.every(x=>x);
-      blanks.forEach((b,i)=>b.box.classList.toggle("ngbox", !res[i]));
-      const rr=mark(it.id, ok);
-      if(ok) done(false);
-      else { const n=res.filter(x=>!x).length; fbSet(fb,false,`× ちがう。もう一度（赤い □ が ${n} つ）`, it.hint); if(rr.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); }); }
-    };
-    const done=(shown)=>{ finished=true; blanks.forEach(b=>{ b.box.classList.add("done"); b.box.classList.remove("act","ngbox"); b.box.innerHTML=EXPR.pretty(shown?b.p.ans:b.val); }); go.remove(); fbSet(fb,true, shown?"答え":OK_MSG); showWhy(card,it); if(kpTarget&&blanks.some(b=>b.api===kpTarget)) hideKP(); };
-    it.parts.forEach((p,pi)=>{
-      if(typeof p==="string"){ row.appendChild(el("span",null,R(p))); return; }
-      const bi=blanks.length, key="in-"+it.id+"."+bi;
-      const box=el("div","abox"); box.tabIndex=0; box.setAttribute("role","textbox"); box.setAttribute("aria-label",`□${bi+1}`);
-      const b={p, box, val: st.texts[key]||""};
-      const paint=(active)=>{ box.innerHTML=(b.val?EXPR.pretty(b.val):(active?"":`<span class="ph">□</span>`))+(active?'<span class="cur"></span>':""); };
-      b.api={it, box, card, paint, submit, get:()=>b.val, set:v=>{ b.val=v; st.texts[key]=v; save(); box.classList.remove("ngbox"); paint(true); }, keys:(it.keys!=null?it.keys:(cur.kp||""))};
-      box.addEventListener("click",e=>{ e.stopPropagation(); if(!finished) showKP(b.api); });
-      box.addEventListener("keydown",e=>{ if(finished) return; if(e.key==="Enter"){ e.preventDefault(); submit(); } else if(e.key==="Backspace"){ e.preventDefault(); b.api.set(b.val.slice(0,-1)); } else if(e.key.length===1 && /[0-9.+\-*/^()x√]/.test(e.key)){ e.preventDefault(); b.api.set(b.val+e.key); } });
-      paint(false); blanks.push(b); row.appendChild(box);
-    });
-    blanks.forEach((b,i)=>{ b.api.next = blanks[i+1] ? ()=>showKP(blanks[i+1].api) : null; });
-    go.addEventListener("click",submit);
-    card.append(row, go, fb);
-    if(r&&r.ok) done(r.shown); else if(r&&r.tries>=2) revealBtn(card,it,()=>{ mark(it.id,true,true); done(true); });
     return card;
   }
 
@@ -3870,7 +2245,7 @@ function renderItem(it){
       it.opts.forEach((o,oi)=>{ const b=el("button","opt",R(o)); b.type="button";
         b.addEventListener("click",()=>{ const ok=oi===rw[1]; const rr=mark(key,ok);
           ops.querySelectorAll(".opt").forEach(x=>x.classList.remove("wrong"));
-          if(ok){ fin(); check(); } else { b.classList.add("wrong"); if(rr.tries>=2){ mark(key,true,true); fin(); fbSet(fb,false,"× まちがえた行は、答えを表示した"); helpRow(card,it); check(); } else fbSet(fb,false,NG_MSG); }
+          if(ok){ fin(); check(); } else { b.classList.add("wrong"); if(rr.tries>=2){ mark(key,true,true); fin(); fbSet(fb,false,"まちがえた行は答えを表示した"); check(); } else fbSet(fb,false,"もう一度"); }
         }); ops.appendChild(b); });
       line.append(lab, ops); wrap.appendChild(line);
       if(rr0&&rr0.ok) fin();
@@ -3894,17 +2269,16 @@ function showKP(api){
   kpTarget=api; api.box.classList.add("act"); api.paint(true);
   if(!kpEl){ kpEl=el("div","kp"); document.body.appendChild(kpEl); }
   const ex=api.keys;
-  const has=c=>ex.includes(c), xs=has("x"), pr=xs||has("(")||has("C");
+  const has=c=>ex.includes(c), H=c=>has(c)?"":"hide", xs=has("x");
   const K=[["7"],["8"],["9"],["/","op"],["^",xs||has("^")?"op":"hide"],["⌫","fx cls2"],
-           ["4"],["5"],["6"],["+",pr?"op":"hide"],["(",pr?"op":"hide"],[")",pr?"op":"hide"],
+           ["4"],["5"],["6"],["+",xs?"op":"hide"],["(",xs?"op":"hide"],[")",xs?"op":"hide"],
            ["1"],["2"],["3"],["−","op"],["x",xs?"op":"hide"],["√",has("√")?"op":"hide"],
-           ["0"],["."],(api.next?["次の□","fx nx"]:["π",has("π")?"op":"hide"]),["C",has("C")?"op":"hide"],["こたえる","ent fx"]];
+           ["0"],["."],["π",has("π")?"op":"hide"],["C",has("C")?"op":"hide"],["こたえる","ent fx"]];
   kpEl.innerHTML=`<div class="in"><div class="kph"><span>${kpHelp(ex)}</span><button type="button" class="kpclose" data-k="close">とじる ✕</button></div><div class="keys">${K.map(k=>k[1]==="hide"?`<span class="kpgap"></span>`:`<button type="button" class="${k[1]||""}" data-k="${k[0]}">${k[0]==="x"||k[0]==="C"?`<i>${k[0]}</i>`:k[0]}</button>`).join("")}</div></div>`;
   kpEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); const k=b.dataset.k, v=kpTarget.get();
     if(k==="⌫") kpTarget.set(v.slice(0,-1));
     else if(k==="close") hideKP();
     else if(k==="こたえる") kpTarget.submit();
-    else if(k==="次の□"){ if(kpTarget.next) kpTarget.next(); }
     else kpTarget.set(v+(k==="−"?"-":k));
   }));
   kpEl.style.display="block";
@@ -3912,7 +2286,7 @@ function showKP(api){
   document.querySelector(".wrap").style.paddingBottom="320px";
 }
 function kpHelp(ex){
-  const t=["分数は 3/4","マイナスは −"];
+  const t=["分数は 3/4"];
   if(ex.includes("x")) t.push("x² は x ^ 2"); if(ex.includes("√")) t.push("2√3 は 2 √ 3"); if(ex.includes("π")) t.push("2π/3 は 2 π / 3"); if(ex.includes("C")) t.push("最後に ＋C");
   return t.join("　");
 }
@@ -3923,24 +2297,23 @@ function hideKP(){
 }
 document.addEventListener("click",e=>{ if(!kpTarget) return; if(kpEl&&kpEl.contains(e.target)) return; if(kpTarget.card.contains(e.target)) return; hideKP(); });
 
-/* ---------- 今日のチェック・記録 ---------- */
+/* ---------- ふりかえり・送信 ---------- */
 function renderSendSum(){
-  if(!cur || !document.getElementById("sendsum")) return;
   const s=stats(cur), st=LS(cur.id), e=document.getElementById("sendsum");
   e.innerHTML=`解いた数 <b>${s.done}</b> / ${s.total}　1回目で正解 <b>${s.first}</b>　取り組み時間 <b>${s.minutes}</b>分`+(needsSend(cur)?`<br><span class="pill warn">${st.sentAt?"送ったあとに解いた分がまだ届いていない":"まだ送っていない"}</span>`:st.sentAt?`<br><span class="pill">送信済み ${st.sentAt}</span>（何回でも送り直せる）`:"");
 }
 function renderReflect(){
   const st=LS(cur.id);
   const d=el("section","sec");
-  d.innerHTML=`<div class="sh"><span class="tag" style="--tg:var(--tg5)">今日のチェック</span><h2>今日の自分をチェック</h2></div>`;
+  d.innerHTML=`<div class="sh"><span class="tag" style="background:var(--t5)">ふりかえり</span><h2>今日の自分をチェック</h2></div>`;
   const c1=el("div","card"); c1.appendChild(el("div","q","今日のゴールは達成できた？"));
   const rate=el("div","rate"); ["◎","○","△"].forEach(x=>{ const b=el("button","opt"+(st.rate===x?" sel":""),x); b.type="button";
     b.addEventListener("click",()=>{ st.rate=x; touch(); rate.querySelectorAll(".opt").forEach(z=>z.classList.toggle("sel",z.textContent===x)); }); rate.appendChild(b); });
   c1.appendChild(rate);
   const mk=(key,q)=>{ const c=el("div","card"); c.appendChild(el("div","q",q)); const ta=el("textarea"); ta.value=st.texts[key]||""; ta.addEventListener("input",()=>{ st.texts[key]=ta.value; touch(); }); c.appendChild(ta); return c; };
   d.append(c1, mk("learned","今日「なるほど」と思ったことを一言"), mk("unclear","まだモヤモヤしていること（なければ「なし」）"));
-  d.appendChild(ASK.card());
-  const cl=el("div","clear",`<span class="stamp">クリア</span>${SUBMIT_URL?`<p>最後に、下の「記録を送る」を押そう 📮</p>`:""}`); cl.id="clear"; d.appendChild(cl);
+  if(SUBMIT_URL) d.appendChild(ASK.card());
+  const cl=el("div","clear",`<span class="stamp">クリア</span><p>最後に、下の「記録を送る」を押そう 📮</p>`); cl.id="clear"; d.appendChild(cl);
   const sd=el("div","send"); sd.id="sendbox"; sd.innerHTML=`<div class="q">📮 記録を送る</div><div class="sum" id="sendsum"></div>`;
   if(SUBMIT_URL){
     const a=el("a","go","記録を送る"); a.target="_blank"; a.rel="noopener"; const warn=el("small");
@@ -3950,22 +2323,18 @@ function renderReflect(){
     a.addEventListener("pointerdown",upd); a.addEventListener("focus",upd);
     a.addEventListener("click",()=>{ upd(); if(!ready()) return; const t=new Date(); st.sentAt=(t.getMonth()+1)+"/"+t.getDate()+" "+t.getHours()+":"+String(t.getMinutes()).padStart(2,"0"); st.sentDone=stats(cur).done; save(); setTimeout(()=>{ renderSendSum(); updateScore(); },50); });
     upd(); sd.append(a, warn);
-  } else if(DEMO_SEND){
-    const b=el("button","go","記録を送る"); b.type="button"; const note=el("small");
-    b.addEventListener("click",()=>{ note.textContent="これは見本なので、記録は送らない。学校で使うときは、ここから学校ごとの記録先に送られる（ニックネームと端末の番号だけ。本名は送らない）。"; touch(); });
-    sd.append(b, note);
-  } else sd.appendChild(el("small",null,"記録はこのスマホの中に残っている。"));
+  } else sd.appendChild(el("small",null,"送信先はまだ設定されていない。記録はこのスマホの中に残っている。"));
   d.appendChild(sd);
-  const nx = isModori(cur.id) ? modoriFrom(cur.id) : (()=>{ const fl=SHOWN.filter(l=>l.field===cur.field); return fl[fl.indexOf(cur)+1]; })();
-  if(nx){ const b=el("button","go sub",`${isModori(cur.id)?"もどる":"つぎへ"}：第${nx.no}回 ${R(nx.title)}`); b.type="button"; b.style.marginTop="16px"; b.addEventListener("click",()=>{ if(remindSend()) return; open(nx.id); }); d.appendChild(b); }
+  const nx=LESSONS[LESSONS.indexOf(cur)+1];
+  if(nx){ const b=el("button","go sub",`つぎへ：第${nx.no}回 ${R(nx.title)}`); b.type="button"; b.style.marginTop="16px"; b.addEventListener("click",()=>{ if(remindSend()) return; open(nx.id); }); d.appendChild(b); }
   setTimeout(renderSendSum,0);
   return d;
 }
 function buildUrl(){
   const st=LS(cur.id), s=stats(cur);
   const texts=[]; cur.secs.forEach(sec=>sec.items.forEach(it=>{ if(it.t==="free"&&st.texts[it.id]) texts.push(st.texts[it.id]); }));
-  const p={lesson:cur.id, nick:ST.nick, dev:ST.dev, done:s.done, total:s.total, first:s.first, shown:s.shown, tries:s.tries, minutes:s.minutes,
-           rate:st.rate, learned:st.texts.learned||"", unclear:st.texts.unclear||"", texts:texts.join(" / "), ver:APP_VER, app:"nattoku2f"};
+  const p={lesson:cur.no, nick:ST.nick, dev:ST.dev, done:s.done, total:s.total, first:s.first, shown:s.shown, tries:s.tries, minutes:s.minutes,
+           rate:st.rate, learned:st.texts.learned||"", unclear:st.texts.unclear||"", texts:texts.join(" / "), ver:APP_VER};
   return SUBMIT_URL+"?"+Object.entries(p).map(([k,x])=>k+"="+encodeURIComponent(String(x).slice(0,500))).join("&");
 }
 
